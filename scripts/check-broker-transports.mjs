@@ -191,13 +191,29 @@ const jsFetchSites = jsFiles.flatMap(relativePath => {
   const references = javascriptFetchReferences(relativePath);
   return references.length === 0 ? [] : [{ relativePath, references }];
 });
+// The fork's access gate runs before any tunnel exists, so its two network modules must reach the
+// operator's own Supabase project and this repository's release asset over plain HTTPS. They are
+// the one reviewed exception; everything else in src still has to go through the broker.
+const FORK_PRE_LOGIN_FETCH_SITES = ['src/fork/supabase.ts', 'src/fork/updateManifest.ts'];
+const brokerManifestSites = jsFetchSites.filter(
+  site => site.relativePath === 'src/net/updateManifestClient.ts',
+);
+const forkPreLoginSites = jsFetchSites.filter(site =>
+  FORK_PRE_LOGIN_FETCH_SITES.includes(site.relativePath),
+);
 requirePolicy(
-  jsFetchSites.length === 1 &&
-    jsFetchSites[0].relativePath === 'src/net/updateManifestClient.ts' &&
-    jsFetchSites[0].references.length === 1 &&
-    jsFetchSites[0].references[0].directGitHubCall,
+  brokerManifestSites.length === 1 &&
+    brokerManifestSites[0].references.length === 1 &&
+    brokerManifestSites[0].references[0].directGitHubCall,
   `src: expected exactly one direct fetch(GITHUB_MANIFEST_URL, ...) reference in updateManifestClient.ts; found ${JSON.stringify(
     jsFetchSites,
+  )}`,
+);
+requirePolicy(
+  jsFetchSites.length === brokerManifestSites.length + forkPreLoginSites.length &&
+    forkPreLoginSites.length === FORK_PRE_LOGIN_FETCH_SITES.length,
+  `src: fetch() outside the reviewed sites (updateManifestClient.ts plus the fork's pre-login modules); found ${JSON.stringify(
+    jsFetchSites.map(site => site.relativePath),
   )}`,
 );
 
