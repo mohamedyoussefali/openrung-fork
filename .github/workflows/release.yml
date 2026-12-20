@@ -1,25 +1,40 @@
-name: Release Android APK and AAB
+name: Release signed APK and update manifest
 
-# Version-gated: runs on every push to main, but only builds + publishes a GitHub
-# Release when package.json's version CHANGED in that push (i.e. a version-bump PR
-# merged). A normal bug-fix merge that doesn't touch the version is a no-op.
+# The fork's only release pipeline. A push to main that changes package.json's version builds a
+# signed release APK and publishes it together with a freshly signed update manifest, so the
+# in-app update gate always advertises a build that is actually downloadable.
 #
-# Security: this triggers only on `push` to main and manual `workflow_dispatch` (never
-# `pull_request`), so fork PRs cannot run it or reach the signing secrets. Keep it that way.
+# Nothing here talks to the upstream project: no upstream signing seed, no upstream release, no
+# upstream manifest. The app reads its version file from THIS repository's latest release:
+#   https://github.com/<owner>/<repo>/releases/latest/download/openrung-fork-update.json
+#   https://github.com/<owner>/<repo>/releases/latest/download/openrung-fork.apk
+# Both names are stable across releases, which is why the manifest and the APK are published under
+# those fixed names next to the versioned copies.
+#
+# Required repository secrets:
+#   OPENRUNG_FORK_STORE_BASE64      the release keystore (openrung-release.keystore), base64 -w0
+#   OPENRUNG_FORK_STORE_PASSWORD    keystore password
+#   OPENRUNG_FORK_KEY_ALIAS         key alias (openrung)
+#   OPENRUNG_FORK_KEY_PASSWORD      key password
+#   OPENRUNG_FORK_MANIFEST_SEED_B64 the update-manifest signing seed (base64, 32 bytes)
+#
+# Losing the keystore means every client has to uninstall and reinstall: Android will not install
+# an update signed with a different key. Keep a copy outside GitHub as well.
+
 on:
   push:
     branches: [main]
-  # Manual re-run — e.g. to retry a release that failed in CI without bumping the version.
-  # On workflow_dispatch there is no `before` commit, so the version check treats it as a
-  # release of whatever version main currently holds.
   workflow_dispatch: {}
 
 concurrency:
-  group: release-android
+  group: fork-release
   cancel-in-progress: false
 
+permissions:
+  contents: write
+
 jobs:
-  detect-version-bump:
+  detect:
     runs-on: ubuntu-latest
     outputs:
       changed: ${{ steps.check.outputs.changed }}
@@ -31,35 +46,33 @@ jobs:
           fetch-depth: 0
       - id: check
         run: |
+          set -euo pipefail
           new=$(node -p "require('./package.json').version")
           version_code=$(grep -m1 -E 'versionCode[[:space:]]+[0-9]+' android/app/build.gradle | grep -oE '[0-9]+' | head -1)
           before="${{ github.event.before }}"
           old=""
-          if [ -n "$before" ] && [ "$before" != "0000000000000000000000000000000000000000" ]; then
-            if git show "$before:package.json" > /tmp/old-package.json 2>/dev/null; then
+          if [ -n "${before}" ] && [ "${before}" != "0000000000000000000000000000000000000000" ]; then
+            if git show "${before}:package.json" > /tmp/old-package.json 2>/dev/null; then
               old=$(node -p "require('/tmp/old-package.json').version || ''" 2>/dev/null || echo "")
             fi
           fi
-          echo "version=$new" >> "$GITHUB_OUTPUT"
-          echo "version_code=$version_code" >> "$GITHUB_OUTPUT"
-          if [ "$new" != "$old" ]; then
+          echo "version=${new}" >> "$GITHUB_OUTPUT"
+          echo "version_code=${version_code}" >> "$GITHUB_OUTPUT"
+          if [ "${new}" != "${old}" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::Version bump detected: '${old:-none}' -> '$new' (build $version_code) — releasing."
+            echo "::notice::Releasing ${new} (versionCode ${version_code})"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Version unchanged ($new) — no release."
+            echo "::notice::Version unchanged (${new}) - no release. Bump package.json version and android/app/build.gradle versionCode to release."
           fi
 
   release:
-    needs: detect-version-bump
-    if: needs.detect-version-bump.outputs.changed == 'true'
+    needs: detect
+    if: needs.detect.outputs.changed == 'true'
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # create the tag + GitHub Release
     env:
-      VERSION: ${{ needs.detect-version-bump.outputs.version }}
-      VERSION_CODE: ${{ needs.detect-version-bump.outputs.version_code }}
-      ASSET: openrung-mobile-${{ needs.detect-version-bump.outputs.version }}-${{ needs.detect-version-bump.outputs.version_code }}-release.apk
+      VERSION: ${{ needs.detect.outputs.version }}
+      VERSION_CODE: ${{ needs.detect.outputs.version_code }}
     steps:
       - uses: actions/checkout@v4
 
@@ -67,16 +80,6 @@ jobs:
         with:
           node-version: '22'
           cache: npm
-
-      # Fail fast on update-manifest problems BEFORE the ~30-minute Android build: an invalid
-      # policy file, broken vectors, or a signing seed that doesn't match the pinned keys would
-      # otherwise only surface in the post-build generate step. Needs no node_modules.
-      - name: Validate update manifest inputs
-        env:
-          OPENRUNG_MANIFEST_SIGNING_SEED_B64: ${{ secrets.OPENRUNG_MANIFEST_SIGNING_SEED_B64 }}
-        run: |
-          node scripts/update-manifest.mjs check
-          node scripts/update-manifest.mjs generate --out /tmp/update-manifest-preflight.json
 
       - run: npm ci
 
@@ -91,119 +94,134 @@ jobs:
 
       - uses: android-actions/setup-android@v3
         with:
-          # Google retired the standalone `tools` package, which the action still
-          # asks for in its default package list, so the default install now fails
-          # with "Failed to find package 'tools'". Nothing here uses it: the action
-          # installs cmdline-tools itself and the steps below need only adb.
           packages: platform-tools
-      # Two NDKs are needed: 29.0.14206865 to LINK the prebuilt libcronet.a inside libbox
-      # (older lld rejects its relocations), and 27.1.12297006 for the Gradle APK build
-      # (android/build.gradle pins ndkVersion). The runner's default NDK is neither.
+
+      # Two NDKs: 29.0.14206865 links the prebuilt libcronet.a inside libbox, 27.1.12297006 is what
+      # android/build.gradle pins for the Gradle APK build.
       - name: Install NDKs
         run: sdkmanager "ndk;29.0.14206865" "ndk;27.1.12297006"
 
-      # libbox.aar is the GPL corresponding-source pinned in SINGBOX_VERSION and built
-      # out of tree (Go + gomobile + NDK). Cache it so it only rebuilds when sing-box
-      # is bumped — otherwise the ~5-10 min build runs every release.
       - name: Cache libbox.aar
         id: libbox
         uses: actions/cache@v4
         with:
           path: android/app/libs/libbox.aar
-          # The AAR includes both the pinned sing-box tree and OpenRung's
-          # committed NAT-punch binding. Hash every native source input so a
-          # punch fix can never restore and ship a stale cached AAR.
           key: libbox-${{ hashFiles('SINGBOX_VERSION', 'package.json', 'android/build-libbox-release.sh', 'scripts/graft-engine-binding.sh', 'scripts/patch-singbox-source.sh', 'scripts/singbox-patches/**', 'android/punchbridge/**/*.go', 'android/punchbridge/go.mod', 'android/punchbridge/go.sum') }}
-      # sing-box's build_libbox execs $GOPATH/bin/{gomobile,gobind} and aborts with
-      # "missing gomobile installation" if they're absent. Install the exact fork + version
-      # sing-box pins (github.com/sagernet/gomobile — see its go.mod).
+
       - name: Install gomobile
         if: steps.libbox.outputs.cache-hit != 'true'
         run: |
           go install github.com/sagernet/gomobile/cmd/gomobile@v0.1.12
           go install github.com/sagernet/gomobile/cmd/gobind@v0.1.12
-      # Force NDK 29 for the libbox link. The runner pre-sets ANDROID_NDK_HOME to an older
-      # NDK, which the script's ${VAR:-default} would otherwise keep — and that older lld
-      # fails on libcronet.a with "unknown relocation".
-      - name: Build libbox.aar
+
+      - name: Build libbox.aar (the VPN engine)
         if: steps.libbox.outputs.cache-hit != 'true'
         run: |
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/29.0.14206865"
           export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/29.0.14206865"
           bash android/build-libbox-release.sh
 
-      - name: Decode upload keystore
-        env:
-          KEYSTORE_B64: ${{ secrets.OPENRUNG_UPLOAD_KEYSTORE_BASE64 }}
+      # Point the app at this repository's own release assets. The committed placeholders keep a
+      # fresh clone honest (no invented URLs); CI fills in the real ones for the build it ships.
+      - name: Point the app at this repository's releases
         run: |
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "::error::OPENRUNG_UPLOAD_KEYSTORE_BASE64 secret is not set — cannot sign the release."
+          set -euo pipefail
+          base="https://github.com/${GITHUB_REPOSITORY}/releases/latest/download"
+          python3 - "$base" <<'PY'
+          import pathlib, sys
+          base = sys.argv[1]
+          path = pathlib.Path('src/fork/forkConfig.ts')
+          text = path.read_text()
+          before = text
+          text = text.replace(
+              'https://YOUR-HOST.example/openrung-fork-update.json',
+              f'{base}/openrung-fork-update.json',
+          )
+          text = text.replace(
+              'https://YOUR-HOST.example/openrung-fork.apk',
+              f'{base}/openrung-fork.apk',
+          )
+          path.write_text(text)
+          if text == before:
+              print('::warning::forkConfig.ts had no placeholder URLs to fill; keeping what is committed')
+          else:
+              print(f'manifest + APK URLs now point at {base}')
+          PY
+
+      - name: Decode release keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.OPENRUNG_FORK_STORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_B64}" ]; then
+            echo "::error::OPENRUNG_FORK_STORE_BASE64 is not set - cannot sign the release."
             exit 1
           fi
-          echo "$KEYSTORE_B64" | base64 --decode > android/app/upload.keystore
+          printf '%s' "${KEYSTORE_B64}" | base64 --decode > android/app/fork-release.keystore
 
-      - name: Build signed release APK and AAB
+      - name: Build signed release APK
         working-directory: android
         env:
-          ORG_GRADLE_PROJECT_OPENRUNG_UPLOAD_STORE_FILE: upload.keystore
-          ORG_GRADLE_PROJECT_OPENRUNG_UPLOAD_STORE_PASSWORD: ${{ secrets.OPENRUNG_UPLOAD_STORE_PASSWORD }}
-          ORG_GRADLE_PROJECT_OPENRUNG_UPLOAD_KEY_ALIAS: ${{ secrets.OPENRUNG_UPLOAD_KEY_ALIAS }}
-          ORG_GRADLE_PROJECT_OPENRUNG_UPLOAD_KEY_PASSWORD: ${{ secrets.OPENRUNG_UPLOAD_KEY_PASSWORD }}
-        # -PreactNativeArchitectures ships arm64-v8a ONLY: it keeps React Native's prefab/
-        # Hermes native libs from producing other-ABI slices, while the release-scoped jniLibs
-        # exclude in app/build.gradle strips the AAR-prebuilt libs (libbox, MapLibre) for
-        # armeabi-v7a/x86/x86_64. Together → one arm64-only universal APK (~89 MB, down from
-        # ~360 MB), still offline-share-safe (see RELEASE.md §2/§4). Broker telemetry showed
-        # ~0 genuinely 32-bit devices (all API >= 26, all arm64); x86/x86_64 are emulator-only.
-        # bundleRelease builds the Google Play AAB in the same Gradle run, with the same flag
-        # and key; build.gradle turns off its splits so Play installs one monolithic APK.
-        run: ./gradlew :app:assembleRelease :app:bundleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
+          OPENRUNG_FORK_STORE_FILE: fork-release.keystore
+          ORG_GRADLE_PROJECT_OPENRUNG_FORK_STORE_FILE: fork-release.keystore
+          ORG_GRADLE_PROJECT_OPENRUNG_FORK_STORE_PASSWORD: ${{ secrets.OPENRUNG_FORK_STORE_PASSWORD }}
+          ORG_GRADLE_PROJECT_OPENRUNG_FORK_KEY_ALIAS: ${{ secrets.OPENRUNG_FORK_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_OPENRUNG_FORK_KEY_PASSWORD: ${{ secrets.OPENRUNG_FORK_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease -PreactNativeArchitectures=arm64-v8a --no-daemon --stacktrace
 
-      # Some vendor installers refuse an APK without the v1 (JAR) signature, so the
-      # sideloaded APK must carry v1, v2 and v3 (see signingConfigs.release).
-      # --min-sdk-version 23 makes apksigner check v1 too; for minSdk >= 24 it skips v1.
-      - name: Verify signing (real upload key, v1 + v2 + v3 schemes)
+      # The sideloaded APK must carry v1, v2 and v3: some vendor installers reject an APK with no
+      # v1 certificate, and v3 is what modern Android expects. --min-sdk-version 23 forces the v1
+      # check (apksigner skips it above 24).
+      - name: Verify the APK signature
         run: |
+          set -euo pipefail
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           out=$("$BT/apksigner" verify -v --print-certs --min-sdk-version 23 android/app/build/outputs/apk/release/app-release.apk 2>&1) || { echo "$out"; echo "::error::apksigner verification failed"; exit 1; }
           echo "$out" | grep -iE "certificate DN|Verified using v[123] scheme"
-          echo "$out" | grep -qi "CN=OpenRung" || { echo "::error::APK is not signed with the OpenRung upload key"; exit 1; }
+          echo "$out" | grep -qi "CN=OpenRung Fork" || { echo "::error::APK is not signed with the fork release key"; exit 1; }
           for v in 1 2 3; do
             echo "$out" | grep -q "Verified using v$v scheme.*: true" || { echo "::error::APK is missing the v$v signature"; exit 1; }
           done
+          sha256sum android/app/build/outputs/apk/release/app-release.apk
 
-      # Play rejects an AAB that is not signed with the registered upload key, and a bundle
-      # with other-ABI slices would put them back on every install (no splits).
-      - name: Verify AAB (upload key, arm64-only)
-        run: |
-          aab=android/app/build/outputs/bundle/release/app-release.aab
-          certs=$(keytool -printcert -jarfile "$aab")
-          echo "$certs" | grep -i "owner:"
-          echo "$certs" | grep -qi "CN=OpenRung" || { echo "::error::AAB is not signed with the OpenRung upload key"; exit 1; }
-          libs=$(unzip -Z1 "$aab" | grep '^base/lib/' | cut -d/ -f3 | sort -u)
-          echo "AAB native ABIs: $libs"
-          [ "$libs" = "arm64-v8a" ] || { echo "::error::AAB must contain arm64-v8a native libs only"; exit 1; }
-
-      # Two names: a versioned asset for history, and a STABLE openrung-android.apk so that
-      # https://github.com/openrung/openrung-mobile-app/releases/latest/download/openrung-android.apk
-      # is a permanent link that always serves the newest release (used by the openrung.org
-      # download button, which lives in the separate openrung/openrung repo).
       - name: Stage APK assets
         run: |
-          cp android/app/build/outputs/apk/release/app-release.apk "$ASSET"
-          cp android/app/build/outputs/apk/release/app-release.apk openrung-android.apk
+          set -euo pipefail
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/openrung-fork-${VERSION}-${VERSION_CODE}.apk"
+          # Stable name: the manifest's apk_url and every hand-out link point here forever.
+          cp android/app/build/outputs/apk/release/app-release.apk out/openrung-fork.apk
 
-      # The AAB is for manual upload to Google Play, so it is a workflow artifact rather than a
-      # public release asset: users install the APK, never a bundle.
-      - name: Upload AAB for Google Play
-        uses: actions/upload-artifact@v4
-        with:
-          name: openrung-mobile-${{ env.VERSION }}-${{ env.VERSION_CODE }}-release-aab
-          path: android/app/build/outputs/bundle/release/app-release.aab
-          if-no-files-found: error
-          retention-days: 90
+      # GPL-3.0: whoever receives the APK must be able to get the corresponding source. The repo
+      # is private, so the exact tree this APK was built from rides along with every release.
+      - name: Stage corresponding source (GPL-3.0)
+        run: |
+          set -euo pipefail
+          zip -qr "out/openrung-fork-source-${VERSION}.zip" . \
+            -x '.git/*' -x 'node_modules/*' -x 'android/app/build/*' -x 'android/.gradle/*' \
+            -x 'out/*' -x 'android/app/libs/*.aar'
+          ls -l "out/openrung-fork-source-${VERSION}.zip"
 
-      - name: Create GitHub Release
+      # The version file the app reads on start. Signed with the seed whose public half is pinned in
+      # src/fork/forkConfig.ts; an unsigned file could only ever show the notice, never block.
+      - name: Sign the update manifest
+        env:
+          OPENRUNG_FORK_MANIFEST_SEED_B64: ${{ secrets.OPENRUNG_FORK_MANIFEST_SEED_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${OPENRUNG_FORK_MANIFEST_SEED_B64}" ]; then
+            echo "::error::OPENRUNG_FORK_MANIFEST_SEED_B64 is not set - the release would ship without a version file."
+            exit 1
+          fi
+          node fork/make-update-manifest.mjs \
+            --from-policy fork/update-policy.json \
+            --latest-code "${VERSION_CODE}" \
+            --latest-name "${VERSION}" \
+            --apk-url "https://github.com/${GITHUB_REPOSITORY}/releases/latest/download/openrung-fork.apk" \
+            --out out/openrung-fork-update.json
+          node fork/make-update-manifest.mjs --verify out/openrung-fork-update.json
+
+      - name: Publish the release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ env.VERSION }}
@@ -211,16 +229,7 @@ jobs:
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |
-            ${{ env.ASSET }}
-            openrung-android.apk
-
-  # Publish update-manifest.json through the ONE serialized publisher (shared concurrency mutex,
-  # always generated from latest main) — never from this job's checkout: a ~30-min build racing a
-  # policy edit must not overwrite the newer policy with a stale-but-fresher-stamped manifest.
-  # See docs/UPDATE_MANIFEST.md.
-  publish-manifest:
-    needs: release
-    uses: ./.github/workflows/update-manifest.yml
-    permissions:
-      contents: write
-    secrets: inherit
+            out/openrung-fork-${{ env.VERSION }}-${{ env.VERSION_CODE }}.apk
+            out/openrung-fork.apk
+            out/openrung-fork-update.json
+            out/openrung-fork-source-${{ env.VERSION }}.zip

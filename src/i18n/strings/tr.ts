@@ -194,6 +194,32 @@ export const tr: Partial<Strings> = {
   desktopTunModeSubtitleOn: 'Açık. Bu cihazın tüm trafiği OpenRung üzerinden geçer.',
   desktopTunModeRestartNote: 'Açmak, OpenRung’u yönetici haklarıyla yeniden başlatır.',
   desktopTunModeRequiresDisconnect: 'Modu değiştirmek için bağlantıyı kesin.',
+  forkChecking: 'Kontrol ediliyor…',
+  forkPasswordTitle: 'Parolanızı girin',
+  forkPasswordBody: 'Bu sürüm yalnızca yetkili kullanıcılar içindir. Size verilen parolayı girin.',
+  forkPasswordPlaceholder: 'Parola',
+  forkPasswordShow: 'Göster',
+  forkPasswordHide: 'Gizle',
+  forkPasswordAction: 'GİRİŞ',
+  forkLoginInvalid: 'Parola yanlış. Tekrar deneyin.',
+  forkLoginBlocked: 'Bu erişim kapatıldı. Yöneticiyle iletişime geçin.',
+  forkLoginOtherDevice:
+    'Bu parola başka bir cihaza bağlı. Yöneticiden cihaz bağlantısını sıfırlamasını isteyin.',
+  forkLoginAlreadyOnline:
+    'Bu parola şu anda başka bir cihazda açık. Önce orada uygulamayı kapatın.',
+  forkLoginNetwork: 'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
+  forkLoginNotConfigured:
+    'Bu sürüm henüz yapılandırılmadı: Supabase adresi ve anonim anahtar eksik.',
+  forkUpdateTitle: 'Güncelleme gerekli',
+  forkUpdateBody: 'Bu sürüm artık kullanılamıyor. Devam etmek için yeni sürümü yükleyin.',
+  forkUpdateVersionTransition: (installed: string, latest: string) =>
+    `Yüklü ${installed} · en yeni ${latest}`,
+  forkUpdateAction: 'GÜNCELLEMEYİ İNDİR',
+  forkUpdateActionShort: 'GÜNCELLE',
+  forkUpdateOptionalTitle: 'Yeni bir sürüm var',
+  forkUpdateOptionalBody: (latest: string) => `Sürüm ${latest} çıktı. Güncelleme bir dakika sürer.`,
+  forkUpdateLater: 'Sonra',
+  forkVersionLabel: (version: string) => `Sürüm ${version}`,
   actionCopy: 'Kopyala',
   actionCopied: 'Kopyalandı',
 };

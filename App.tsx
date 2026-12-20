@@ -38,16 +38,18 @@ import {
   refreshSplitTunnelRegion,
   useAppSelector,
 } from './src/state/store';
-import { startUpdateCheck } from './src/state/updateCheck';
+import { ForkGate } from './src/fork/ForkGate';
 import { palette } from './src/theme';
 
 /** Screens pushed over the tabs (each has its own back arrow). */
 type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | 'LICENSES' | 'LICENSE_TEXT' | null;
 
 function App(): React.JSX.Element {
-  // Kick off the fail-open update check (hydrate + throttled fetch + foreground re-checks).
-  // It never gates rendering: the manifest only ever changes what AppRoutes shows.
-  useEffect(() => startUpdateCheck(), []);
+  // Upstream's update check is NOT started in this fork: its manifest, its pinned URLs and its
+  // "Update" destination all point at the upstream project, so it would advertise a build that is
+  // not this app. The fork's own gate (src/fork/ForkGate.tsx) reads its own version file and
+  // blocks before the password screen; `update` therefore stays at its initial 'none' tier and
+  // the upstream blocking screen below never shows.
 
   // Publish this session's split-tunnel default at launch (not only when the sub-screen mounts):
   // selections are session-scoped, so native may still be routing the PREVIOUS session's choice
@@ -73,7 +75,9 @@ function App(): React.JSX.Element {
     <SafeAreaProvider>
       <LanguageProvider>
         <StatusBar barStyle="light-content" translucent backgroundColor="transparent" />
-        <AppRoutes />
+        <ForkGate>
+          <AppRoutes />
+        </ForkGate>
       </LanguageProvider>
     </SafeAreaProvider>
   );

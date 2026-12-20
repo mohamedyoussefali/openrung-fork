@@ -192,6 +192,34 @@ export const en = {
   desktopTunModeSubtitleOn: 'On. All traffic from this device goes through OpenRung.',
   desktopTunModeRestartNote: 'Turning it on restarts OpenRung with administrator rights.',
   desktopTunModeRequiresDisconnect: 'Disconnect to change the mode.',
+  // --- Fork additions: the password gate and the forced-update gate (src/fork, src/screens/Fork*) ---
+  forkChecking: 'Checking\u2026',
+  forkPasswordTitle: 'Enter your password',
+  forkPasswordBody:
+    'This build is limited to authorised users. Enter the password you were given.',
+  forkPasswordPlaceholder: 'Password',
+  forkPasswordShow: 'Show',
+  forkPasswordHide: 'Hide',
+  forkPasswordAction: 'UNLOCK',
+  forkLoginInvalid: 'Wrong password. Try again.',
+  forkLoginBlocked: 'This access has been disabled. Contact the administrator.',
+  forkLoginOtherDevice:
+    'This password is already tied to another device. Ask the administrator to reset the device binding.',
+  forkLoginAlreadyOnline:
+    'This password is open on another device right now. Close the app there first.',
+  forkLoginNetwork: 'Could not reach the server. Check your connection and try again.',
+  forkLoginNotConfigured:
+    'This build is not configured yet: the Supabase URL and anon key are missing.',
+  forkUpdateTitle: 'Update required',
+  forkUpdateBody: 'This version can no longer be used. Install the new version to continue.',
+  forkUpdateVersionTransition: (installed: string, latest: string) =>
+    `Installed ${installed} \u00b7 latest ${latest}`,
+  forkUpdateAction: 'DOWNLOAD THE UPDATE',
+  forkUpdateActionShort: 'UPDATE',
+  forkUpdateOptionalTitle: 'A new version is available',
+  forkUpdateOptionalBody: (latest: string) => `Version ${latest} is out. Updating takes a minute.`,
+  forkUpdateLater: 'Later',
+  forkVersionLabel: (version: string) => `Version ${version}`,
   actionCopy: 'Copy',
   actionCopied: 'Copied',
 };

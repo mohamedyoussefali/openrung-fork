@@ -196,6 +196,33 @@ export const fa: Partial<Strings> = {
   desktopTunModeSubtitleOn: 'روشن. همهٔ ترافیک این دستگاه از OpenRung عبور می‌کند.',
   desktopTunModeRestartNote: 'روشن کردن آن OpenRung را با دسترسی مدیر دوباره راه‌اندازی می‌کند.',
   desktopTunModeRequiresDisconnect: 'برای تغییر حالت، اتصال را قطع کنید.',
+  forkChecking: 'در حال بررسی…',
+  forkPasswordTitle: 'گذرواژه را وارد کنید',
+  forkPasswordBody: 'این نسخه فقط برای کاربران مجاز است. گذرواژه‌ای که به شما داده شده را وارد کنید.',
+  forkPasswordPlaceholder: 'گذرواژه',
+  forkPasswordShow: 'نمایش',
+  forkPasswordHide: 'پنهان',
+  forkPasswordAction: 'باز کردن',
+  forkLoginInvalid: 'گذرواژه نادرست است. دوباره تلاش کنید.',
+  forkLoginBlocked: 'دسترسی این حساب غیرفعال شده است. با مدیر تماس بگیرید.',
+  forkLoginOtherDevice:
+    'این گذرواژه به دستگاه دیگری متصل شده است. از مدیر بخواهید اتصال دستگاه را بازنشانی کند.',
+  forkLoginAlreadyOnline:
+    'این گذرواژه همین حالا روی دستگاه دیگری باز است. ابتدا برنامه را آنجا ببندید.',
+  forkLoginNetwork: 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
+  forkLoginNotConfigured:
+    'این نسخه هنوز تنظیم نشده است: نشانی Supabase و کلید عمومی موجود نیست.',
+  forkUpdateTitle: 'به‌روزرسانی لازم است',
+  forkUpdateBody: 'این نسخه دیگر قابل استفاده نیست. برای ادامه نسخهٔ جدید را نصب کنید.',
+  forkUpdateVersionTransition: (installed: string, latest: string) =>
+    `نصب‌شده ${installed} · آخرین ${latest}`,
+  forkUpdateAction: 'دانلود به‌روزرسانی',
+  forkUpdateActionShort: 'به‌روزرسانی',
+  forkUpdateOptionalTitle: 'نسخهٔ جدید موجود است',
+  forkUpdateOptionalBody: (latest: string) =>
+    `نسخهٔ ${latest} منتشر شد. به‌روزرسانی حدود یک دقیقه طول می‌کشد.`,
+  forkUpdateLater: 'بعداً',
+  forkVersionLabel: (version: string) => `نسخه ${version}`,
   actionCopy: 'کپی',
   actionCopied: 'کپی شد',
 };

@@ -196,6 +196,34 @@ export const ru: Partial<Strings> = {
   desktopTunModeSubtitleOn: 'Включён. Весь трафик этого устройства идёт через OpenRung.',
   desktopTunModeRestartNote: 'При включении OpenRung перезапустится с правами администратора.',
   desktopTunModeRequiresDisconnect: 'Отключитесь, чтобы сменить режим.',
+  forkChecking: 'Проверка…',
+  forkPasswordTitle: 'Введите пароль',
+  forkPasswordBody:
+    'Эта сборка доступна только авторизованным пользователям. Введите выданный вам пароль.',
+  forkPasswordPlaceholder: 'Пароль',
+  forkPasswordShow: 'Показать',
+  forkPasswordHide: 'Скрыть',
+  forkPasswordAction: 'ВОЙТИ',
+  forkLoginInvalid: 'Неверный пароль. Попробуйте ещё раз.',
+  forkLoginBlocked: 'Доступ отключён. Обратитесь к администратору.',
+  forkLoginOtherDevice:
+    'Этот пароль уже привязан к другому устройству. Попросите администратора сбросить привязку.',
+  forkLoginAlreadyOnline:
+    'Этот пароль сейчас используется на другом устройстве. Сначала закройте приложение там.',
+  forkLoginNetwork: 'Не удалось связаться с сервером. Проверьте подключение и повторите.',
+  forkLoginNotConfigured:
+    'Сборка ещё не настроена: отсутствуют адрес Supabase и анонимный ключ.',
+  forkUpdateTitle: 'Требуется обновление',
+  forkUpdateBody: 'Эта версия больше не работает. Установите новую версию, чтобы продолжить.',
+  forkUpdateVersionTransition: (installed: string, latest: string) =>
+    `Установлено ${installed} · последняя ${latest}`,
+  forkUpdateAction: 'СКАЧАТЬ ОБНОВЛЕНИЕ',
+  forkUpdateActionShort: 'ОБНОВИТЬ',
+  forkUpdateOptionalTitle: 'Доступна новая версия',
+  forkUpdateOptionalBody: (latest: string) =>
+    `Вышла версия ${latest}. Обновление займёт около минуты.`,
+  forkUpdateLater: 'Позже',
+  forkVersionLabel: (version: string) => `Версия ${version}`,
   actionCopy: 'Копировать',
   actionCopied: 'Скопировано',
 };

@@ -204,6 +204,34 @@ export const my: Partial<Strings> = {
   desktopTunModeRestartNote:
     'ဖွင့်လိုက်ပါက OpenRung ကို စီမံခန့်ခွဲသူအခွင့်အရေးဖြင့် ပြန်လည်စတင်မည်။',
   desktopTunModeRequiresDisconnect: 'မုဒ်ပြောင်းရန် ချိတ်ဆက်မှုကို ဖြတ်ပါ။',
+  // TODO(my): fork strings are intentionally left in English — see README-FORK-AR.md.
+  forkChecking: 'Checking…',
+  forkPasswordTitle: 'Enter your password',
+  forkPasswordBody:
+    'This build is limited to authorised users. Enter the password you were given.',
+  forkPasswordPlaceholder: 'Password',
+  forkPasswordShow: 'Show',
+  forkPasswordHide: 'Hide',
+  forkPasswordAction: 'UNLOCK',
+  forkLoginInvalid: 'Wrong password. Try again.',
+  forkLoginBlocked: 'This access has been disabled. Contact the administrator.',
+  forkLoginOtherDevice:
+    'This password is already tied to another device. Ask the administrator to reset the device binding.',
+  forkLoginAlreadyOnline:
+    'This password is open on another device right now. Close the app there first.',
+  forkLoginNetwork: 'Could not reach the server. Check your connection and try again.',
+  forkLoginNotConfigured:
+    'This build is not configured yet: the Supabase URL and anon key are missing.',
+  forkUpdateTitle: 'Update required',
+  forkUpdateBody: 'This version can no longer be used. Install the new version to continue.',
+  forkUpdateVersionTransition: (installed: string, latest: string) =>
+    `Installed ${installed} · latest ${latest}`,
+  forkUpdateAction: 'DOWNLOAD THE UPDATE',
+  forkUpdateActionShort: 'UPDATE',
+  forkUpdateOptionalTitle: 'A new version is available',
+  forkUpdateOptionalBody: (latest: string) => `Version ${latest} is out. Updating takes a minute.`,
+  forkUpdateLater: 'Later',
+  forkVersionLabel: (version: string) => `Version ${version}`,
   actionCopy: 'ကူးယူရန်',
   actionCopied: 'ကူးယူပြီး',
 };

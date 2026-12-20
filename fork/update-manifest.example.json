@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "latest_version_code": 24,
+  "latest_version_name": "1.0.3",
+  "min_supported_version_code": 24,
+  "apk_url": null,
+  "release_notes": {
+    "en": "First fork build: password gate, one device per password, forced update.",
+    "ar": "أول إصدار من الفورك: كلمة مرور قبل الدخول، جهاز واحد لكل كلمة مرور، وتحديث إجباري."
+  },
+  "generated_at": "2026-12-20T18:00:00.000Z"
+}

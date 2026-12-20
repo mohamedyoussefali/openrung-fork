@@ -191,6 +191,34 @@ export const vi: Partial<Strings> = {
   desktopTunModeSubtitleOn: 'Bật. Toàn bộ lưu lượng của thiết bị này đi qua OpenRung.',
   desktopTunModeRestartNote: 'Bật chế độ này sẽ khởi động lại OpenRung với quyền quản trị viên.',
   desktopTunModeRequiresDisconnect: 'Ngắt kết nối để đổi chế độ.',
+  forkChecking: 'Đang kiểm tra…',
+  forkPasswordTitle: 'Nhập mật khẩu',
+  forkPasswordBody:
+    'Bản dựng này chỉ dành cho người dùng được cấp phép. Nhập mật khẩu bạn được cấp.',
+  forkPasswordPlaceholder: 'Mật khẩu',
+  forkPasswordShow: 'Hiện',
+  forkPasswordHide: 'Ẩn',
+  forkPasswordAction: 'MỞ KHÓA',
+  forkLoginInvalid: 'Sai mật khẩu. Hãy thử lại.',
+  forkLoginBlocked: 'Quyền truy cập này đã bị tắt. Hãy liên hệ quản trị viên.',
+  forkLoginOtherDevice:
+    'Mật khẩu này đã gắn với thiết bị khác. Hãy nhờ quản trị viên đặt lại liên kết thiết bị.',
+  forkLoginAlreadyOnline:
+    'Mật khẩu này đang mở trên thiết bị khác. Hãy đóng ứng dụng ở đó trước.',
+  forkLoginNetwork: 'Không kết nối được máy chủ. Kiểm tra mạng và thử lại.',
+  forkLoginNotConfigured:
+    'Bản dựng này chưa được cấu hình: thiếu địa chỉ Supabase và khóa ẩn danh.',
+  forkUpdateTitle: 'Cần cập nhật',
+  forkUpdateBody: 'Phiên bản này không còn dùng được. Hãy cài bản mới để tiếp tục.',
+  forkUpdateVersionTransition: (installed: string, latest: string) =>
+    `Đã cài ${installed} · mới nhất ${latest}`,
+  forkUpdateAction: 'TẢI BẢN CẬP NHẬT',
+  forkUpdateActionShort: 'CẬP NHẬT',
+  forkUpdateOptionalTitle: 'Đã có phiên bản mới',
+  forkUpdateOptionalBody: (latest: string) =>
+    `Phiên bản ${latest} đã ra mắt. Cập nhật mất khoảng một phút.`,
+  forkUpdateLater: 'Để sau',
+  forkVersionLabel: (version: string) => `Phiên bản ${version}`,
   actionCopy: 'Sao chép',
   actionCopied: 'Đã sao chép',
 };

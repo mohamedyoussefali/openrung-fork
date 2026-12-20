@@ -37,6 +37,29 @@ def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 // versionCode stays a manually-bumped build number — it's a separate, monotonic integer.
 def appVersionName = new groovy.json.JsonSlurper().parse(file("$rootDir/../package.json")).version
 
+// --- Fork signing -------------------------------------------------------------------------
+// Values are read from the ENVIRONMENT first (OPENRUNG_FORK_*), then from Gradle properties
+// (-P… or ~/.gradle/gradle.properties). Environment first is deliberate: the keystore password
+// then lives in a password manager / the vault and is typed into the shell for the build, instead
+// of sitting in a file next to the project. The keystore itself is signing/openrung-release.keystore
+// in the project's Drive folder; its SHA-256 fingerprint is recorded in README-FORK-AR.md.
+//
+//   OPENRUNG_FORK_STORE_FILE      absolute path to openrung-release.keystore
+//   OPENRUNG_FORK_STORE_PASSWORD  keystore password
+//   OPENRUNG_FORK_KEY_ALIAS       key alias (default: openrung)
+//   OPENRUNG_FORK_KEY_PASSWORD    key password (default: the keystore password)
+def forkSigningValue = { String name ->
+    def fromEnv = System.getenv(name)
+    if (fromEnv != null && !fromEnv.trim().isEmpty()) {
+        return fromEnv.trim()
+    }
+    def fromProperty = project.findProperty(name)
+    return (fromProperty instanceof String && !fromProperty.trim().isEmpty()) ? fromProperty.trim() : null
+}
+def forkStorePath = forkSigningValue('OPENRUNG_FORK_STORE_FILE')
+def forkSigningConfigured =
+        forkStorePath != null && forkSigningValue('OPENRUNG_FORK_STORE_PASSWORD') != null
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -49,7 +72,10 @@ android {
         applicationId "com.openrung.mobile"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 23
+        // Fork builds start at 24 (upstream shipped 23). Bump this by at least one for EVERY
+        // release you hand out: the forced-update gate compares installed versionCode against the
+        // min_supported_version_code in the version file, and Android uses it to order installs.
+        versionCode 24
         versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -65,7 +91,19 @@ android {
         // builds fail (see the buildTypes.release block and the taskGraph guard
         // below) rather than silently signing with the committed, publicly-known
         // debug key.
-        if (project.hasProperty('OPENRUNG_UPLOAD_STORE_FILE')) {
+        if (forkSigningConfigured) {
+            // The fork's own release key. Every build from now on must be signed with it: Android
+            // refuses to install an update whose signature differs from the installed app.
+            release {
+                storeFile file(forkStorePath)
+                storePassword forkSigningValue('OPENRUNG_FORK_STORE_PASSWORD')
+                keyAlias forkSigningValue('OPENRUNG_FORK_KEY_ALIAS') ?: 'openrung'
+                keyPassword(forkSigningValue('OPENRUNG_FORK_KEY_PASSWORD') ?: forkSigningValue('OPENRUNG_FORK_STORE_PASSWORD'))
+                enableV1Signing true
+                enableV2Signing true
+                enableV3Signing true
+            }
+        } else if (project.hasProperty('OPENRUNG_UPLOAD_STORE_FILE')) {
             release {
                 storeFile file(OPENRUNG_UPLOAD_STORE_FILE)
                 storePassword OPENRUNG_UPLOAD_STORE_PASSWORD
@@ -99,7 +137,7 @@ android {
             // for this VPN app. A release build without the key fails (enforced by the
             // taskGraph guard below), unless a developer knowingly opts in to a throwaway
             // debug-signed local build with -PopenrungAllowDebugSignedRelease.
-            if (project.hasProperty('OPENRUNG_UPLOAD_STORE_FILE')) {
+            if (forkSigningConfigured || project.hasProperty('OPENRUNG_UPLOAD_STORE_FILE')) {
                 signingConfig signingConfigs.release
             } else if (project.hasProperty('openrungAllowDebugSignedRelease')) {
                 signingConfig signingConfigs.debug
@@ -203,11 +241,14 @@ gradle.taskGraph.whenReady { graph ->
     boolean assemblingRelease = graph.allTasks.any { task ->
         task.project == project && task.name ==~ /(?i)(assemble|bundle|package).*Release/
     }
-    boolean hasUploadKey = project.hasProperty('OPENRUNG_UPLOAD_STORE_FILE')
+    boolean hasUploadKey =
+            forkSigningConfigured || project.hasProperty('OPENRUNG_UPLOAD_STORE_FILE')
     boolean allowDebugSigned = project.hasProperty('openrungAllowDebugSignedRelease')
     if (assemblingRelease && !hasUploadKey && !allowDebugSigned) {
         throw new GradleException(
-                "OpenRung release build has no signing key. Set OPENRUNG_UPLOAD_* in " +
+                "OpenRung release build has no signing key. Set OPENRUNG_FORK_STORE_FILE and " +
+                "OPENRUNG_FORK_STORE_PASSWORD in the environment (see README-FORK-AR.md), or " +
+                "OPENRUNG_UPLOAD_* in " +
                 "~/.gradle/gradle.properties to sign with the real upload key, or pass " +
                 "-PopenrungAllowDebugSignedRelease for a throwaway debug-signed local build " +
                 "(that APK is signed with a public key and must NEVER be distributed).")
