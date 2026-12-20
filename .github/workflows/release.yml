@@ -18,6 +18,11 @@ name: Release signed APK and update manifest
 #   OPENRUNG_FORK_KEY_PASSWORD      key password
 #   OPENRUNG_FORK_MANIFEST_SEED_B64 the update-manifest signing seed (base64, 32 bytes)
 #
+# The repository MUST be public: release assets in a private repository need authentication to
+# download, and the app fetches its version file and the APK anonymously. A private repo would
+# silently break the in-app update channel (the gate fails open) and nobody could download the APK
+# from the release page either.
+#
 # Losing the keystore means every client has to uninstall and reinstall: Android will not install
 # an update signed with a different key. Keep a copy outside GitHub as well.
 

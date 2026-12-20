@@ -137,10 +137,12 @@ https://github.com/<اسمك>/<اسم-الريبو>/releases/latest/download/ope
 
 والـworkflow بيملا الرابط ده في `forkConfig.ts` وقت البناء، فمش هتعدّل حاجة يدويًا.
 
+> **ليه Public وليس Private؟** ملفات الـRelease في ريبو Private مش بتتحمّل من غير تسجيل دخول (بترجع 404). التطبيق بيحمّل ملف الإصدار والـAPK بدون أي توثيق، فلو الريبو Private هيتوقف التحديث التلقائي والناس مش هتقدر تنزّل الـAPK من الـRelease. والريبو ده أصلاً فورك لـGPL من مشروع مفتوح، والمفتاح الوحيد اللي جواه هو مفتاح Supabase العام اللي بيتبعت جوه كل نسخة من التطبيق.
+
 **الخطوات اللي عليك (مرة واحدة):**
 
 1. اعمل ريبو جديد عندك على GitHub.
-2. ارفع المشروع عليه (Private مقبول، بس الـReleases لازم تكون متاحة للتطبيق — خليها Public أسهل).
+2. الريبو لازم يكون **Public** (مهم — شوف الملاحظة تحت).
 3. اعمل الـkeystore بصيغة base64: `base64 -w0 openrung-release.keystore > keystore.b64`.
 4. افتح Settings → Secrets and variables → Actions → New repository secret.
 5. ضيف secret اسمه `OPENRUNG_FORK_STORE_BASE64` والصق محتوى `keystore.b64`.
@@ -155,6 +157,8 @@ https://github.com/<اسمك>/<اسم-الريبو>/releases/latest/download/ope
 14. نزّل الـAPK وابعته للناس.
 
 **لإصدار تحديث إجباري بعد كده:** غيّر `min_supported_version_code` في `fork/update-policy.json` للناس اللي عايز تقفلها، وزوّد الأرقام، واعمل push. الـworkflow بينشر ملف إصدار جديد موقّع مع كل نسخة.
+
+**بديل آلي:** لو الـtoken موجود في الـvault باسم `github_token`، السكربت `fork/bootstrap-github.mjs` بيعمل كل الخطوات دي لوحده (إنشاء الريبو العام، الدفع بالتاريخ الكامل، الخمس أسرار، وتشغيل البناء) — بدون ما يطبع أي سر.
 
 > اتشال `.github/workflows/update-manifest.yml` الأصلي (بتاع المشروع الأصلي) — الفورك بيستخدم `fork/update-policy.json` و`fork/make-update-manifest.mjs` بدله.
 
