@@ -170,6 +170,8 @@ if (!args.dryRun) {
 if (exists) {
   console.log('repository already exists, skipping creation');
 } else {
+  // No --source/--remote/--push here: this checkout already has an `origin` (the upstream clone),
+  // and gh refuses to add a second one. The remote is pointed at the new repo just below.
   run(`create the public repository ${fullName}`, () =>
     gh([
       'repo',
@@ -178,13 +180,39 @@ if (exists) {
       '--public',
       '--description',
       'OpenRung fork: password gate (Supabase) + forced update, built from openrung/openrung-mobile-app',
-      '--source',
-      '.',
-      '--remote',
-      'origin',
-      '--push',
     ]),
   );
+}
+
+// 2b) Point `origin` at the new repo, keeping the upstream clone reachable as `upstream`.
+const repoUrl = `https://github.com/${fullName}.git`;
+try {
+  const remotes = execFileSync('git', ['remote'], { encoding: 'utf8' })
+    .split('\n')
+    .map(line => line.trim())
+    .filter(line => line.length > 0);
+  if (remotes.includes('origin')) {
+    const originUrl = execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).trim();
+    if (!originUrl.includes(fullName)) {
+      if (!remotes.includes('upstream')) {
+        execFileSync('git', ['remote', 'rename', 'origin', 'upstream']);
+        console.log('ok: existing origin kept as upstream');
+      } else {
+        execFileSync('git', ['remote', 'set-url', 'upstream', originUrl]);
+      }
+    }
+  }
+  const current = execFileSync('git', ['remote'], { encoding: 'utf8' }).split('\n').map(l => l.trim());
+  if (current.includes('origin')) {
+    execFileSync('git', ['remote', 'set-url', 'origin', repoUrl]);
+  } else {
+    execFileSync('git', ['remote', 'add', 'origin', repoUrl]);
+  }
+  console.log(`ok: origin -> ${repoUrl}`);
+} catch (error) {
+  console.error('failed: point origin at the new repository');
+  console.error(error?.stderr?.toString?.().trim() ?? String(error));
+  process.exit(1);
 }
 
 // 3) Push this branch and every tag. `--source . --push` above already pushed the first time;
