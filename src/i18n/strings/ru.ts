@@ -221,9 +221,6 @@ export const ru: Partial<Strings> = {
   supportIntro: 'За помощью и технической поддержкой позвоните нам или напишите в WhatsApp.',
   supportCall: 'ПОЗВОНИТЬ',
   supportWhatsApp: 'WhatsApp',
-  supportLegalHeader: 'Правовая информация',
-  supportLicensesRow: 'Открытые лицензии',
-  supportLicensesSubtitle: 'Уведомления и тексты лицензий третьих сторон',
   actionCopy: 'Копировать',
   actionCopied: 'Скопировано',
 };

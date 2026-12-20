@@ -205,9 +205,6 @@ export const zhCN: Partial<Strings> = {
   supportIntro: '如需帮助和技术支持，请致电我们或通过 WhatsApp 联系我们。',
   supportCall: '拨打',
   supportWhatsApp: 'WhatsApp',
-  supportLegalHeader: '法律',
-  supportLicensesRow: '开源许可',
-  supportLicensesSubtitle: '第三方声明与许可证文本',
   actionCopy: '复制',
   actionCopied: '已复制',
 };

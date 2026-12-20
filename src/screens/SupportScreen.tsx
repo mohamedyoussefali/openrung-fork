@@ -2,24 +2,21 @@ import React, { useCallback } from 'react';
 import { Linking, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { useStrings } from '../i18n';
-import { edgePadding, layout, useTabSceneColumns } from '../layout';
+import { edgePadding, useTabSceneColumns } from '../layout';
 import { monoFont, palette, tokens } from '../theme';
 import { SUPPORT_CONTACTS, telUrl, whatsappUrl, type SupportContact } from '../fork/support';
 
 /**
  * «الدعم الفني» tab. Two numbers, each with a call action and a WhatsApp action — nothing else,
- * as the operator asked. The only other row is the open-source licences, kept because the app
- * ships third-party code whose notices must stay reachable (GPL/Apache/MIT attribution).
+ * as the operator asked. The legal section that used to sit beside them (and the open-source
+ * licences row it held) was removed at his request; the licence texts themselves stay in the
+ * repository (src/licenses/notices.ts, THIRD_PARTY_NOTICES.md, LICENSE) and are simply not
+ * surfaced in the app.
  */
 
-export interface SupportScreenProps {
-  onOpenLicenses: () => void;
-}
-
-export function SupportScreen({ onOpenLicenses }: SupportScreenProps): React.JSX.Element {
+export function SupportScreen(): React.JSX.Element {
   const s = useStrings();
-  const { insets, twoColumns, contentWidth, columnWidth } = useTabSceneColumns();
-  const columnStyle = { width: columnWidth };
+  const { insets, contentWidth } = useTabSceneColumns();
 
   const open = useCallback((url: string) => {
     Linking.openURL(url).catch(() => {
@@ -56,27 +53,10 @@ export function SupportScreen({ onOpenLicenses }: SupportScreenProps): React.JSX
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={edgePadding(insets, 24)}>
-      <View style={[styles.content, twoColumns && layout.twoColumns, { width: contentWidth }]}>
-        <View style={[styles.column, columnStyle]}>
-          <Text style={styles.title}>{s.supportTitle}</Text>
-          <Text style={styles.intro}>{s.supportIntro}</Text>
-          {SUPPORT_CONTACTS.map(renderContact)}
-        </View>
-
-        <View style={[styles.column, columnStyle]}>
-          <Text style={styles.sectionHeader}>{s.supportLegalHeader}</Text>
-          <Pressable
-            onPress={onOpenLicenses}
-            style={({ pressed }) => [styles.licensesRow, pressed && styles.pressed]}
-            accessibilityRole="button"
-          >
-            <View style={styles.licensesText}>
-              <Text style={styles.licensesTitle}>{s.supportLicensesRow}</Text>
-              <Text style={styles.licensesSubtitle}>{s.supportLicensesSubtitle}</Text>
-            </View>
-            <Text style={styles.chevron}>›</Text>
-          </Pressable>
-        </View>
+      <View style={[styles.content, { width: contentWidth }]}>
+        <Text style={styles.title}>{s.supportTitle}</Text>
+        <Text style={styles.intro}>{s.supportIntro}</Text>
+        {SUPPORT_CONTACTS.map(renderContact)}
       </View>
     </ScrollView>
   );
@@ -88,9 +68,6 @@ const styles = StyleSheet.create({
     backgroundColor: palette.screen,
   },
   content: {
-    gap: 24,
-  },
-  column: {
     gap: 14,
   },
   title: {
@@ -170,46 +147,6 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     fontSize: 14,
     letterSpacing: 0.5,
-  },
-  sectionHeader: {
-    color: palette.dimText,
-    fontFamily: monoFont,
-    fontSize: 12,
-    letterSpacing: 2,
-    textTransform: 'uppercase',
-  },
-  licensesRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderWidth: 1,
-    borderColor: palette.borderDim,
-    backgroundColor: palette.panel,
-    borderRadius: tokens.radiusSm,
-    paddingVertical: 14,
-    paddingHorizontal: 16,
-  },
-  licensesText: {
-    flex: 1,
-    gap: 3,
-  },
-  licensesTitle: {
-    color: palette.bodyText,
-    fontFamily: monoFont,
-    fontWeight: 'bold',
-    fontSize: 14,
-  },
-  licensesSubtitle: {
-    color: palette.dimText,
-    fontFamily: monoFont,
-    fontSize: 12,
-    lineHeight: 17,
-  },
-  chevron: {
-    color: palette.terminalGreen,
-    fontFamily: monoFont,
-    fontSize: 22,
-    paddingLeft: 12,
   },
   pressed: {
     opacity: 0.85,

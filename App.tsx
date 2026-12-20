@@ -9,13 +9,11 @@
  * underneath the other tabs so the MapLibre view keeps its camera/tiles, and
  * Settings/About render as opaque overlays above it.
  *
- * On every platform, deep screens (debug console, split tunneling, licenses,
- * license full text) push over everything including the tab bar, with
- * hardware back (Escape in the desktop client) mapped exactly like their
- * in-header back arrows:
- * LICENSE_TEXT -> LICENSES -> ABOUT, DEBUG -> SETTINGS,
- * SPLIT_TUNNELING -> SETTINGS, any tab -> HOME, HOME -> system default
- * (exit).
+ * On every platform, deep screens (debug console, split tunneling) push over
+ * everything including the tab bar, with hardware back (Escape in the desktop
+ * client) mapped exactly like their in-header back arrows:
+ * DEBUG -> SETTINGS, SPLIT_TUNNELING -> SETTINGS, any tab -> HOME,
+ * HOME -> system default (exit).
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import { AppState, Platform, StatusBar, StyleSheet, View } from 'react-native';
@@ -27,8 +25,6 @@ import { LanguageProvider } from './src/i18n';
 import { subscribeBackPress } from './src/native/backPress';
 import { SupportScreen } from './src/screens/SupportScreen';
 import { DebugScreen } from './src/screens/DebugScreen';
-import { LicenseTextScreen } from './src/screens/LicenseTextScreen';
-import { LicensesScreen } from './src/screens/LicensesScreen';
 import { MainScreen } from './src/screens/MainScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { SplitTunnelingScreen } from './src/screens/SplitTunnelingScreen';
@@ -42,7 +38,7 @@ import { ForkGate } from './src/fork/ForkGate';
 import { palette } from './src/theme';
 
 /** Screens pushed over the tabs (each has its own back arrow). */
-type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | 'LICENSES' | 'LICENSE_TEXT' | null;
+type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | null;
 
 function App(): React.JSX.Element {
   // Upstream's update check is NOT started in this fork: its manifest, its pinned URLs and its
@@ -91,10 +87,6 @@ function AppRoutes(): React.JSX.Element {
   const update = useAppSelector(current => current.update);
 
   const goBack = useCallback((): boolean => {
-    if (subRoute === 'LICENSE_TEXT') {
-      setSubRoute('LICENSES');
-      return true;
-    }
     if (subRoute != null) {
       setSubRoute(null);
       return true;
@@ -121,17 +113,6 @@ function AppRoutes(): React.JSX.Element {
     case 'SPLIT_TUNNELING':
       subScreen = <SplitTunnelingScreen onBack={() => setSubRoute(null)} />;
       break;
-    case 'LICENSES':
-      subScreen = (
-        <LicensesScreen
-          onBack={() => setSubRoute(null)}
-          onOpenFullText={() => setSubRoute('LICENSE_TEXT')}
-        />
-      );
-      break;
-    case 'LICENSE_TEXT':
-      subScreen = <LicenseTextScreen onBack={() => setSubRoute('LICENSES')} />;
-      break;
     default:
       break;
   }
@@ -147,7 +128,7 @@ function AppRoutes(): React.JSX.Element {
             onOpenSplitTunneling={() => setSubRoute('SPLIT_TUNNELING')}
           />
         ) : (
-          <SupportScreen onOpenLicenses={() => setSubRoute('LICENSES')} />
+          <SupportScreen />
         )}
       </View>
     ),
@@ -172,7 +153,7 @@ function AppRoutes(): React.JSX.Element {
           ) : null}
           {tab === 'about' ? (
             <View style={styles.tabOverlay}>
-              <SupportScreen onOpenLicenses={() => setSubRoute('LICENSES')} />
+              <SupportScreen />
             </View>
           ) : null}
           <TabBar active={tab} onSelect={onSelectTab} />

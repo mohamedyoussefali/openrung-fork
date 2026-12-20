@@ -21,13 +21,14 @@
 | `src/screens/ForkLoginScreen.tsx` | شاشة كلمة المرور. |
 | `src/screens/ForkUpdateScreen.tsx` | شاشة التحديث الإجباري (مفيش «تخطّي»). |
 | `android/.../ForkDeviceInfoModule.kt` | بريدج أندرويد بيقرأ ANDROID_ID و`Build.MODEL` و`BuildConfig.VERSION_CODE`. |
-| `android/app/build.gradle` | التوقيع بقى بيقرأ من متغيّرات البيئة، و`versionCode` بقى **24**. |
+| `android/app/build.gradle` | التوقيع بقى بيقرأ من متغيّرات البيئة، و`versionCode` بيزيد مع كل نسخة (دلوقتي **27**). |
 | `fork/make-update-manifest.mjs` | سكربت توقيع ملف الإصدار. |
 | `fork/update-manifest.example.json` | مثال ملف الإصدار. |
 | `fork/update-policy.json` | الحد الأدنى المسموح (`min_supported_version_code`) ونصوص الإصدار — اللي بتعدّله مع كل تحديث إجباري. |
 | `.github/workflows/release.yml` | بيبني المحرّك + APK موقّع + ملف إصدار موقّع وينشرهم على Release. |
 | `fork/openrung_supabase.sql` | سكيما قاعدة البيانات (اتعملت لمشروع Supabase). |
 | `__tests__/core/forkUpdate.test.ts` | 13 اختبار لقرار التحديث والتوقيع. |
+| `src/screens/SupportScreen.tsx` | تبويب «الدعم الفني»: رقمين، كل واحد فيه اتصال وواتساب. قسم «قانوني» اللي كان جنبهم اتشال بالكامل في 1.0.6 بطلب صاحب المشروع. |
 
 اللي **مش** اتغير: محرّك الاتصال، الواجهة الأصلية، اللغات الأصلية.
 
@@ -175,7 +176,7 @@ https://github.com/<اسمك>/<اسم-الريبو>/releases/latest/download/ope
 ### ج) ملاحظات بناء
 
 - **رقم الحزمة** `com.openrung.mobile` زي الأصل. يعني: لو حد عنده نسخة OpenRung الرسمية، لازم يمسحها الأول قبل ما يثبّت نسختك (التوقيع مختلف). لو عايز تطبيق منفصل تمامًا، غيّر `applicationId` في `android/app/build.gradle` **قبل** أول نسخة توزّعها — بعد كده ماينفعش.
-- `versionCode` لازم يزيد مع كل نسخة. دلوقتي 24.
+- `versionCode` لازم يزيد مع كل نسخة. دلوقتي 27.
 - iOS مبني على نفس الكود بس **متجرّبش** (محتاج ماك + Xcode + حساب آبل).
 
 ---
@@ -197,3 +198,4 @@ npx react-native bundle --platform android --dev false --entry-file index.js \
 - **الـIP** بيتسجل للمتابعة بس — بيتغيّر مع الشبكة، فمش ربط.
 - **ملف الإصدار لو مش موقّع** مايقفلش التطبيق (بس بيعرض ملاحظة).
 - **لغة البورمية (my)** في النصوص الجديدة لسه إنجليزي — التطبيق ده بيتشغّل بالعربي والإنجليزي.
+- **نصوص التراخيص** مش ظاهرة جوه التطبيق (قسم «قانوني» اتشال في 1.0.6). النصوص نفسها محفوظة في الريبو: `LICENSE` و`THIRD_PARTY_NOTICES.md` و`src/licenses/notices.ts`، ونسخة كاملة من الكود بتتنزّل مع كل Release في `openrung-fork-source-<الإصدار>.zip`.

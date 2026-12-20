@@ -211,9 +211,6 @@ export const ar: Partial<Strings> = {
   supportIntro: 'للتواصل والدعم الفني، كلّمنا أو ابعتلنا رسالة على واتساب.',
   supportCall: 'اتصال',
   supportWhatsApp: 'واتساب',
-  supportLegalHeader: 'قانوني',
-  supportLicensesRow: 'تراخيص مفتوحة المصدر',
-  supportLicensesSubtitle: 'إشعارات وتراخيص المكوّنات الخارجية',
   actionCopy: 'نسخ',
   actionCopied: 'تم النسخ',
 };

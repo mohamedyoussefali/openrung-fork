@@ -229,9 +229,6 @@ export const my: Partial<Strings> = {
   supportIntro: 'For help and technical support, call us or message us on WhatsApp.',
   supportCall: 'CALL',
   supportWhatsApp: 'WhatsApp',
-  supportLegalHeader: 'Legal',
-  supportLicensesRow: 'Open-source licenses',
-  supportLicensesSubtitle: 'Third-party notices and licence texts',
   actionCopy: 'ကူးယူရန်',
   actionCopied: 'ကူးယူပြီး',
 };

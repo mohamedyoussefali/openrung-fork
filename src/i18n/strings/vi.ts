@@ -216,9 +216,6 @@ export const vi: Partial<Strings> = {
   supportIntro: 'Để được giúp đỡ và hỗ trợ kỹ thuật, hãy gọi hoặc nhắn WhatsApp cho chúng tôi.',
   supportCall: 'GỌI',
   supportWhatsApp: 'WhatsApp',
-  supportLegalHeader: 'Pháp lý',
-  supportLicensesRow: 'Giấy phép mã nguồn mở',
-  supportLicensesSubtitle: 'Thông báo và văn bản giấy phép của bên thứ ba',
   actionCopy: 'Sao chép',
   actionCopied: 'Đã sao chép',
 };

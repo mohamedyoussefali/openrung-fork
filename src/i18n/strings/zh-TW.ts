@@ -197,9 +197,6 @@ export const zhTW: Partial<Strings> = {
   supportIntro: '如需協助與技術支援，請致電我們或透過 WhatsApp 聯絡我們。',
   supportCall: '撥打',
   supportWhatsApp: 'WhatsApp',
-  supportLegalHeader: '法律',
-  supportLicensesRow: '開源授權',
-  supportLicensesSubtitle: '第三方聲明與授權條文',
   actionCopy: '複製',
   actionCopied: '已複製',
 };

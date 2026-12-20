@@ -240,9 +240,7 @@ describe('SupportScreen contacts', () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     let tree: ReactTestRenderer.ReactTestRenderer | undefined;
     await ReactTestRenderer.act(async () => {
-      tree = ReactTestRenderer.create(
-        <SupportScreen onOpenLicenses={jest.fn()} />,
-      );
+      tree = ReactTestRenderer.create(<SupportScreen />);
     });
 
     const texts = tree!.root
@@ -253,6 +251,9 @@ describe('SupportScreen contacts', () => {
     expect(texts).toContain('+201550222550');
     expect(texts).toContain('01000708595');
     expect(texts).toContain('+201000708595');
+    // The legal section that used to sit on this page is gone: no header, no licences row.
+    expect(texts).not.toContain('Legal');
+    expect(texts).not.toContain('Open-source licenses');
 
     const byLabel = (label: string) =>
       tree!.root.findAll(
@@ -275,23 +276,4 @@ describe('SupportScreen contacts', () => {
     await unmount(tree!);
   });
 
-  it('keeps the open-source licences reachable', async () => {
-    const onOpenLicenses = jest.fn();
-    let tree: ReactTestRenderer.ReactTestRenderer | undefined;
-    await ReactTestRenderer.act(async () => {
-      tree = ReactTestRenderer.create(<SupportScreen onOpenLicenses={onOpenLicenses} />);
-    });
-
-    await ReactTestRenderer.act(async () => {
-      tree!.root
-        .findAll(node => typeof node.props.onPress === 'function')
-        .find(node =>
-          node.findAllByType(Text).some(text => text.props.children === 'Open-source licenses'),
-        )!
-        .props.onPress();
-      await Promise.resolve();
-    });
-    expect(onOpenLicenses).toHaveBeenCalledTimes(1);
-    await unmount(tree!);
-  });
 });

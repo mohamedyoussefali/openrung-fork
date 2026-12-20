@@ -4,7 +4,9 @@
  * sharing — Android offline APK, iOS App Store link) and DIAGNOSTICS
  * (speed test link, debug console). The desktop client adds a TUN mode switch
  * where its host offers one, and a LOCAL PROXY section outside TUN mode.
- * Version and licenses live on the About tab. The language
+ * Version lives on the About tab; the licence notices are no longer surfaced
+ * in the app (removed at the operator's request — the texts stay in the repo).
+ * The language
  * picker mirrors the production dropdown semantics with a dark-styled modal
  * list; the speed test row opens an external speed test in the system browser
  * and is enabled only while connected, so it measures the tunnel.

@@ -218,9 +218,6 @@ export const tr: Partial<Strings> = {
   supportIntro: 'Yardım ve teknik destek için bizi arayın veya WhatsApp’tan yazın.',
   supportCall: 'ARA',
   supportWhatsApp: 'WhatsApp',
-  supportLegalHeader: 'Yasal',
-  supportLicensesRow: 'Açık kaynak lisansları',
-  supportLicensesSubtitle: 'Üçüncü taraf bildirimleri ve lisans metinleri',
   actionCopy: 'Kopyala',
   actionCopied: 'Kopyalandı',
 };

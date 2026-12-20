@@ -220,9 +220,6 @@ export const fa: Partial<Strings> = {
   supportIntro: 'برای راهنما و پشتیبانی فنی، با ما تماس بگیرید یا در واتس‌اپ پیام بدهید.',
   supportCall: 'تماس',
   supportWhatsApp: 'واتس‌اپ',
-  supportLegalHeader: 'حقوقی',
-  supportLicensesRow: 'مجوزهای متن‌باز',
-  supportLicensesSubtitle: 'اعلامیه‌ها و متن مجوزهای شخص ثالث',
   actionCopy: 'کپی',
   actionCopied: 'کپی شد',
 };
