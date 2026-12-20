@@ -219,15 +219,25 @@ try {
 // pushing again is a no-op and keeps a re-run correct when the repo already existed.
 const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
 console.log(`branch: ${branch}`);
+// Git authenticates from GH_TOKEN through an inline credential helper: the token never lands in
+// the remote URL, .git/config, or a process argument.
+const credentialArgs = [
+  '-c',
+  'credential.helper=',
+  '-c',
+  'credential.helper=!f() { echo "username=x-access-token"; echo "password=${GH_TOKEN}"; }; f',
+];
+const gitEnv = { ...childEnv, GIT_TERMINAL_PROMPT: '0' };
+
 run(`push ${branch} to origin`, () =>
-  execFileSync('git', ['push', 'origin', `${branch}:${branch}`], {
-    env: { ...childEnv, GIT_TERMINAL_PROMPT: '0' },
+  execFileSync('git', [...credentialArgs, 'push', 'origin', `${branch}:${branch}`], {
+    env: gitEnv,
     stdio: 'pipe',
   }),
 );
 run('push tags', () =>
-  execFileSync('git', ['push', 'origin', '--tags'], {
-    env: { ...childEnv, GIT_TERMINAL_PROMPT: '0' },
+  execFileSync('git', [...credentialArgs, 'push', 'origin', '--tags'], {
+    env: gitEnv,
     stdio: 'pipe',
   }),
 );

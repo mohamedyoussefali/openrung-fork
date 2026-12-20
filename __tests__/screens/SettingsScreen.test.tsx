@@ -52,7 +52,7 @@ jest.mock('../../src/native/OpenRungApkShare', () => ({
 }));
 
 import type { NativeVpnState } from '../../src/native/types';
-import { AboutScreen } from '../../src/screens/AboutScreen';
+import { SupportScreen } from '../../src/screens/SupportScreen';
 import { SettingsScreen } from '../../src/screens/SettingsScreen';
 import { applyNativeState, resetStoreForTests } from '../../src/state/store';
 
@@ -147,7 +147,7 @@ describe('SettingsScreen Android APK sharing', () => {
     let tree: ReactTestRenderer.ReactTestRenderer | undefined;
     await ReactTestRenderer.act(async () => {
       tree = ReactTestRenderer.create(
-        <AboutScreen onOpenLicenses={jest.fn()} />,
+        <SupportScreen onOpenLicenses={jest.fn()} />,
       );
     });
 
@@ -316,23 +316,63 @@ describe('SettingsScreen speed test link', () => {
   });
 });
 
-describe('AboutScreen links', () => {
-  it('opens the privacy policy from the About tab', async () => {
+describe('SupportScreen contacts', () => {
+  it('dials a number and opens WhatsApp on another', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
     let tree: ReactTestRenderer.ReactTestRenderer | undefined;
     await ReactTestRenderer.act(async () => {
       tree = ReactTestRenderer.create(
-        <AboutScreen onOpenLicenses={jest.fn()} />,
+        <SupportScreen onOpenLicenses={jest.fn()} />,
       );
     });
 
+    const texts = tree!.root
+      .findAllByType(Text)
+      .map(node => node.props.children)
+      .filter((child): child is string => typeof child === 'string');
+    expect(texts).toContain('01550222550');
+    expect(texts).toContain('+201550222550');
+    expect(texts).toContain('01000708595');
+    expect(texts).toContain('+201000708595');
+
+    const byLabel = (label: string) =>
+      tree!.root.findAll(
+        node => typeof node.props.onPress === 'function' && node.props.accessibilityLabel === label,
+      )[0];
+
     await ReactTestRenderer.act(async () => {
-      findButton(tree!, 'Privacy policy').props.onPress();
+      byLabel('CALL +201550222550').props.onPress();
       await Promise.resolve();
     });
+    expect(openURL).toHaveBeenCalledWith('tel:+201550222550');
 
-    expect(openURL).toHaveBeenCalledWith('https://www.openrung.org/privacy');
+    await ReactTestRenderer.act(async () => {
+      byLabel('WhatsApp +201000708595').props.onPress();
+      await Promise.resolve();
+    });
+    expect(openURL).toHaveBeenCalledWith('https://wa.me/201000708595');
+
     openURL.mockRestore();
+    await unmount(tree!);
+  });
+
+  it('keeps the open-source licences reachable', async () => {
+    const onOpenLicenses = jest.fn();
+    let tree: ReactTestRenderer.ReactTestRenderer | undefined;
+    await ReactTestRenderer.act(async () => {
+      tree = ReactTestRenderer.create(<SupportScreen onOpenLicenses={onOpenLicenses} />);
+    });
+
+    await ReactTestRenderer.act(async () => {
+      tree!.root
+        .findAll(node => typeof node.props.onPress === 'function')
+        .find(node =>
+          node.findAllByType(Text).some(text => text.props.children === 'Open-source licenses'),
+        )!
+        .props.onPress();
+      await Promise.resolve();
+    });
+    expect(onOpenLicenses).toHaveBeenCalledTimes(1);
     await unmount(tree!);
   });
 });

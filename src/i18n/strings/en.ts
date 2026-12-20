@@ -84,7 +84,7 @@ export const en = {
   // --- Redesigned shell (tabs, home overlay, about) ---
   tabHome: 'Home',
   tabSettings: 'Settings',
-  tabAbout: 'About us',
+  tabAbout: 'Support',
   homeTagline: 'relay network',
   // Home header slogan. Each line of this value is drawn on its own line.
   homeSlogan: 'Internet access is a right,\nnot a privilege',
@@ -192,6 +192,13 @@ export const en = {
   desktopTunModeSubtitleOn: 'On. All traffic from this device goes through OpenRung.',
   desktopTunModeRestartNote: 'Turning it on restarts OpenRung with administrator rights.',
   desktopTunModeRequiresDisconnect: 'Disconnect to change the mode.',
+  supportTitle: 'Support',
+  supportIntro: 'For help and technical support, call us or message us on WhatsApp.',
+  supportCall: 'CALL',
+  supportWhatsApp: 'WhatsApp',
+  supportLegalHeader: 'Legal',
+  supportLicensesRow: 'Open-source licenses',
+  supportLicensesSubtitle: 'Third-party notices and licence texts',
   // --- Fork additions: the password gate and the forced-update gate (src/fork, src/screens/Fork*) ---
   forkChecking: 'Checking\u2026',
   forkPasswordTitle: 'Enter your password',
@@ -210,14 +217,15 @@ export const en = {
   forkLoginNetwork: 'Could not reach the server. Check your connection and try again.',
   forkLoginNotConfigured:
     'This build is not configured yet: the Supabase URL and anon key are missing.',
-  forkUpdateTitle: 'Update required',
-  forkUpdateBody: 'This version can no longer be used. Install the new version to continue.',
+  forkUpdateTitle: 'Update first',
+  forkUpdateBody: 'A newer version is required. Install it, then open the app again and log in with your password.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `Installed ${installed} \u00b7 latest ${latest}`,
-  forkUpdateAction: 'DOWNLOAD THE UPDATE',
+  forkUpdateAction: 'DOWNLOAD AND INSTALL',
   forkUpdateActionShort: 'UPDATE',
   forkUpdateOptionalTitle: 'A new version is available',
   forkUpdateOptionalBody: (latest: string) => `Version ${latest} is out. Updating takes a minute.`,
+  forkUpdateAfterInstall: 'After installing, open the app again — your password still works.',
   forkUpdateLater: 'Later',
   forkVersionLabel: (version: string) => `Version ${version}`,
   actionCopy: 'Copy',

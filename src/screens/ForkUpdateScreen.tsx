@@ -40,6 +40,7 @@ export function ForkUpdateScreen({
           <Text style={styles.versions}>
             {s.forkUpdateVersionTransition(installedLabel, latestLabel)}
           </Text>
+          <Text style={styles.after}>{s.forkUpdateAfterInstall}</Text>
           {notes !== null ? <Text style={styles.notes}>{notes}</Text> : null}
         </View>
         <View style={styles.footer}>
@@ -88,6 +89,12 @@ const styles = StyleSheet.create({
     color: palette.dimText,
     fontFamily: monoFont,
     fontSize: 13,
+  },
+  after: {
+    color: palette.relayLine,
+    fontFamily: monoFont,
+    fontSize: 13,
+    lineHeight: 20,
   },
   notes: {
     color: palette.dimText,

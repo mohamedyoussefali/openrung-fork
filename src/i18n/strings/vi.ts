@@ -33,7 +33,7 @@ export const vi: Partial<Strings> = {
   // Redesigned shell (tabs / about / section headers).
   tabHome: 'Trang chủ',
   tabSettings: 'Cài đặt',
-  tabAbout: 'Về chúng tôi',
+  tabAbout: 'Hỗ trợ',
   aboutTitle: 'Về chúng tôi',
   relayAuto: 'tự động chọn relay',
   widgetStatusDisconnected: 'Chưa\nkết nối',
@@ -208,17 +208,25 @@ export const vi: Partial<Strings> = {
   forkLoginNetwork: 'Không kết nối được máy chủ. Kiểm tra mạng và thử lại.',
   forkLoginNotConfigured:
     'Bản dựng này chưa được cấu hình: thiếu địa chỉ Supabase và khóa ẩn danh.',
-  forkUpdateTitle: 'Cần cập nhật',
-  forkUpdateBody: 'Phiên bản này không còn dùng được. Hãy cài bản mới để tiếp tục.',
+  forkUpdateTitle: 'Hãy cập nhật trước',
+  forkUpdateBody: 'Cần phiên bản mới hơn. Hãy cài đặt, sau đó mở lại ứng dụng và đăng nhập bằng mật khẩu của bạn.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `Đã cài ${installed} · mới nhất ${latest}`,
-  forkUpdateAction: 'TẢI BẢN CẬP NHẬT',
+  forkUpdateAction: 'TẢI VÀ CÀI ĐẶT',
   forkUpdateActionShort: 'CẬP NHẬT',
   forkUpdateOptionalTitle: 'Đã có phiên bản mới',
   forkUpdateOptionalBody: (latest: string) =>
     `Phiên bản ${latest} đã ra mắt. Cập nhật mất khoảng một phút.`,
+  forkUpdateAfterInstall: 'Sau khi cài, hãy mở lại ứng dụng — mật khẩu vẫn dùng được.',
   forkUpdateLater: 'Để sau',
   forkVersionLabel: (version: string) => `Phiên bản ${version}`,
+  supportTitle: 'Hỗ trợ',
+  supportIntro: 'Để được giúp đỡ và hỗ trợ kỹ thuật, hãy gọi hoặc nhắn WhatsApp cho chúng tôi.',
+  supportCall: 'GỌI',
+  supportWhatsApp: 'WhatsApp',
+  supportLegalHeader: 'Pháp lý',
+  supportLicensesRow: 'Giấy phép mã nguồn mở',
+  supportLicensesSubtitle: 'Thông báo và văn bản giấy phép của bên thứ ba',
   actionCopy: 'Sao chép',
   actionCopied: 'Đã sao chép',
 };

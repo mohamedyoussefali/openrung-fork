@@ -117,9 +117,9 @@ describe('deriveForkUpdateTier', () => {
     expect(deriveForkUpdateTier(25, parsed)).toBe('mandatory');
   });
 
-  it('only notices a build between the floor and the latest code', () => {
-    expect(deriveForkUpdateTier(26, parsed)).toBe('optional');
-    expect(deriveForkUpdateTier(29, parsed)).toBe('optional');
+  it('blocks a build between the floor and the latest code too — this fork forces every update', () => {
+    expect(deriveForkUpdateTier(26, parsed)).toBe('mandatory');
+    expect(deriveForkUpdateTier(29, parsed)).toBe('mandatory');
   });
 
   it('is satisfied at the latest code', () => {

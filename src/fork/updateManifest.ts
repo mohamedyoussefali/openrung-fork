@@ -310,9 +310,11 @@ export function decodeForkManifestBody(raw: string): DecodedForkManifest | null 
 }
 
 /**
- * The whole gate policy in one pure function:
- * below the floor → 'mandatory' (blocking), below latest → 'optional' (notice), else 'ok'.
- * An unknown installed code (a platform without the native module) never blocks.
+ * The whole gate policy in one pure function. This fork ALWAYS forces the update: anything older
+ * than the advertised latest is 'mandatory', which blocks before the password screen. 'optional'
+ * is kept in the type for a future non-blocking release, but nothing produces it today — the
+ * operator's rule is that every published build replaces the previous one. An unknown installed
+ * code (a platform without the native module) never blocks.
  */
 export function deriveForkUpdateTier(
   installedVersionCode: number,
@@ -328,7 +330,8 @@ export function deriveForkUpdateTier(
     return 'mandatory';
   }
   if (installedVersionCode < payload.latestVersionCode) {
-    return 'optional';
+    // Not a nudge: the operator ships one live version at a time.
+    return 'mandatory';
   }
   return 'ok';
 }

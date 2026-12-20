@@ -33,7 +33,7 @@ export const ru: Partial<Strings> = {
   // Redesigned shell (tabs / about / section headers).
   tabHome: 'Главная',
   tabSettings: 'Настройки',
-  tabAbout: 'О нас',
+  tabAbout: 'Поддержка',
   aboutTitle: 'О нас',
   relayAuto: 'автовыбор реле',
   widgetStatusDisconnected: 'Не\nподключено',
@@ -213,17 +213,25 @@ export const ru: Partial<Strings> = {
   forkLoginNetwork: 'Не удалось связаться с сервером. Проверьте подключение и повторите.',
   forkLoginNotConfigured:
     'Сборка ещё не настроена: отсутствуют адрес Supabase и анонимный ключ.',
-  forkUpdateTitle: 'Требуется обновление',
-  forkUpdateBody: 'Эта версия больше не работает. Установите новую версию, чтобы продолжить.',
+  forkUpdateTitle: 'Сначала обновите',
+  forkUpdateBody: 'Нужна более новая версия. Установите её, затем откройте приложение снова и войдите со своим паролем.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `Установлено ${installed} · последняя ${latest}`,
-  forkUpdateAction: 'СКАЧАТЬ ОБНОВЛЕНИЕ',
+  forkUpdateAction: 'СКАЧАТЬ И УСТАНОВИТЬ',
   forkUpdateActionShort: 'ОБНОВИТЬ',
   forkUpdateOptionalTitle: 'Доступна новая версия',
   forkUpdateOptionalBody: (latest: string) =>
     `Вышла версия ${latest}. Обновление займёт около минуты.`,
+  forkUpdateAfterInstall: 'После установки откройте приложение снова — пароль продолжает работать.',
   forkUpdateLater: 'Позже',
   forkVersionLabel: (version: string) => `Версия ${version}`,
+  supportTitle: 'Поддержка',
+  supportIntro: 'За помощью и технической поддержкой позвоните нам или напишите в WhatsApp.',
+  supportCall: 'ПОЗВОНИТЬ',
+  supportWhatsApp: 'WhatsApp',
+  supportLegalHeader: 'Правовая информация',
+  supportLicensesRow: 'Открытые лицензии',
+  supportLicensesSubtitle: 'Уведомления и тексты лицензий третьих сторон',
   actionCopy: 'Копировать',
   actionCopied: 'Скопировано',
 };

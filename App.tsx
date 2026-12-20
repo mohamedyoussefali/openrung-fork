@@ -25,7 +25,7 @@ import { NativeTabs } from './src/components/NativeTabs';
 import { TabBar, type AppTab } from './src/components/TabBar';
 import { LanguageProvider } from './src/i18n';
 import { subscribeBackPress } from './src/native/backPress';
-import { AboutScreen } from './src/screens/AboutScreen';
+import { SupportScreen } from './src/screens/SupportScreen';
 import { DebugScreen } from './src/screens/DebugScreen';
 import { LicenseTextScreen } from './src/screens/LicenseTextScreen';
 import { LicensesScreen } from './src/screens/LicensesScreen';
@@ -147,7 +147,7 @@ function AppRoutes(): React.JSX.Element {
             onOpenSplitTunneling={() => setSubRoute('SPLIT_TUNNELING')}
           />
         ) : (
-          <AboutScreen onOpenLicenses={() => setSubRoute('LICENSES')} />
+          <SupportScreen onOpenLicenses={() => setSubRoute('LICENSES')} />
         )}
       </View>
     ),
@@ -172,7 +172,7 @@ function AppRoutes(): React.JSX.Element {
           ) : null}
           {tab === 'about' ? (
             <View style={styles.tabOverlay}>
-              <AboutScreen onOpenLicenses={() => setSubRoute('LICENSES')} />
+              <SupportScreen onOpenLicenses={() => setSubRoute('LICENSES')} />
             </View>
           ) : null}
           <TabBar active={tab} onSelect={onSelectTab} />

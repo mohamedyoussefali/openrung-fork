@@ -33,7 +33,7 @@ export const fa: Partial<Strings> = {
   // Redesigned shell (tabs / about / section headers).
   tabHome: 'خانه',
   tabSettings: 'تنظیمات',
-  tabAbout: 'درباره ما',
+  tabAbout: 'پشتیبانی',
   aboutTitle: 'درباره ما',
   relayAuto: 'انتخاب خودکار رله',
   widgetStatusDisconnected: 'متصل\nنیست',
@@ -212,17 +212,25 @@ export const fa: Partial<Strings> = {
   forkLoginNetwork: 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
   forkLoginNotConfigured:
     'این نسخه هنوز تنظیم نشده است: نشانی Supabase و کلید عمومی موجود نیست.',
-  forkUpdateTitle: 'به‌روزرسانی لازم است',
-  forkUpdateBody: 'این نسخه دیگر قابل استفاده نیست. برای ادامه نسخهٔ جدید را نصب کنید.',
+  forkUpdateTitle: 'اول به‌روزرسانی کنید',
+  forkUpdateBody: 'نسخهٔ جدیدتری لازم است. آن را نصب کنید، سپس برنامه را دوباره باز کنید و با گذرواژه وارد شوید.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `نصب‌شده ${installed} · آخرین ${latest}`,
-  forkUpdateAction: 'دانلود به‌روزرسانی',
+  forkUpdateAction: 'دانلود و نصب',
   forkUpdateActionShort: 'به‌روزرسانی',
   forkUpdateOptionalTitle: 'نسخهٔ جدید موجود است',
   forkUpdateOptionalBody: (latest: string) =>
     `نسخهٔ ${latest} منتشر شد. به‌روزرسانی حدود یک دقیقه طول می‌کشد.`,
+  forkUpdateAfterInstall: 'پس از نصب، برنامه را دوباره باز کنید — گذرواژه همچنان کار می‌کند.',
   forkUpdateLater: 'بعداً',
   forkVersionLabel: (version: string) => `نسخه ${version}`,
+  supportTitle: 'پشتیبانی',
+  supportIntro: 'برای راهنما و پشتیبانی فنی، با ما تماس بگیرید یا در واتس‌اپ پیام بدهید.',
+  supportCall: 'تماس',
+  supportWhatsApp: 'واتس‌اپ',
+  supportLegalHeader: 'حقوقی',
+  supportLicensesRow: 'مجوزهای متن‌باز',
+  supportLicensesSubtitle: 'اعلامیه‌ها و متن مجوزهای شخص ثالث',
   actionCopy: 'کپی',
   actionCopied: 'کپی شد',
 };
