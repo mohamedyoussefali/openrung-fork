@@ -158,11 +158,13 @@ console.log(`repository: ${fullName}`);
 
 // 2) Create the repository (public) if it does not exist.
 let exists = false;
-try {
-  gh(['repo', 'view', fullName, '--json', 'url']);
-  exists = true;
-} catch {
-  exists = false;
+if (!args.dryRun) {
+  try {
+    gh(['repo', 'view', fullName, '--json', 'url']);
+    exists = true;
+  } catch {
+    exists = false;
+  }
 }
 
 if (exists) {
@@ -185,16 +187,16 @@ if (exists) {
   );
 }
 
-// 3) Push this branch and every tag. `--source . --push` above already pushed the first time.
-const branch = run('read the current branch', () => execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim());
-if (!exists) {
-  run(`push ${branch} to origin`, () =>
-    execFileSync('git', ['push', 'origin', `${branch}:${branch}`], {
-      env: { ...childEnv, GIT_TERMINAL_PROMPT: '0' },
-      stdio: 'pipe',
-    }),
-  );
-}
+// 3) Push this branch and every tag. `--source . --push` above already pushed the first time;
+// pushing again is a no-op and keeps a re-run correct when the repo already existed.
+const branch = execFileSync('git', ['rev-parse', '--abbrev-ref', 'HEAD'], { encoding: 'utf8' }).trim();
+console.log(`branch: ${branch}`);
+run(`push ${branch} to origin`, () =>
+  execFileSync('git', ['push', 'origin', `${branch}:${branch}`], {
+    env: { ...childEnv, GIT_TERMINAL_PROMPT: '0' },
+    stdio: 'pipe',
+  }),
+);
 run('push tags', () =>
   execFileSync('git', ['push', 'origin', '--tags'], {
     env: { ...childEnv, GIT_TERMINAL_PROMPT: '0' },
