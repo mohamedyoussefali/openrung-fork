@@ -29,11 +29,6 @@ import { SettingPanel } from '../components/SettingPanel';
 import { APP_VERSION, AppConfig } from '../config';
 import { languageOptions, useLanguage, useStrings } from '../i18n';
 import { edgePadding, layout, useTabSceneColumns } from '../layout';
-import {
-  apkShareErrorCode,
-  isApkShareAvailable,
-  shareInstalledApk,
-} from '../native/OpenRungApkShare';
 import { OpenRungDesktop } from '../native/OpenRungDesktop';
 import { useAppSelector } from '../state/store';
 import { openAppUpdate } from '../state/updateCheck';
@@ -66,16 +61,6 @@ export function SettingsScreen({
   );
   const update = useAppSelector(current => current.update);
   const splitTunnel = useAppSelector(current => current.splitTunnel);
-
-  const onShareApk = useCallback(() => {
-    shareInstalledApk(s.shareApkTitle).catch(error => {
-      const message =
-        apkShareErrorCode(error) === 'E_SPLIT_APK_INSTALL'
-          ? s.shareApkSplitInstallError
-          : s.shareApkErrorBody;
-      Alert.alert(s.shareApkErrorTitle, message);
-    });
-  }, [s]);
 
   const onShareAppStore = useCallback(() => {
     Share.share(
@@ -123,13 +108,6 @@ export function SettingsScreen({
               }
               onPress={onOpenSplitTunneling}
             />
-            {isApkShareAvailable ? (
-              <SettingPanel
-                title={s.shareApkTitle}
-                subtitle={s.shareApkSubtitle}
-                onPress={onShareApk}
-              />
-            ) : null}
             {isAppStoreShareAvailable ? (
               <SettingPanel
                 title={s.shareAppStoreTitle}

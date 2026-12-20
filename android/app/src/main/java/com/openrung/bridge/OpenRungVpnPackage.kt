@@ -10,7 +10,6 @@ class OpenRungVpnPackage : ReactPackage {
         listOf(
             OpenRungVpnModule(reactContext),
             OpenRungBrokerModule(reactContext),
-            OpenRungApkShareModule(reactContext),
             OpenRungAppListModule(reactContext),
             OpenRungWidgetModule(reactContext),
             OpenRungInstallSourceModule(reactContext),

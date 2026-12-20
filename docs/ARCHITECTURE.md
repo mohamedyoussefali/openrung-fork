@@ -381,7 +381,7 @@ blocks a connect.
 ### Android-only offline APK sharing
 
 The Settings tab's General section has a "Share OpenRung offline" row that calls
-the separate `OpenRungApkShare` native module. `InstalledApkProvider` exposes
+the separate `OpenRungApkShare` native module (removed in this fork — see README-FORK-AR.md). `InstalledApkProvider` exposes
 one exact, read-only `content://` URI for the package's own installed APK and
 the module opens the standard `ACTION_SEND` chooser with a temporary read
 grant. The provider streams `ApplicationInfo.sourceDir` directly, so sharing
@@ -439,7 +439,7 @@ in the published connectcore module (ADR-003 B2). Kotlin owns OS mechanics:
   and recents. `bridge/OpenRungVpnModule.kt` exposes that state to React Native.
 - The separate directory/map broker module uses `NativeBrokerTransport` and
   the shared brokerapi binding. It does not orchestrate VPN sessions.
-- `bridge/OpenRungApkShareModule.kt` and `share/InstalledApkProvider.kt` expose
+- (removed in this fork) `bridge/OpenRungApkShareModule.kt` and `share/InstalledApkProvider.kt` expose
   the installed monolithic APK through a temporary URI grant.
 - `bridge/OpenRungInstallSourceModule.kt` and `update/UpdateDestination.kt` send
   a Google Play install's "Update" buttons to its Play listing; every other
