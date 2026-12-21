@@ -55,6 +55,7 @@ async function renderSettings(
         onOpenDebug={jest.fn()}
         onOpenSplitTunneling={onOpenSplitTunneling}
         onOpenSpeedTest={onOpenSpeedTest}
+        onOpenAdmin={jest.fn()}
       />,
     );
   });
