@@ -23,6 +23,7 @@ import { NativeTabs } from './src/components/NativeTabs';
 import { TabBar, type AppTab } from './src/components/TabBar';
 import { LanguageProvider } from './src/i18n';
 import { subscribeBackPress } from './src/native/backPress';
+import { AdminScreen } from './src/screens/AdminScreen';
 import { SupportScreen } from './src/screens/SupportScreen';
 import { DebugScreen } from './src/screens/DebugScreen';
 import { MainScreen } from './src/screens/MainScreen';
@@ -39,7 +40,7 @@ import { ForkGate } from './src/fork/ForkGate';
 import { palette } from './src/theme';
 
 /** Screens pushed over the tabs (each has its own back arrow). */
-type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | 'SPEED_TEST' | null;
+type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | 'SPEED_TEST' | 'ADMIN' | null;
 
 function App(): React.JSX.Element {
   // Upstream's update check is NOT started in this fork: its manifest, its pinned URLs and its
@@ -117,6 +118,9 @@ function AppRoutes(): React.JSX.Element {
     case 'SPEED_TEST':
       subScreen = <SpeedTestScreen onBack={() => setSubRoute(null)} />;
       break;
+    case 'ADMIN':
+      subScreen = <AdminScreen onBack={() => setSubRoute(null)} />;
+      break;
     default:
       break;
   }
@@ -131,6 +135,7 @@ function AppRoutes(): React.JSX.Element {
             onOpenDebug={() => setSubRoute('DEBUG')}
             onOpenSplitTunneling={() => setSubRoute('SPLIT_TUNNELING')}
             onOpenSpeedTest={() => setSubRoute('SPEED_TEST')}
+            onOpenAdmin={() => setSubRoute('ADMIN')}
           />
         ) : (
           <SupportScreen />
@@ -153,7 +158,8 @@ function AppRoutes(): React.JSX.Element {
               <SettingsScreen
                 onOpenDebug={() => setSubRoute('DEBUG')}
                 onOpenSplitTunneling={() => setSubRoute('SPLIT_TUNNELING')}
-            onOpenSpeedTest={() => setSubRoute('SPEED_TEST')}
+                onOpenSpeedTest={() => setSubRoute('SPEED_TEST')}
+                onOpenAdmin={() => setSubRoute('ADMIN')}
               />
             </View>
           ) : null}

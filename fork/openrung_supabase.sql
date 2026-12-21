@@ -29,6 +29,7 @@ alter table public.app_users add column if not exists status         text not nu
 alter table public.app_users add column if not exists password_epoch integer not null default 0;
 alter table public.app_users add column if not exists blocked_reason text;
 alter table public.app_users add column if not exists blocked_at     timestamptz;
+alter table public.app_users add column if not exists is_admin       boolean not null default false;
 
 -- ---------- sessions ----------
 create table if not exists public.app_sessions (
@@ -173,7 +174,8 @@ begin
            ip = coalesce(p_ip, ip)
      where id = s.id;
     update public.app_users set last_ip = p_ip, last_seen_at = now() where id = u.id;
-    return jsonb_build_object('ok', true, 'session', s.id, 'name', u.full_name);
+    return jsonb_build_object('ok', true, 'session', s.id, 'name', u.full_name,
+                              'is_admin', coalesce(u.is_admin, false));
   end if;
 
   -- otherwise a fresh session, ending anything older on this device
@@ -189,7 +191,8 @@ begin
      set last_ip = p_ip, last_seen_at = now()
    where id = u.id;
 
-  return jsonb_build_object('ok', true, 'session', s_id, 'name', u.full_name);
+  return jsonb_build_object('ok', true, 'session', s_id, 'name', u.full_name,
+                            'is_admin', coalesce(u.is_admin, false));
 end;
 $$;
 
@@ -367,6 +370,346 @@ begin
 end;
 $$;
 
+-- ---------- in-app administrator dashboard ----------
+-- Every one of these is authorized by the CALLER'S SESSION, never by a flag the app sends.
+-- app_admin_caller() maps a session id to its user and returns that row only when the user is
+-- active, is an administrator, and the session still matches the current password epoch. A
+-- patched client that shows the dashboard still cannot call anything: the check runs here.
+create or replace function public.app_admin_caller(p_session uuid)
+returns public.app_users
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare a public.app_users;
+        s public.app_sessions;
+begin
+  if p_session is null then
+    return null;
+  end if;
+
+  select * into s from public.app_sessions
+   where id = p_session and ended_at is null;
+  if s.id is null then
+    return null;
+  end if;
+
+  select * into a from public.app_users where id = s.user_id;
+  if a.id is null then
+    return null;
+  end if;
+  if a.status <> 'active' or not coalesce(a.is_admin, false) then
+    return null;
+  end if;
+  if s.password_epoch <> a.password_epoch then
+    return null;
+  end if;
+
+  return a;
+end;
+$$;
+
+-- Does this session belong to an administrator? The app asks once after login so it can show
+-- or hide the entry point; hiding it is convenience, the enforcement is in every call below.
+create or replace function public.app_admin_ping(p_session uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+  return jsonb_build_object('ok', true, 'is_admin', true, 'name', me.full_name);
+end;
+$$;
+
+-- Who is online right now, and every user with the state the dashboard shows.
+create or replace function public.app_admin_overview(p_session uuid)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+
+  return jsonb_build_object(
+    'ok', true,
+    'me', me.id,
+    'users', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', u.id,
+               'name', u.full_name,
+               'status', u.status,
+               'is_admin', coalesce(u.is_admin, false),
+               'device_model', u.device_model,
+               'last_seen_at', u.last_seen_at,
+               'bound_at', u.bound_at,
+               'online', exists (
+                 select 1 from public.app_sessions s
+                  where s.user_id = u.id and s.ended_at is null and s.tunnel_up
+                    and s.last_seen_at > now() - interval '2 minutes'),
+               'idle_seconds', (
+                 select extract(epoch from (now() - max(s.last_seen_at)))::int
+                   from public.app_sessions s where s.user_id = u.id)
+             ) order by u.full_name)
+        from public.app_users u), '[]'::jsonb),
+    'online', coalesce((
+      select jsonb_agg(jsonb_build_object(
+               'id', u.id,
+               'name', u.full_name,
+               'device_model', s.device_model,
+               'last_seen_at', s.last_seen_at,
+               'idle_seconds', extract(epoch from (now() - s.last_seen_at))::int
+             ) order by s.last_seen_at desc)
+        from public.app_sessions s
+        join public.app_users u on u.id = s.user_id
+       where s.ended_at is null and s.tunnel_up
+         and s.last_seen_at > now() - interval '2 minutes'), '[]'::jsonb)
+  );
+end;
+$$;
+
+create or replace function public.app_admin_add_user(
+  p_session uuid, p_name text, p_password text
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare me public.app_users;
+        v_id uuid;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+  if coalesce(trim(p_name), '') = '' or coalesce(p_password, '') = '' then
+    return jsonb_build_object('ok', false, 'reason', 'invalid');
+  end if;
+  if exists (select 1 from public.app_users where full_name = trim(p_name)) then
+    return jsonb_build_object('ok', false, 'reason', 'exists');
+  end if;
+
+  insert into public.app_users(full_name, password_hash)
+  values (trim(p_name), crypt(p_password, gen_salt('bf')))
+  returning id into v_id;
+
+  return jsonb_build_object('ok', true, 'id', v_id);
+end;
+$$;
+
+create or replace function public.app_admin_set_password(
+  p_session uuid, p_user_id uuid, p_password text
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare me public.app_users;
+        n integer;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+  if coalesce(p_password, '') = '' then
+    return jsonb_build_object('ok', false, 'reason', 'invalid');
+  end if;
+
+  -- The password trigger bumps password_epoch, so the target's live tunnel ends on its next beat.
+  update public.app_users
+     set password_hash = crypt(p_password, gen_salt('bf'))
+   where id = p_user_id;
+  get diagnostics n = row_count;
+  if n = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'missing');
+  end if;
+
+  update public.app_sessions set ended_at = now(), tunnel_up = false
+   where user_id = p_user_id and ended_at is null;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+create or replace function public.app_admin_revoke_password(
+  p_session uuid, p_user_id uuid
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public, extensions
+as $$
+declare me public.app_users;
+        n integer;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+
+  update public.app_users
+     set password_hash = crypt(encode(gen_random_bytes(24), 'hex'), gen_salt('bf'))
+   where id = p_user_id;
+  get diagnostics n = row_count;
+  if n = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'missing');
+  end if;
+
+  update public.app_sessions set ended_at = now(), tunnel_up = false
+   where user_id = p_user_id and ended_at is null;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+create or replace function public.app_admin_block(
+  p_session uuid, p_user_id uuid, p_reason text default null
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+        n integer;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+  if p_user_id = me.id then
+    return jsonb_build_object('ok', false, 'reason', 'self');
+  end if;
+
+  update public.app_users
+     set status = 'blocked', blocked_reason = p_reason, blocked_at = now()
+   where id = p_user_id;
+  get diagnostics n = row_count;
+  if n = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'missing');
+  end if;
+
+  update public.app_sessions set ended_at = now(), tunnel_up = false
+   where user_id = p_user_id and ended_at is null;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+create or replace function public.app_admin_unblock(
+  p_session uuid, p_user_id uuid
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+        n integer;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+
+  update public.app_users
+     set status = 'active', blocked_reason = null, blocked_at = null
+   where id = p_user_id;
+  get diagnostics n = row_count;
+  if n = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'missing');
+  end if;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+create or replace function public.app_admin_delete(
+  p_session uuid, p_user_id uuid
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+        n integer;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+  if p_user_id = me.id then
+    return jsonb_build_object('ok', false, 'reason', 'self');
+  end if;
+
+  delete from public.app_users where id = p_user_id;
+  get diagnostics n = row_count;
+  if n = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'missing');
+  end if;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+-- End the live sessions but keep the account. The device's next heartbeat answers 'relogin',
+-- so its tunnel comes down within about a minute.
+create or replace function public.app_admin_kick(
+  p_session uuid, p_user_id uuid
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+
+  update public.app_sessions set ended_at = now(), tunnel_up = false
+   where user_id = p_user_id and ended_at is null;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
+create or replace function public.app_admin_set_admin(
+  p_session uuid, p_user_id uuid, p_is_admin boolean
+) returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare me public.app_users;
+        n integer;
+begin
+  me := public.app_admin_caller(p_session);
+  if me.id is null then
+    return jsonb_build_object('ok', false, 'reason', 'not_admin');
+  end if;
+  if p_user_id = me.id and not p_is_admin then
+    return jsonb_build_object('ok', false, 'reason', 'self');
+  end if;
+
+  update public.app_users set is_admin = p_is_admin where id = p_user_id;
+  get diagnostics n = row_count;
+  if n = 0 then
+    return jsonb_build_object('ok', false, 'reason', 'missing');
+  end if;
+
+  return jsonb_build_object('ok', true);
+end;
+$$;
+
 -- ---------- who is online right now ----------
 -- Online = signed in with the password AND the tunnel is up AND a heartbeat landed in the
 -- last two minutes. A phone in the background with the VPN running is online; a phone with
@@ -401,6 +744,7 @@ revoke execute on function public.unblock_user(text)               from public;
 revoke execute on function public.revoke_user_password(text)       from public;
 revoke execute on function public.delete_user(text)                from public;
 revoke execute on function public.app_users_password_epoch()       from public;
+revoke execute on function public.app_admin_caller(uuid)           from public;
 
 revoke execute on function public.app_login(text, text, text, text) from public;
 revoke execute on function public.app_heartbeat(uuid, text)         from public;
@@ -411,6 +755,39 @@ grant execute on function public.app_login(text, text, text, text) to anon;
 grant execute on function public.app_heartbeat(uuid, text)         to anon;
 grant execute on function public.app_tunnel_stop(uuid)             to anon;
 grant execute on function public.app_logout(uuid)                  to anon;
+
+-- The dashboard functions are callable with the anon key on purpose: the app has no other key.
+-- Each one authorizes the caller from its session before doing anything.
+revoke execute on function public.app_admin_ping(uuid)                       from public;
+revoke execute on function public.app_admin_overview(uuid)                   from public;
+revoke execute on function public.app_admin_add_user(uuid, text, text)       from public;
+revoke execute on function public.app_admin_set_password(uuid, uuid, text)   from public;
+revoke execute on function public.app_admin_revoke_password(uuid, uuid)      from public;
+revoke execute on function public.app_admin_block(uuid, uuid, text)          from public;
+revoke execute on function public.app_admin_unblock(uuid, uuid)              from public;
+revoke execute on function public.app_admin_delete(uuid, uuid)               from public;
+revoke execute on function public.app_admin_kick(uuid, uuid)                 from public;
+revoke execute on function public.app_admin_set_admin(uuid, uuid, boolean)   from public;
+
+grant execute on function public.app_admin_ping(uuid)                       to anon;
+grant execute on function public.app_admin_overview(uuid)                   to anon;
+grant execute on function public.app_admin_add_user(uuid, text, text)       to anon;
+grant execute on function public.app_admin_set_password(uuid, uuid, text)   to anon;
+grant execute on function public.app_admin_revoke_password(uuid, uuid)      to anon;
+grant execute on function public.app_admin_block(uuid, uuid, text)          to anon;
+grant execute on function public.app_admin_unblock(uuid, uuid)              to anon;
+grant execute on function public.app_admin_delete(uuid, uuid)               to anon;
+grant execute on function public.app_admin_kick(uuid, uuid)                 to anon;
+grant execute on function public.app_admin_set_admin(uuid, uuid, boolean)   to anon;
+
+-- ---------- the administrator ----------
+-- The first administrator. Change the name here if the account is named differently; the
+-- second statement is the safety net so a project can never end up with no administrator at all.
+update public.app_users set is_admin = true where full_name = 'محمد يوسف علي';
+
+update public.app_users set is_admin = true
+ where id = (select id from public.app_users order by created_at asc limit 1)
+   and not exists (select 1 from public.app_users where is_admin);
 
 -- ============================================================
 -- How to use it (run these in the SQL Editor, which is the only place the
@@ -425,6 +802,8 @@ grant execute on function public.app_logout(uuid)                  to anon;
 --    update app_users set device_id=null, device_model=null, bound_at=null where full_name='...';
 -- 8) See who is online: select * from online_now;
 -- 9) Full history:      select * from app_users; select * from app_sessions order by started_at desc;
+-- 10) Give someone the in-app dashboard:
+--     update app_users set is_admin = true where full_name = '...';
 --
 -- Block, revoke and delete take effect on the app's next heartbeat, i.e. within about a
 -- minute, and the app tears the tunnel down when it reads that answer.

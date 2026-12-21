@@ -23,7 +23,7 @@ export type LoginFailureReason =
   | 'not_configured';
 
 export type LoginOutcome =
-  | { ok: true; session: string; name: string }
+  | { ok: true; session: string; name: string; isAdmin: boolean }
   | { ok: false; reason: LoginFailureReason };
 
 interface LoginRpcResult {
@@ -31,13 +31,14 @@ interface LoginRpcResult {
   reason?: unknown;
   session?: unknown;
   name?: unknown;
+  is_admin?: unknown;
 }
 
 function baseUrl(): string {
   return ForkConfig.SUPABASE_URL.replace(/\/+$/, '');
 }
 
-async function rpc(path: string, body: Record<string, unknown>): Promise<unknown> {
+export async function callRpc(path: string, body: Record<string, unknown>): Promise<unknown> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), ForkConfig.REQUEST_TIMEOUT_MS);
   try {
@@ -105,7 +106,7 @@ export async function login(password: string, device: ForkDeviceInfo): Promise<L
   const ip = await fetchPublicIp();
   let result: unknown;
   try {
-    result = await rpc('app_login', {
+    result = await callRpc('app_login', {
       p_password: password,
       p_device_id: device.deviceId,
       p_model: device.model,
@@ -127,6 +128,7 @@ export async function login(password: string, device: ForkDeviceInfo): Promise<L
       ok: true,
       session,
       name: typeof body.name === 'string' ? body.name : '',
+      isAdmin: body.is_admin === true,
     };
   }
   return { ok: false, reason: asReason(body.reason) };

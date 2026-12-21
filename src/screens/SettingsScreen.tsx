@@ -28,6 +28,7 @@ import { DesktopProxySection } from '../components/DesktopProxySection';
 import { DesktopTunnelModeSection } from '../components/DesktopTunnelModeSection';
 import { SettingPanel } from '../components/SettingPanel';
 import { APP_VERSION, AppConfig } from '../config';
+import { useForkSession } from '../fork/session';
 import { languageOptions, useLanguage, useStrings } from '../i18n';
 import { edgePadding, layout, useTabSceneColumns } from '../layout';
 import { OpenRungDesktop } from '../native/OpenRungDesktop';
@@ -40,6 +41,8 @@ export interface SettingsScreenProps {
   onOpenSplitTunneling: () => void;
   /** Opens the in-app speed test screen (the measurement runs inside the app). */
   onOpenSpeedTest: () => void;
+  /** Opens the administrator dashboard. Only administrators are shown the row. */
+  onOpenAdmin: () => void;
 }
 
 /**
@@ -53,8 +56,11 @@ export function SettingsScreen({
   onOpenDebug,
   onOpenSplitTunneling,
   onOpenSpeedTest,
+  onOpenAdmin,
 }: SettingsScreenProps): React.JSX.Element {
   const s = useStrings();
+  // Server-decided: app_login returns the flag and every admin call re-checks it in Postgres.
+  const session = useForkSession();
   const { insets, twoColumns, contentWidth, columnWidth } = useTabSceneColumns();
   const columnStyle = { width: columnWidth };
   // Selectors, not the whole store: on iOS this scene stays mounted behind the other tabs, so
@@ -134,6 +140,13 @@ export function SettingsScreen({
               onPress={onOpenSpeedTestRow}
               disabled={!isConnected}
             />
+            {session?.isAdmin === true ? (
+              <SettingPanel
+                title={s.adminEntryTitle}
+                subtitle={s.adminEntrySubtitle}
+                onPress={onOpenAdmin}
+              />
+            ) : null}
             <SettingPanel
               title={s.debugSettingTitle}
               subtitle={s.debugSettingSubtitle}

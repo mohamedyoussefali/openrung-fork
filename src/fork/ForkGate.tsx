@@ -16,6 +16,7 @@ import {
   subscribeToPresence,
   type PresenceState,
 } from './presence';
+import { ForkSessionProvider } from './session';
 import { login, type LoginFailureReason } from './supabase';
 import { stopTunnelForUpdate } from './updater';
 import {
@@ -46,6 +47,7 @@ import {
 interface ForkSession {
   id: string;
   name: string;
+  isAdmin: boolean;
 }
 
 interface ForkGateProps {
@@ -153,7 +155,7 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
               ForkConfig.SUPABASE_ANON_KEY,
             );
             setPresence(await readPresenceState());
-            setSession({ id: outcome.session, name: outcome.name });
+            setSession({ id: outcome.session, name: outcome.name, isAdmin: outcome.isAdmin });
             setSubmitting(false);
             return;
           }
@@ -242,20 +244,22 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
   }
 
   return (
-    <View style={styles.root}>
-      {children}
-      {update.tier === 'optional' && !noticeDismissed ? (
-        <View style={styles.banner} pointerEvents="box-none">
-          <Text style={styles.bannerText}>
-            {s.forkUpdateOptionalBody(
-              update.latestVersionName.length > 0
-                ? update.latestVersionName
-                : String(update.latestVersionCode ?? ''),
-            )}
-          </Text>
-        </View>
-      ) : null}
-    </View>
+    <ForkSessionProvider value={{ id: session.id, name: session.name, isAdmin: session.isAdmin }}>
+      <View style={styles.root}>
+        {children}
+        {update.tier === 'optional' && !noticeDismissed ? (
+          <View style={styles.banner} pointerEvents="box-none">
+            <Text style={styles.bannerText}>
+              {s.forkUpdateOptionalBody(
+                update.latestVersionName.length > 0
+                  ? update.latestVersionName
+                  : String(update.latestVersionCode ?? ''),
+              )}
+            </Text>
+          </View>
+        ) : null}
+      </View>
+    </ForkSessionProvider>
   );
 }
 
