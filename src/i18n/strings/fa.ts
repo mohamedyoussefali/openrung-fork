@@ -50,7 +50,7 @@ export const fa: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: 'تست سرعت',
-  speedTestSettingSubtitle: 'fast.com را در مرورگر شما باز می‌کند',
+  speedTestSettingSubtitle: 'درون برنامه و از طریق تونل اجرا می‌شود',
   speedTestRequiresConnection: 'برای سنجش تونل، ابتدا متصل شوید',
   speedTestTitle: 'Speed test',
   speedTestIntro:

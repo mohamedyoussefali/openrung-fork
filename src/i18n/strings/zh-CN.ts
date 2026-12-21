@@ -49,7 +49,7 @@ export const zhCN: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: '测速',
-  speedTestSettingSubtitle: '在浏览器中打开 fast.com',
+  speedTestSettingSubtitle: '在应用内通过隧道运行',
   speedTestRequiresConnection: '请先连接，再测量隧道速度',
   speedTestTitle: 'Speed test',
   speedTestIntro:

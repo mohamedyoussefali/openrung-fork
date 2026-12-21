@@ -50,7 +50,7 @@ export const vi: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: 'Kiểm tra tốc độ',
-  speedTestSettingSubtitle: 'Mở fast.com trong trình duyệt của bạn',
+  speedTestSettingSubtitle: 'Chạy trong ứng dụng, qua đường hầm',
   speedTestRequiresConnection: 'Hãy kết nối trước để đo đường hầm',
   speedTestTitle: 'Speed test',
   speedTestIntro:

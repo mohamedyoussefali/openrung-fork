@@ -47,7 +47,7 @@ export const zhTW: Partial<Strings> = {
   // Open control + speed test link.
   openContentDescription: '開啟',
   speedTestSettingTitle: '速度測試',
-  speedTestSettingSubtitle: '在瀏覽器中開啟 fast.com',
+  speedTestSettingSubtitle: '在應用程式內透過通道執行',
   speedTestRequiresConnection: '請先連線，再測量通道速度',
   speedTestTitle: 'Speed test',
   speedTestIntro:

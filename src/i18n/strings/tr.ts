@@ -50,7 +50,7 @@ export const tr: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: 'Hız testi',
-  speedTestSettingSubtitle: 'fast.com adresini tarayıcınızda açar',
+  speedTestSettingSubtitle: 'Uygulama içinde, tünel üzerinden çalışır',
   speedTestRequiresConnection: 'Tüneli ölçmek için önce bağlanın',
   speedTestTitle: 'Speed test',
   speedTestIntro:

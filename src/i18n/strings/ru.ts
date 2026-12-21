@@ -50,7 +50,7 @@ export const ru: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: 'Тест скорости',
-  speedTestSettingSubtitle: 'Открывает fast.com в браузере',
+  speedTestSettingSubtitle: 'Работает в приложении, через туннель',
   speedTestRequiresConnection: 'Сначала подключитесь, чтобы измерить туннель',
   speedTestTitle: 'Speed test',
   speedTestIntro:

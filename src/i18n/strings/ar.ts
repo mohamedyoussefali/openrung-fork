@@ -49,7 +49,7 @@ export const ar: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: 'اختبار السرعة',
-  speedTestSettingSubtitle: 'يفتح fast.com في متصفحك',
+  speedTestSettingSubtitle: 'بيشتغل جوه التطبيق، من خلال النفق',
   speedTestRequiresConnection: 'اتصل أولاً لقياس النفق',
   speedTestTitle: 'اختبار السرعة',
   speedTestIntro:

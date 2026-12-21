@@ -51,7 +51,7 @@ export const my: Partial<Strings> = {
 
   // Speed test link (settings).
   speedTestSettingTitle: 'အမြန်နှုန်း စမ်းသပ်ခြင်း',
-  speedTestSettingSubtitle: 'သင့်ဘရောက်ဇာတွင် fast.com ကို ဖွင့်သည်',
+  speedTestSettingSubtitle: 'Runs inside the app, through the tunnel',
   speedTestRequiresConnection: 'ဥမင်ကို တိုင်းတာရန် ဦးစွာ ချိတ်ဆက်ပါ',
   speedTestTitle: 'Speed test',
   speedTestIntro:

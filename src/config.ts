@@ -46,7 +46,6 @@ export const AppConfig = {
    * External speed test opened in the system browser from Settings. The row is enabled only
    * while connected, so the page measures the tunnel.
    */
-  SPEED_TEST_URL: 'https://fast.com',
 
   /** Public website and official social profiles shown on the About screen. */
   WEBSITE_URL: 'https://openrung.org/',
