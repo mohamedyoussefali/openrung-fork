@@ -275,6 +275,10 @@ const androidHttpAllowlist = new Set([
   // The in-app speed test measures the path through the tunnel against Cloudflare's public speed
   // endpoints. It is user-initiated measurement, never broker traffic.
   'android/app/src/main/java/com/openrung/bridge/OpenRungSpeedTestModule.kt',
+  // The tunnel service's presence heartbeat posts to this fork's own Supabase project (login gate,
+  // online list, administrator block). It has to run outside React Native to keep reporting while
+  // the app is in the background. It never talks to a broker endpoint.
+  'android/app/src/main/java/com/openrung/fork/ForkPresence.kt',
 ]);
 const androidFiles = walk('android/app/src/main/java', ['.kt', '.java']);
 const androidHttpSites = androidFiles.filter(relativePath =>

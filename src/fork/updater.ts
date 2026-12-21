@@ -85,7 +85,7 @@ async function waitForDisconnected(timeoutMs: number): Promise<void> {
     } catch {
       return;
     }
-    await new Promise(resolve => setTimeout(resolve, 250));
+    await new Promise<void>(resolve => setTimeout(() => resolve(), 250));
   }
   // Timed out: the installer is still allowed to run. The session is already closed server-side,
   // so nothing is left holding a tunnel open.
