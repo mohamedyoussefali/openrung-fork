@@ -1,12 +1,18 @@
 import { NativeEventEmitter, NativeModules, Platform } from 'react-native';
 
+import { isDesktop } from '../native/OpenRungDesktop';
+import { desktopPresence } from './presenceWeb';
+
 /**
- * Presence, owned by the tunnel service rather than this screen.
+ * Presence, owned by the tunnel rather than by this screen.
  *
  * The operator's model is that a device counts as online while it is signed in with the password
- * AND the VPN tunnel is up, even if the app is in the background or the screen is locked. A React
- * Native timer cannot do that (JS stops when the app is not in front), so the heartbeat lives in
- * the Android tunnel service (android/.../fork/ForkPresence.kt). This module only:
+ * AND the VPN tunnel is up, even if the app is in the background or the screen is locked.
+ *
+ * On Android the heartbeat lives in the tunnel service (android/.../fork/ForkPresence.kt),
+ * because the tunnel outlives the UI there. On the desktop client the tunnel belongs to the app
+ * process itself, so presence is driven from `presenceWeb.ts` instead, with the same server
+ * contract. This module is the single face the gate uses for both.
  *
  *  - hands the session over once the password is accepted,
  *  - reads the resulting state, including the server's verdict when the administrator blocks,
@@ -42,8 +48,11 @@ interface PresenceModule {
 
 const native = (NativeModules as { ForkPresence?: PresenceModule }).ForkPresence;
 
-/** Android only. On any other platform presence stays with the UI session. */
+/** Android only: the native tunnel service owns the heartbeat there. */
 export const presenceAvailable = Platform.OS === 'android' && native !== undefined;
+
+/** Desktop: the app process owns the tunnel, so presence runs here. */
+const webPresence = !presenceAvailable && isDesktop;
 
 export async function setPresenceSession(
   session: string,
@@ -51,6 +60,10 @@ export async function setPresenceSession(
   supabaseUrl: string,
   anonKey: string,
 ): Promise<void> {
+  if (webPresence) {
+    await desktopPresence.setSession(session, deviceId, supabaseUrl, anonKey);
+    return;
+  }
   if (!presenceAvailable || native === undefined) {
     return;
   }
@@ -62,6 +75,10 @@ export async function setPresenceSession(
 }
 
 export async function clearPresenceSession(): Promise<void> {
+  if (webPresence) {
+    await desktopPresence.clearSession();
+    return;
+  }
   if (!presenceAvailable || native === undefined) {
     return;
   }
@@ -74,6 +91,10 @@ export async function clearPresenceSession(): Promise<void> {
 
 /** Lets the user try the password again after the operator unblocked the account. */
 export async function clearPresenceBlock(): Promise<void> {
+  if (webPresence) {
+    await desktopPresence.clearBlock();
+    return;
+  }
   if (!presenceAvailable || native === undefined) {
     return;
   }
@@ -85,6 +106,9 @@ export async function clearPresenceBlock(): Promise<void> {
 }
 
 export async function readPresenceState(): Promise<PresenceState> {
+  if (webPresence) {
+    return desktopPresence.read();
+  }
   if (!presenceAvailable || native === undefined) {
     return EMPTY;
   }
@@ -96,6 +120,9 @@ export async function readPresenceState(): Promise<PresenceState> {
 }
 
 export function subscribeToPresence(handler: (state: PresenceState) => void): () => void {
+  if (webPresence) {
+    return desktopPresence.subscribe(handler);
+  }
   if (!presenceAvailable) {
     return () => {};
   }

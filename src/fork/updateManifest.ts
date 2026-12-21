@@ -3,6 +3,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as ed from '@noble/ed25519';
 import { sha512 } from '@noble/hashes/sha2.js';
 
+import { isDesktop } from '../native/OpenRungDesktop';
 import {
   ForkConfig,
   isUpdateConfigured,
@@ -389,6 +390,12 @@ async function fetchBody(): Promise<string | null> {
  * cannot demote a previously verified one.
  */
 export async function loadForkUpdate(installedVersionCode: number): Promise<ForkUpdateState> {
+  if (isDesktop) {
+    // The published manifest describes the Android build: an integer version code the desktop
+    // client does not have. Comparing it here would park every desktop install behind a floor it
+    // can never reach, so the desktop client leaves its own updates to its host.
+    return { ...UNKNOWN_UPDATE_STATE, tier: 'ok' };
+  }
   if (!isUpdateConfigured()) {
     return UNKNOWN_UPDATE_STATE;
   }
