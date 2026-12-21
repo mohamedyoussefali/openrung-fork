@@ -7,7 +7,7 @@
  * ported: the native layer emits those already-localized inside `logLines` / `lastError`.
  */
 export const en = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: 'CONNECT',
   actionDisconnect: 'DISCONNECT',
   readyLog: 'ready. tap connect to route through a relay.',
@@ -17,7 +17,7 @@ export const en = {
   backContentDescription: 'Back',
   openContentDescription: 'Open',
   languageSettingTitle: 'Language',
-  languageSettingSubtitle: 'Use system language or choose one for OpenRung.',
+  languageSettingSubtitle: 'Use system language or choose one for OpenNet.',
   speedTestSettingTitle: 'Speed test',
   speedTestSettingSubtitle: 'Opens fast.com in your browser',
   speedTestRequiresConnection: 'Connect first to measure the tunnel',
@@ -57,20 +57,20 @@ export const en = {
   licensesSettingSubtitle: 'Licenses and attribution for bundled software.',
   licensesTitle: 'Open-source licenses',
   licensesIntro:
-    'OpenRung is free software licensed under GPL-3.0-or-later because it links sing-box. The complete corresponding source for this build is available at the link below.',
+    'OpenNet is free software licensed under GPL-3.0-or-later because it links sing-box. The complete corresponding source for this build is available at the link below.',
   licensesSourceTitle: 'Source code',
   privacyPolicyTitle: 'Privacy policy',
   privacyPolicySubtitle:
-    'How OpenRung handles diagnostics and personal information.',
+    'How OpenNet handles diagnostics and personal information.',
   licensesFullTextTitle: 'Full license texts',
   licensesFullTextSubtitle: 'GNU GPL-3.0 and third-party notices.',
   licensesComponentsHeader: 'Components',
-  shareAppStoreTitle: 'Share OpenRung',
+  shareAppStoreTitle: 'Share OpenNet',
   shareAppStoreSubtitle:
-    'Send the App Store link so others can install OpenRung.',
+    'Send the App Store link so others can install OpenNet.',
   shareAppStoreMessage:
-    'Get OpenRung on the App Store:',
-  shareAppStoreErrorTitle: 'Unable to share OpenRung',
+    'Get OpenNet on the App Store:',
+  shareAppStoreErrorTitle: 'Unable to share OpenNet',
   shareAppStoreErrorBody:
     'The App Store link could not be shared. Try again.',
 
@@ -98,7 +98,7 @@ export const en = {
   aboutTitle: 'About us',
   aboutMissionLead: 'We believe internet access is a right, not a privilege',
   aboutMissionBody:
-    'and not a bargaining chip to be traded away by those in power. The right to information is written into who we are as human beings - and no firewall should be allowed to erase it. Yet today billions of people live behind walls built to keep information out and keep silence in, where a Google search returns 404, a question can be dangerous and curiosity ends at a blocked page.\n\nOpenRung exists to change that.\n\nWe are building a ladder over those walls. Ordinary people around the world share their connections so that someone on the other side of a firewall can reach the open internet.\n\nInformation is power - and that power belongs to us, and not to those who would take it from us.',
+    'and not a bargaining chip to be traded away by those in power. The right to information is written into who we are as human beings - and no firewall should be allowed to erase it. Yet today billions of people live behind walls built to keep information out and keep silence in, where a Google search returns 404, a question can be dangerous and curiosity ends at a blocked page.\n\nOpenNet exists to change that.\n\nWe are building a ladder over those walls. Ordinary people around the world share their connections so that someone on the other side of a firewall can reach the open internet.\n\nInformation is power - and that power belongs to us, and not to those who would take it from us.',
   aboutSupportHeader: 'Support us',
   donateTitle: 'Donate',
   donateSubtitle:
@@ -140,7 +140,7 @@ export const en = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: 'Update required',
   updateRequiredBody:
-    'This version of OpenRung can no longer connect to the relay network. Install the latest release to keep going.',
+    'This version of OpenNet can no longer connect to the relay network. Install the latest release to keep going.',
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: 'UPDATE',
@@ -156,7 +156,7 @@ export const en = {
   noticeLearnMore: 'Learn more',
   // Replaces the native lastError when lastErrorCode is 'access_denied' (see nativeErrorText).
   errorAccessDenied:
-    'Access for this device has been disabled, so it cannot connect. Contact OpenRung support.',
+    'Access for this device has been disabled, so it cannot connect. Contact OpenNet support.',
   // Replaces the native lastError when lastErrorCode is 'enrollment_refused' (see nativeErrorText).
   errorEnrollmentRefused:
     'Registration failed. Disconnect other VPNs and retry.',
@@ -164,7 +164,7 @@ export const en = {
   // the body also replaces the native lastError when lastErrorCode is 'clock_skew'.
   clockWarningTitle: "Check your device's date and time",
   clockWarningBody:
-    "This device's date and time look incorrect, which can stop OpenRung from connecting. Turn on automatic date and time in your device settings, then try again.",
+    "This device's date and time look incorrect, which can stop OpenNet from connecting. Turn on automatic date and time in your device settings, then try again.",
   clockWarningRetry: 'Try again',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: 'Local proxy',
@@ -176,14 +176,14 @@ export const en = {
   desktopShellIntegrationTitle: 'Shell integration',
   desktopShellEnableTitle: 'Enable in this shell',
   desktopShellEnableSubtitle: 'Preserves existing proxy values and unset state.',
-  desktopShellEnableRequiresConnection: 'Connect OpenRung before enabling this shell.',
+  desktopShellEnableRequiresConnection: 'Connect OpenNet before enabling this shell.',
   desktopShellRestoreTitle: 'Restore this shell',
   desktopShellRestoreSubtitle: 'Run after disconnect, failure, quit, or crash.',
   // Desktop client only: the capture-mode switch in Settings (DesktopTunnelModeSection).
   desktopTunModeTitle: 'TUN mode',
-  desktopTunModeSubtitleOff: 'Off. Only apps that use the system proxy go through OpenRung.',
-  desktopTunModeSubtitleOn: 'On. All traffic from this device goes through OpenRung.',
-  desktopTunModeRestartNote: 'Turning it on restarts OpenRung with administrator rights.',
+  desktopTunModeSubtitleOff: 'Off. Only apps that use the system proxy go through OpenNet.',
+  desktopTunModeSubtitleOn: 'On. All traffic from this device goes through OpenNet.',
+  desktopTunModeRestartNote: 'Turning it on restarts OpenNet with administrator rights.',
   desktopTunModeRequiresDisconnect: 'Disconnect to change the mode.',
   supportTitle: 'Support',
   supportIntro: 'For help and technical support, call us or message us on WhatsApp.',

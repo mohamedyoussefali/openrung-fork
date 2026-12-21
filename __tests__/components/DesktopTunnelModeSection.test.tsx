@@ -95,12 +95,12 @@ describe('DesktopTunnelModeSection', () => {
   it('warns that turning it on restarts the client when the host says so', async () => {
     const plain = await render(desktopHost());
     expect(texts(plain)).toContain(
-      'Off. Only apps that use the system proxy go through OpenRung.',
+      'Off. Only apps that use the system proxy go through OpenNet.',
     );
     const restarting = await render(desktopHost({ requiresRestart: true }));
     expect(texts(restarting)).toContain(
-      'Off. Only apps that use the system proxy go through OpenRung. ' +
-        'Turning it on restarts OpenRung with administrator rights.',
+      'Off. Only apps that use the system proxy go through OpenNet. ' +
+        'Turning it on restarts OpenNet with administrator rights.',
     );
   });
 
@@ -112,7 +112,7 @@ describe('DesktopTunnelModeSection', () => {
     await press(modeSwitch(tree));
     expect(desktop.setTunnelMode).toHaveBeenCalledWith('tun');
     expect(modeSwitch(tree).props.accessibilityState.checked).toBe(true);
-    expect(texts(tree)).toContain('On. All traffic from this device goes through OpenRung.');
+    expect(texts(tree)).toContain('On. All traffic from this device goes through OpenNet.');
     expect(texts(tree)).not.toContain(PROXY_ROWS);
 
     await press(modeSwitch(tree));

@@ -2,7 +2,7 @@ import type { Strings } from './en';
 
 /** Ported from `res/values-vi/strings.xml`; missing keys fall back to English. */
 export const vi: Partial<Strings> = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: 'KẾT NỐI',
   actionDisconnect: 'NGẮT KẾT NỐI',
   readyLog: 'sẵn sàng. nhấn kết nối để định tuyến qua relay.',
@@ -12,7 +12,7 @@ export const vi: Partial<Strings> = {
   backContentDescription: 'Quay lại',
   languageSettingTitle: 'Ngôn ngữ',
   languageSettingSubtitle:
-    'Dùng ngôn ngữ hệ thống hoặc chọn ngôn ngữ cho OpenRung.',
+    'Dùng ngôn ngữ hệ thống hoặc chọn ngôn ngữ cho OpenNet.',
   languageSystem: 'Mặc định hệ thống',
   languageEnglish: 'English',
   languageSimplifiedChinese: '简体中文',
@@ -77,20 +77,20 @@ export const vi: Partial<Strings> = {
   licensesSettingSubtitle: 'Giấy phép và ghi công cho phần mềm đi kèm.',
   licensesTitle: 'Giấy phép nguồn mở',
   licensesIntro:
-    'OpenRung là phần mềm tự do được cấp phép theo GPL-3.0-or-later vì nó liên kết sing-box. Toàn bộ mã nguồn tương ứng của bản dựng này có sẵn tại liên kết bên dưới.',
+    'OpenNet là phần mềm tự do được cấp phép theo GPL-3.0-or-later vì nó liên kết sing-box. Toàn bộ mã nguồn tương ứng của bản dựng này có sẵn tại liên kết bên dưới.',
   licensesSourceTitle: 'Mã nguồn',
   privacyPolicyTitle: 'Chính sách quyền riêng tư',
   privacyPolicySubtitle:
-    'Cách OpenRung xử lý dữ liệu chẩn đoán và thông tin cá nhân.',
+    'Cách OpenNet xử lý dữ liệu chẩn đoán và thông tin cá nhân.',
   licensesFullTextTitle: 'Toàn văn giấy phép',
   licensesFullTextSubtitle: 'GNU GPL-3.0 và thông báo của bên thứ ba.',
   licensesComponentsHeader: 'Thành phần',
-  shareAppStoreTitle: 'Chia sẻ OpenRung',
+  shareAppStoreTitle: 'Chia sẻ OpenNet',
   shareAppStoreSubtitle:
-    'Gửi liên kết App Store để người khác cài OpenRung.',
+    'Gửi liên kết App Store để người khác cài OpenNet.',
   shareAppStoreMessage:
-    'Tải OpenRung trên App Store:',
-  shareAppStoreErrorTitle: 'Không thể chia sẻ OpenRung',
+    'Tải OpenNet trên App Store:',
+  shareAppStoreErrorTitle: 'Không thể chia sẻ OpenNet',
   shareAppStoreErrorBody:
     'Không thể chia sẻ liên kết App Store. Hãy thử lại.',
 
@@ -100,7 +100,7 @@ export const vi: Partial<Strings> = {
   aboutMissionLead:
     'Chúng tôi tin rằng truy cập internet là một quyền, không phải đặc ân',
   aboutMissionBody:
-    'và không phải quân bài mặc cả để những người nắm quyền đem ra trao đổi. Quyền tiếp cận thông tin nằm trong chính bản chất con người, và không tường lửa nào được phép xóa bỏ quyền đó. Thế nhưng ngày nay, hàng tỷ người sống sau những bức tường được dựng lên để ngăn thông tin đi vào và giữ sự im lặng ở lại; nơi một tìm kiếm Google trả về lỗi 404, một câu hỏi có thể trở nên nguy hiểm và sự tò mò kết thúc tại một trang bị chặn.\n\nOpenRung tồn tại để thay đổi điều đó.\n\nChúng tôi đang dựng một chiếc thang vượt qua những bức tường ấy. Những người bình thường trên khắp thế giới chia sẻ kết nối của họ để ai đó ở phía bên kia tường lửa có thể tiếp cận internet mở.\n\nThông tin là sức mạnh, và sức mạnh đó thuộc về chúng ta, không thuộc về những kẻ muốn lấy nó khỏi tay chúng ta.',
+    'và không phải quân bài mặc cả để những người nắm quyền đem ra trao đổi. Quyền tiếp cận thông tin nằm trong chính bản chất con người, và không tường lửa nào được phép xóa bỏ quyền đó. Thế nhưng ngày nay, hàng tỷ người sống sau những bức tường được dựng lên để ngăn thông tin đi vào và giữ sự im lặng ở lại; nơi một tìm kiếm Google trả về lỗi 404, một câu hỏi có thể trở nên nguy hiểm và sự tò mò kết thúc tại một trang bị chặn.\n\nOpenNet tồn tại để thay đổi điều đó.\n\nChúng tôi đang dựng một chiếc thang vượt qua những bức tường ấy. Những người bình thường trên khắp thế giới chia sẻ kết nối của họ để ai đó ở phía bên kia tường lửa có thể tiếp cận internet mở.\n\nThông tin là sức mạnh, và sức mạnh đó thuộc về chúng ta, không thuộc về những kẻ muốn lấy nó khỏi tay chúng ta.',
   aboutSupportHeader: 'Ủng hộ chúng tôi',
   donateTitle: 'Quyên góp',
   donateSubtitle:
@@ -144,7 +144,7 @@ export const vi: Partial<Strings> = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: 'Cần cập nhật',
   updateRequiredBody:
-    'Phiên bản OpenRung này không còn kết nối được với mạng lưới relay. Hãy cài bản mới nhất để tiếp tục sử dụng.',
+    'Phiên bản OpenNet này không còn kết nối được với mạng lưới relay. Hãy cài bản mới nhất để tiếp tục sử dụng.',
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: 'CẬP NHẬT',
@@ -159,11 +159,11 @@ export const vi: Partial<Strings> = {
   noticeDismiss: 'Bỏ qua',
   noticeLearnMore: 'Tìm hiểu thêm',
   errorAccessDenied:
-    'Quyền truy cập của thiết bị này đã bị vô hiệu hóa nên không thể kết nối. Hãy liên hệ bộ phận hỗ trợ OpenRung.',
+    'Quyền truy cập của thiết bị này đã bị vô hiệu hóa nên không thể kết nối. Hãy liên hệ bộ phận hỗ trợ OpenNet.',
   errorEnrollmentRefused: 'Đăng ký thất bại. Hãy ngắt các VPN khác và thử lại.',
   clockWarningTitle: 'Hãy kiểm tra ngày giờ trên thiết bị',
   clockWarningBody:
-    'Ngày giờ trên thiết bị này có vẻ không đúng, điều này có thể khiến OpenRung không kết nối được. Hãy bật tự động đặt ngày giờ trong phần cài đặt của thiết bị rồi thử lại.',
+    'Ngày giờ trên thiết bị này có vẻ không đúng, điều này có thể khiến OpenNet không kết nối được. Hãy bật tự động đặt ngày giờ trong phần cài đặt của thiết bị rồi thử lại.',
   clockWarningRetry: 'Thử lại',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: 'Proxy cục bộ',
@@ -175,13 +175,13 @@ export const vi: Partial<Strings> = {
   desktopShellIntegrationTitle: 'Tích hợp shell',
   desktopShellEnableTitle: 'Bật trong shell này',
   desktopShellEnableSubtitle: 'Giữ nguyên các giá trị proxy hiện có và trạng thái chưa đặt.',
-  desktopShellEnableRequiresConnection: 'Hãy kết nối OpenRung trước khi bật trong shell này.',
+  desktopShellEnableRequiresConnection: 'Hãy kết nối OpenNet trước khi bật trong shell này.',
   desktopShellRestoreTitle: 'Khôi phục shell này',
   desktopShellRestoreSubtitle: 'Chạy sau khi ngắt kết nối, lỗi, thoát hoặc sự cố.',
   desktopTunModeTitle: 'Chế độ TUN',
-  desktopTunModeSubtitleOff: 'Tắt. Chỉ các ứng dụng dùng proxy hệ thống mới đi qua OpenRung.',
-  desktopTunModeSubtitleOn: 'Bật. Toàn bộ lưu lượng của thiết bị này đi qua OpenRung.',
-  desktopTunModeRestartNote: 'Bật chế độ này sẽ khởi động lại OpenRung với quyền quản trị viên.',
+  desktopTunModeSubtitleOff: 'Tắt. Chỉ các ứng dụng dùng proxy hệ thống mới đi qua OpenNet.',
+  desktopTunModeSubtitleOn: 'Bật. Toàn bộ lưu lượng của thiết bị này đi qua OpenNet.',
+  desktopTunModeRestartNote: 'Bật chế độ này sẽ khởi động lại OpenNet với quyền quản trị viên.',
   desktopTunModeRequiresDisconnect: 'Ngắt kết nối để đổi chế độ.',
   forkChecking: 'Đang kiểm tra…',
   forkPasswordTitle: 'Nhập mật khẩu',

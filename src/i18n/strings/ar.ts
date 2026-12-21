@@ -2,7 +2,7 @@ import type { Strings } from './en';
 
 /** Ported from `res/values-ar/strings.xml`; missing keys fall back to English. */
 export const ar: Partial<Strings> = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: 'اتصال',
   actionDisconnect: 'قطع الاتصال',
   readyLog: 'جاهز. اضغط على «اتصال» للتوجيه عبر مُرحّل.',
@@ -11,7 +11,7 @@ export const ar: Partial<Strings> = {
   settingsTitle: 'الإعدادات',
   backContentDescription: 'رجوع',
   languageSettingTitle: 'اللغة',
-  languageSettingSubtitle: 'استخدم لغة النظام أو اختر لغة لـ OpenRung.',
+  languageSettingSubtitle: 'استخدم لغة النظام أو اختر لغة لـ OpenNet.',
   languageSystem: 'افتراضي النظام',
   languageEnglish: 'English',
   languageSimplifiedChinese: '简体中文',
@@ -79,20 +79,20 @@ export const ar: Partial<Strings> = {
   licensesSettingSubtitle: 'التراخيص والإسناد للبرامج المُضمّنة.',
   licensesTitle: 'تراخيص المصدر المفتوح',
   licensesIntro:
-    'OpenRung برمجية حرة مُرخّصة بموجب GPL-3.0-or-later لأنها ترتبط بـ sing-box. الكود المصدري الكامل المقابل لهذا الإصدار متاح عبر الرابط أدناه.',
+    'OpenNet برمجية حرة مُرخّصة بموجب GPL-3.0-or-later لأنها ترتبط بـ sing-box. الكود المصدري الكامل المقابل لهذا الإصدار متاح عبر الرابط أدناه.',
   licensesSourceTitle: 'الكود المصدري',
   privacyPolicyTitle: 'سياسة الخصوصية',
   privacyPolicySubtitle:
-    'كيفية تعامل OpenRung مع بيانات التشخيص والمعلومات الشخصية.',
+    'كيفية تعامل OpenNet مع بيانات التشخيص والمعلومات الشخصية.',
   licensesFullTextTitle: 'نصوص التراخيص الكاملة',
   licensesFullTextSubtitle: 'GNU GPL-3.0 وإشعارات الجهات الخارجية.',
   licensesComponentsHeader: 'المكوّنات',
-  shareAppStoreTitle: 'مشاركة OpenRung',
+  shareAppStoreTitle: 'مشاركة OpenNet',
   shareAppStoreSubtitle:
-    'أرسل رابط App Store ليتمكّن الآخرون من تثبيت OpenRung.',
+    'أرسل رابط App Store ليتمكّن الآخرون من تثبيت OpenNet.',
   shareAppStoreMessage:
-    'احصل على OpenRung من App Store:',
-  shareAppStoreErrorTitle: 'تعذّرت مشاركة OpenRung',
+    'احصل على OpenNet من App Store:',
+  shareAppStoreErrorTitle: 'تعذّرت مشاركة OpenNet',
   shareAppStoreErrorBody:
     'تعذّرت مشاركة رابط App Store. حاول مرة أخرى.',
 
@@ -101,11 +101,11 @@ export const ar: Partial<Strings> = {
   homeSlogan: 'الوصول إلى الإنترنت حق،\nوليس امتيازًا',
   aboutMissionLead: 'نؤمن بأن الوصول إلى الإنترنت حق، وليس امتيازًا',
   aboutMissionBody:
-    'وليس ورقة مساومة يتداولها أصحاب السلطة. إن الحق في المعلومات متأصل في إنسانيتنا، ولا ينبغي السماح لأي جدار ناري بمَحوه. ومع ذلك، يعيش اليوم مليارات البشر خلف جدران بُنيت لإبقاء المعلومات خارجًا والصمت داخلًا؛ حيث يُرجع بحث Google خطأ 404، وقد يكون طرح سؤال أمرًا خطيرًا، وينتهي الفضول عند صفحة محجوبة.\n\nوُجد OpenRung ليغيّر ذلك.\n\nنحن نبني سُلّمًا يتجاوز تلك الجدران. يشارك أشخاص عاديون حول العالم اتصالاتهم كي يتمكن شخص على الجانب الآخر من جدار ناري من الوصول إلى الإنترنت المفتوح.\n\nالمعلومات قوة، وهذه القوة ملك لنا، لا لمن يريدون انتزاعها منا.',
+    'وليس ورقة مساومة يتداولها أصحاب السلطة. إن الحق في المعلومات متأصل في إنسانيتنا، ولا ينبغي السماح لأي جدار ناري بمَحوه. ومع ذلك، يعيش اليوم مليارات البشر خلف جدران بُنيت لإبقاء المعلومات خارجًا والصمت داخلًا؛ حيث يُرجع بحث Google خطأ 404، وقد يكون طرح سؤال أمرًا خطيرًا، وينتهي الفضول عند صفحة محجوبة.\n\nوُجد OpenNet ليغيّر ذلك.\n\nنحن نبني سُلّمًا يتجاوز تلك الجدران. يشارك أشخاص عاديون حول العالم اتصالاتهم كي يتمكن شخص على الجانب الآخر من جدار ناري من الوصول إلى الإنترنت المفتوح.\n\nالمعلومات قوة، وهذه القوة ملك لنا، لا لمن يريدون انتزاعها منا.',
   aboutSupportHeader: 'ادعمونا',
   donateTitle: 'تبرّع',
   donateSubtitle:
-    'ساعدنا على إبقاء السلّم قائمًا. تذهب التبرعات إلى مؤسسة OpenRung.',
+    'ساعدنا على إبقاء السلّم قائمًا. تذهب التبرعات إلى مؤسسة OpenNet.',
   aboutLegalHeader: 'الشؤون القانونية',
   aboutFollowHeader: 'تابعنا',
 
@@ -142,7 +142,7 @@ export const ar: Partial<Strings> = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: 'التحديث مطلوب',
   updateRequiredBody:
-    'لم يعد بإمكان هذا الإصدار من OpenRung الاتصال بشبكة المُرحّلات. ثبّت أحدث إصدار للمتابعة.',
+    'لم يعد بإمكان هذا الإصدار من OpenNet الاتصال بشبكة المُرحّلات. ثبّت أحدث إصدار للمتابعة.',
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: 'تحديث',
@@ -157,11 +157,11 @@ export const ar: Partial<Strings> = {
   noticeDismiss: 'تجاهل',
   noticeLearnMore: 'معرفة المزيد',
   errorAccessDenied:
-    'تم تعطيل وصول هذا الجهاز، لذا لا يمكنه الاتصال. تواصل مع دعم OpenRung.',
+    'تم تعطيل وصول هذا الجهاز، لذا لا يمكنه الاتصال. تواصل مع دعم OpenNet.',
   errorEnrollmentRefused: 'فشل التسجيل. افصل شبكات VPN الأخرى وأعد المحاولة.',
   clockWarningTitle: 'تحقّق من التاريخ والوقت على جهازك',
   clockWarningBody:
-    'يبدو أن التاريخ والوقت على هذا الجهاز غير صحيحين، وقد يمنع ذلك OpenRung من الاتصال. فعّل الضبط التلقائي للتاريخ والوقت في إعدادات الجهاز ثم أعد المحاولة.',
+    'يبدو أن التاريخ والوقت على هذا الجهاز غير صحيحين، وقد يمنع ذلك OpenNet من الاتصال. فعّل الضبط التلقائي للتاريخ والوقت في إعدادات الجهاز ثم أعد المحاولة.',
   clockWarningRetry: 'إعادة المحاولة',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: 'الوكيل المحلي',
@@ -173,13 +173,13 @@ export const ar: Partial<Strings> = {
   desktopShellIntegrationTitle: 'تكامل الطرفية',
   desktopShellEnableTitle: 'التفعيل في هذه الطرفية',
   desktopShellEnableSubtitle: 'يحافظ على قيم الوكيل الحالية وحالة عدم التعيين.',
-  desktopShellEnableRequiresConnection: 'اتصل بـ OpenRung قبل التفعيل في هذه الطرفية.',
+  desktopShellEnableRequiresConnection: 'اتصل بـ OpenNet قبل التفعيل في هذه الطرفية.',
   desktopShellRestoreTitle: 'استعادة هذه الطرفية',
   desktopShellRestoreSubtitle: 'شغّله بعد قطع الاتصال أو الفشل أو الإغلاق أو التعطل.',
   desktopTunModeTitle: 'وضع TUN',
-  desktopTunModeSubtitleOff: 'متوقف. تمر عبر OpenRung التطبيقات التي تستخدم وكيل النظام فقط.',
-  desktopTunModeSubtitleOn: 'مفعّل. تمر كل حركة البيانات من هذا الجهاز عبر OpenRung.',
-  desktopTunModeRestartNote: 'تفعيله يعيد تشغيل OpenRung بصلاحيات المسؤول.',
+  desktopTunModeSubtitleOff: 'متوقف. تمر عبر OpenNet التطبيقات التي تستخدم وكيل النظام فقط.',
+  desktopTunModeSubtitleOn: 'مفعّل. تمر كل حركة البيانات من هذا الجهاز عبر OpenNet.',
+  desktopTunModeRestartNote: 'تفعيله يعيد تشغيل OpenNet بصلاحيات المسؤول.',
   desktopTunModeRequiresDisconnect: 'اقطع الاتصال لتغيير الوضع.',
   // --- إضافات الفورك: شاشة كلمة المرور وشاشة التحديث الإجباري ---
   forkChecking: 'جارٍ التحقق…',

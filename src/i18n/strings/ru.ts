@@ -2,7 +2,7 @@ import type { Strings } from './en';
 
 /** Ported from `res/values-ru/strings.xml`; missing keys fall back to English. */
 export const ru: Partial<Strings> = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: 'ПОДКЛЮЧИТЬ',
   actionDisconnect: 'ОТКЛЮЧИТЬ',
   readyLog: 'готово. нажмите «подключить», чтобы пройти через ретранслятор.',
@@ -12,7 +12,7 @@ export const ru: Partial<Strings> = {
   backContentDescription: 'Назад',
   languageSettingTitle: 'Язык',
   languageSettingSubtitle:
-    'Используйте системный язык или выберите язык для OpenRung.',
+    'Используйте системный язык или выберите язык для OpenNet.',
   languageSystem: 'Как в системе',
   languageEnglish: 'English',
   languageSimplifiedChinese: '简体中文',
@@ -78,20 +78,20 @@ export const ru: Partial<Strings> = {
   licensesSettingSubtitle: 'Лицензии и атрибуция для включённого ПО.',
   licensesTitle: 'Лицензии с открытым исходным кодом',
   licensesIntro:
-    'OpenRung — свободное программное обеспечение под лицензией GPL-3.0-or-later, поскольку использует sing-box. Полный соответствующий исходный код этой сборки доступен по ссылке ниже.',
+    'OpenNet — свободное программное обеспечение под лицензией GPL-3.0-or-later, поскольку использует sing-box. Полный соответствующий исходный код этой сборки доступен по ссылке ниже.',
   licensesSourceTitle: 'Исходный код',
   privacyPolicyTitle: 'Политика конфиденциальности',
   privacyPolicySubtitle:
-    'Как OpenRung обрабатывает диагностические данные и персональную информацию.',
+    'Как OpenNet обрабатывает диагностические данные и персональную информацию.',
   licensesFullTextTitle: 'Полные тексты лицензий',
   licensesFullTextSubtitle: 'GNU GPL-3.0 и уведомления третьих сторон.',
   licensesComponentsHeader: 'Компоненты',
-  shareAppStoreTitle: 'Поделиться OpenRung',
+  shareAppStoreTitle: 'Поделиться OpenNet',
   shareAppStoreSubtitle:
-    'Отправьте ссылку на App Store, чтобы другие могли установить OpenRung.',
+    'Отправьте ссылку на App Store, чтобы другие могли установить OpenNet.',
   shareAppStoreMessage:
-    'Скачайте OpenRung в App Store:',
-  shareAppStoreErrorTitle: 'Не удалось поделиться OpenRung',
+    'Скачайте OpenNet в App Store:',
+  shareAppStoreErrorTitle: 'Не удалось поделиться OpenNet',
   shareAppStoreErrorBody:
     'Не удалось поделиться ссылкой на App Store. Попробуйте ещё раз.',
 
@@ -101,7 +101,7 @@ export const ru: Partial<Strings> = {
   aboutMissionLead:
     'Мы верим, что доступ в интернет — это право, а не привилегия',
   aboutMissionBody:
-    'и не разменная монета в руках власть имущих. Право на информацию заложено в самой человеческой природе, и никакой файрвол не должен стирать его. Но сегодня миллиарды людей живут за стенами, возведёнными, чтобы не впускать информацию и не выпускать молчание; там поиск Google возвращает ошибку 404, вопрос может быть опасным, а любопытство заканчивается на заблокированной странице.\n\nOpenRung существует, чтобы изменить это.\n\nМы строим лестницу через эти стены. Обычные люди по всему миру делятся своим подключением, чтобы человек по другую сторону файрвола мог выйти в открытый интернет.\n\nИнформация — это сила, и эта сила принадлежит нам, а не тем, кто хочет её у нас отнять.',
+    'и не разменная монета в руках власть имущих. Право на информацию заложено в самой человеческой природе, и никакой файрвол не должен стирать его. Но сегодня миллиарды людей живут за стенами, возведёнными, чтобы не впускать информацию и не выпускать молчание; там поиск Google возвращает ошибку 404, вопрос может быть опасным, а любопытство заканчивается на заблокированной странице.\n\nOpenNet существует, чтобы изменить это.\n\nМы строим лестницу через эти стены. Обычные люди по всему миру делятся своим подключением, чтобы человек по другую сторону файрвола мог выйти в открытый интернет.\n\nИнформация — это сила, и эта сила принадлежит нам, а не тем, кто хочет её у нас отнять.',
   aboutSupportHeader: 'Поддержите нас',
   donateTitle: 'Пожертвовать',
   donateSubtitle:
@@ -147,7 +147,7 @@ export const ru: Partial<Strings> = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: 'Требуется обновление',
   updateRequiredBody:
-    'Эта версия OpenRung больше не может подключаться к сети ретрансляторов. Установите последний выпуск, чтобы продолжить пользоваться приложением.',
+    'Эта версия OpenNet больше не может подключаться к сети ретрансляторов. Установите последний выпуск, чтобы продолжить пользоваться приложением.',
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: 'ОБНОВИТЬ',
@@ -162,12 +162,12 @@ export const ru: Partial<Strings> = {
   noticeDismiss: 'Закрыть',
   noticeLearnMore: 'Подробнее',
   errorAccessDenied:
-    'Доступ для этого устройства отключён, подключение невозможно. Обратитесь в поддержку OpenRung.',
+    'Доступ для этого устройства отключён, подключение невозможно. Обратитесь в поддержку OpenNet.',
   errorEnrollmentRefused:
     'Ошибка регистрации. Отключите другие VPN и повторите.',
   clockWarningTitle: 'Проверьте дату и время на устройстве',
   clockWarningBody:
-    'Дата и время на этом устройстве, похоже, установлены неверно, из-за этого OpenRung может не подключаться. Включите автоматическую установку даты и времени в настройках устройства и повторите попытку.',
+    'Дата и время на этом устройстве, похоже, установлены неверно, из-за этого OpenNet может не подключаться. Включите автоматическую установку даты и времени в настройках устройства и повторите попытку.',
   clockWarningRetry: 'Повторить',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: 'Локальный прокси',
@@ -179,14 +179,14 @@ export const ru: Partial<Strings> = {
   desktopShellIntegrationTitle: 'Интеграция с оболочкой',
   desktopShellEnableTitle: 'Включить в этой оболочке',
   desktopShellEnableSubtitle: 'Сохраняет существующие значения прокси и их отсутствие.',
-  desktopShellEnableRequiresConnection: 'Сначала подключите OpenRung, затем включайте в этой оболочке.',
+  desktopShellEnableRequiresConnection: 'Сначала подключите OpenNet, затем включайте в этой оболочке.',
   desktopShellRestoreTitle: 'Восстановить эту оболочку',
   desktopShellRestoreSubtitle: 'Выполните после отключения, сбоя, выхода или аварийного завершения.',
   desktopTunModeTitle: 'Режим TUN',
   desktopTunModeSubtitleOff:
-    'Выключен. Через OpenRung идут только приложения, использующие системный прокси.',
-  desktopTunModeSubtitleOn: 'Включён. Весь трафик этого устройства идёт через OpenRung.',
-  desktopTunModeRestartNote: 'При включении OpenRung перезапустится с правами администратора.',
+    'Выключен. Через OpenNet идут только приложения, использующие системный прокси.',
+  desktopTunModeSubtitleOn: 'Включён. Весь трафик этого устройства идёт через OpenNet.',
+  desktopTunModeRestartNote: 'При включении OpenNet перезапустится с правами администратора.',
   desktopTunModeRequiresDisconnect: 'Отключитесь, чтобы сменить режим.',
   forkChecking: 'Проверка…',
   forkPasswordTitle: 'Введите пароль',

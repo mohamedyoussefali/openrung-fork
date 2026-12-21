@@ -2,7 +2,7 @@ import type { Strings } from './en';
 
 /** Ported from `res/values-zh-rTW/strings.xml`; missing keys fall back to English. */
 export const zhTW: Partial<Strings> = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: '連線',
   actionDisconnect: '中斷連線',
   readyLog: '就緒。點選「連線」即可透過中繼路由。',
@@ -11,7 +11,7 @@ export const zhTW: Partial<Strings> = {
   settingsTitle: '設定',
   backContentDescription: '返回',
   languageSettingTitle: '語言',
-  languageSettingSubtitle: '使用系統語言，或為 OpenRung 選擇語言。',
+  languageSettingSubtitle: '使用系統語言，或為 OpenNet 選擇語言。',
   languageSystem: '跟隨系統',
   languageEnglish: 'English',
   languageSimplifiedChinese: '简体中文',
@@ -73,19 +73,19 @@ export const zhTW: Partial<Strings> = {
   licensesSettingSubtitle: '隨附軟體的授權與出處標示。',
   licensesTitle: '開放原始碼授權',
   licensesIntro:
-    'OpenRung 是自由軟體；由於連結了 sing-box，因此依 GPL-3.0-or-later 授權。此版本的完整對應原始碼可透過下方連結取得。',
+    'OpenNet 是自由軟體；由於連結了 sing-box，因此依 GPL-3.0-or-later 授權。此版本的完整對應原始碼可透過下方連結取得。',
   licensesSourceTitle: '原始碼',
   privacyPolicyTitle: '隱私權政策',
-  privacyPolicySubtitle: 'OpenRung 如何處理診斷資料與個人資訊。',
+  privacyPolicySubtitle: 'OpenNet 如何處理診斷資料與個人資訊。',
   licensesFullTextTitle: '完整授權條款全文',
   licensesFullTextSubtitle: 'GNU GPL-3.0 與第三方聲明。',
   licensesComponentsHeader: '元件',
-  shareAppStoreTitle: '分享 OpenRung',
+  shareAppStoreTitle: '分享 OpenNet',
   shareAppStoreSubtitle:
-    '傳送 App Store 連結，供他人安裝 OpenRung。',
+    '傳送 App Store 連結，供他人安裝 OpenNet。',
   shareAppStoreMessage:
-    '在 App Store 取得 OpenRung：',
-  shareAppStoreErrorTitle: '無法分享 OpenRung',
+    '在 App Store 取得 OpenNet：',
+  shareAppStoreErrorTitle: '無法分享 OpenNet',
   shareAppStoreErrorBody:
     '無法分享 App Store 連結。請再試一次。',
 
@@ -94,10 +94,10 @@ export const zhTW: Partial<Strings> = {
   homeSlogan: '互聯網本非特權',
   aboutMissionLead: '我們相信，網際網路存取是一項權利，而不是特權',
   aboutMissionBody:
-    '更不應成為掌權者用來交易的籌碼。取得資訊的權利根植於我們身而為人的本質之中，任何防火牆都不應抹去它。然而今天，數十億人生活在高牆之後；這些牆把資訊擋在外面，把沉默困在裡面。在那裡，Google 搜尋只回傳 404，提出問題可能帶來危險，好奇心止步於遭封鎖的頁面。\n\nOpenRung 的存在就是為了改變這一切。\n\n我們正在搭建一架越過高牆的梯子。世界各地的普通人分享自己的網路連線，讓防火牆另一邊的人能夠存取開放的網際網路。\n\n資訊就是力量，這份力量屬於我們，而不屬於那些企圖從我們手中奪走它的人。',
+    '更不應成為掌權者用來交易的籌碼。取得資訊的權利根植於我們身而為人的本質之中，任何防火牆都不應抹去它。然而今天，數十億人生活在高牆之後；這些牆把資訊擋在外面，把沉默困在裡面。在那裡，Google 搜尋只回傳 404，提出問題可能帶來危險，好奇心止步於遭封鎖的頁面。\n\nOpenNet 的存在就是為了改變這一切。\n\n我們正在搭建一架越過高牆的梯子。世界各地的普通人分享自己的網路連線，讓防火牆另一邊的人能夠存取開放的網際網路。\n\n資訊就是力量，這份力量屬於我們，而不屬於那些企圖從我們手中奪走它的人。',
   aboutSupportHeader: '支持我們',
   donateTitle: '捐款',
-  donateSubtitle: '幫助這座梯子繼續屹立。捐款將用於 OpenRung 基金會。',
+  donateSubtitle: '幫助這座梯子繼續屹立。捐款將用於 OpenNet 基金會。',
   aboutLegalHeader: '法律資訊',
   aboutFollowHeader: '關注我們',
 
@@ -130,7 +130,7 @@ export const zhTW: Partial<Strings> = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: '需要更新',
   updateRequiredBody:
-    '此版本的 OpenRung 已無法連線至中繼網路。請安裝最新版本以繼續使用。',
+    '此版本的 OpenNet 已無法連線至中繼網路。請安裝最新版本以繼續使用。',
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: '更新',
@@ -145,11 +145,11 @@ export const zhTW: Partial<Strings> = {
   noticeDismiss: '關閉',
   noticeLearnMore: '瞭解更多',
   errorAccessDenied:
-    '此裝置的存取權限已被停用，無法連線。請聯絡 OpenRung 支援。',
+    '此裝置的存取權限已被停用，無法連線。請聯絡 OpenNet 支援。',
   errorEnrollmentRefused: '註冊失敗。請中斷其他 VPN 後重試。',
   clockWarningTitle: '請檢查裝置的日期與時間',
   clockWarningBody:
-    '此裝置的日期與時間似乎不正確，這可能導致 OpenRung 無法連線。請在裝置設定中開啟自動設定日期與時間，然後重試。',
+    '此裝置的日期與時間似乎不正確，這可能導致 OpenNet 無法連線。請在裝置設定中開啟自動設定日期與時間，然後重試。',
   clockWarningRetry: '重試',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: '本機代理',
@@ -161,13 +161,13 @@ export const zhTW: Partial<Strings> = {
   desktopShellIntegrationTitle: 'Shell 整合',
   desktopShellEnableTitle: '在此 Shell 中啟用',
   desktopShellEnableSubtitle: '保留現有的代理設定與未設定狀態。',
-  desktopShellEnableRequiresConnection: '請先連線 OpenRung，再於此 Shell 中啟用。',
+  desktopShellEnableRequiresConnection: '請先連線 OpenNet，再於此 Shell 中啟用。',
   desktopShellRestoreTitle: '還原此 Shell',
   desktopShellRestoreSubtitle: '在中斷連線、失敗、結束或當機後執行。',
   desktopTunModeTitle: 'TUN 模式',
-  desktopTunModeSubtitleOff: '已關閉。只有使用系統代理的應用程式會經過 OpenRung。',
-  desktopTunModeSubtitleOn: '已開啟。此裝置的所有流量都會經過 OpenRung。',
-  desktopTunModeRestartNote: '開啟後，OpenRung 將以系統管理員權限重新啟動。',
+  desktopTunModeSubtitleOff: '已關閉。只有使用系統代理的應用程式會經過 OpenNet。',
+  desktopTunModeSubtitleOn: '已開啟。此裝置的所有流量都會經過 OpenNet。',
+  desktopTunModeRestartNote: '開啟後，OpenNet 將以系統管理員權限重新啟動。',
   desktopTunModeRequiresDisconnect: '請先中斷連線再變更模式。',
   forkChecking: '正在檢查…',
   forkPasswordTitle: '輸入密碼',

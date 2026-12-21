@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   TextInput,
@@ -9,11 +10,12 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SupportContacts } from '../components/SupportContacts';
 import type { LoginFailureReason } from '../fork/supabase';
 import type { ForkUpdateState } from '../fork/updateManifest';
 import { pickReleaseNotes } from '../fork/updateManifest';
 import { resolveLanguage, useLanguage, useStrings } from '../i18n';
-import { edgePadding, layout } from '../layout';
+import { edgePadding } from '../layout';
 import { monoFont, palette, tokens } from '../theme';
 
 /**
@@ -79,94 +81,101 @@ export function ForkLoginScreen({
   const noticeNotes = notice === null ? null : pickReleaseNotes(notice.releaseNotes, tag);
 
   return (
-    <View style={[styles.root, edgePadding(insets, 24)]}>
-      <View style={[styles.content, layout.column]}>
-        <View style={styles.header}>
-          <Text style={styles.brand}>{s.appName}</Text>
-          <Text style={styles.title}>{s.forkPasswordTitle}</Text>
-          <Text style={styles.body}>{s.forkPasswordBody}</Text>
-        </View>
+    <ScrollView
+      style={styles.root}
+      contentContainerStyle={[styles.content, edgePadding(insets, 24)]}
+      keyboardShouldPersistTaps="handled"
+    >
+      <View style={styles.header}>
+        <Text style={styles.brand}>{s.appName}</Text>
+        <Text style={styles.title}>{s.forkPasswordTitle}</Text>
+        <Text style={styles.body}>{s.forkPasswordBody}</Text>
+      </View>
 
-        <View style={styles.form}>
-          <View style={styles.inputRow}>
-            <TextInput
-              value={password}
-              onChangeText={setPassword}
-              placeholder={s.forkPasswordPlaceholder}
-              placeholderTextColor={palette.dimText}
-              secureTextEntry={!visible}
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="off"
-              spellCheck={false}
-              editable={!submitting}
-              onSubmitEditing={submit}
-              returnKeyType="go"
-              style={styles.input}
-              accessibilityLabel={s.forkPasswordPlaceholder}
-            />
-            <Pressable
-              onPress={() => setVisible(current => !current)}
-              style={({ pressed }) => [styles.reveal, pressed && styles.pressed]}
-              accessibilityRole="button"
-            >
-              <Text style={styles.revealLabel}>
-                {visible ? s.forkPasswordHide : s.forkPasswordShow}
-              </Text>
-            </Pressable>
-          </View>
-
-          {errorText !== null ? <Text style={styles.error}>{errorText}</Text> : null}
-
+      <View style={styles.form}>
+        <View style={styles.inputRow}>
+          <TextInput
+            value={password}
+            onChangeText={setPassword}
+            placeholder={s.forkPasswordPlaceholder}
+            placeholderTextColor={palette.dimText}
+            secureTextEntry={!visible}
+            autoCapitalize="none"
+            autoCorrect={false}
+            autoComplete="off"
+            spellCheck={false}
+            editable={!submitting}
+            onSubmitEditing={submit}
+            returnKeyType="go"
+            style={styles.input}
+            accessibilityLabel={s.forkPasswordPlaceholder}
+          />
           <Pressable
-            onPress={submit}
-            disabled={submitting || password.length === 0}
-            style={({ pressed }) => [
-              styles.button,
-              (submitting || password.length === 0) && styles.buttonDisabled,
-              pressed && styles.pressed,
-            ]}
+            onPress={() => setVisible(current => !current)}
+            style={({ pressed }) => [styles.reveal, pressed && styles.pressed]}
             accessibilityRole="button"
           >
-            {submitting ? (
-              <ActivityIndicator color={palette.onGreenText} />
-            ) : (
-              <Text style={styles.buttonLabel}>{s.forkPasswordAction}</Text>
-            )}
+            <Text style={styles.revealLabel}>
+              {visible ? s.forkPasswordHide : s.forkPasswordShow}
+            </Text>
           </Pressable>
         </View>
 
-        {notice !== null ? (
-          <View style={styles.notice}>
-            <Text style={styles.noticeTitle}>{s.forkUpdateOptionalTitle}</Text>
-            <Text style={styles.noticeBody}>
-              {notice.latestVersionName.length > 0
-                ? s.forkUpdateOptionalBody(notice.latestVersionName)
-                : s.forkUpdateOptionalBody(String(notice.latestVersionCode ?? ''))}
-            </Text>
-            {noticeNotes !== null ? <Text style={styles.noticeNotes}>{noticeNotes}</Text> : null}
-            <View style={styles.noticeActions}>
-              <Pressable
-                onPress={onUpdateNow}
-                style={({ pressed }) => [styles.noticeButton, pressed && styles.pressed]}
-                accessibilityRole="button"
-              >
-                <Text style={styles.noticeButtonLabel}>{s.forkUpdateActionShort}</Text>
-              </Pressable>
-              <Pressable
-                onPress={onDismissNotice}
-                style={({ pressed }) => [styles.noticeLater, pressed && styles.pressed]}
-                accessibilityRole="button"
-              >
-                <Text style={styles.noticeLaterLabel}>{s.forkUpdateLater}</Text>
-              </Pressable>
-            </View>
-          </View>
-        ) : null}
+        {errorText !== null ? <Text style={styles.error}>{errorText}</Text> : null}
 
-        <Text style={styles.version}>{s.forkVersionLabel(installedLabel)}</Text>
+        <Pressable
+          onPress={submit}
+          disabled={submitting || password.length === 0}
+          style={({ pressed }) => [
+            styles.button,
+            (submitting || password.length === 0) && styles.buttonDisabled,
+            pressed && styles.pressed,
+          ]}
+          accessibilityRole="button"
+        >
+          {submitting ? (
+            <ActivityIndicator color={palette.onGreenText} />
+          ) : (
+            <Text style={styles.buttonLabel}>{s.forkPasswordAction}</Text>
+          )}
+        </Pressable>
       </View>
-    </View>
+
+      {notice !== null ? (
+        <View style={styles.notice}>
+          <Text style={styles.noticeTitle}>{s.forkUpdateOptionalTitle}</Text>
+          <Text style={styles.noticeBody}>
+            {notice.latestVersionName.length > 0
+              ? s.forkUpdateOptionalBody(notice.latestVersionName)
+              : s.forkUpdateOptionalBody(String(notice.latestVersionCode ?? ''))}
+          </Text>
+          {noticeNotes !== null ? <Text style={styles.noticeNotes}>{noticeNotes}</Text> : null}
+          <View style={styles.noticeActions}>
+            <Pressable
+              onPress={onUpdateNow}
+              style={({ pressed }) => [styles.noticeButton, pressed && styles.pressed]}
+              accessibilityRole="button"
+            >
+              <Text style={styles.noticeButtonLabel}>{s.forkUpdateActionShort}</Text>
+            </Pressable>
+            <Pressable
+              onPress={onDismissNotice}
+              style={({ pressed }) => [styles.noticeLater, pressed && styles.pressed]}
+              accessibilityRole="button"
+            >
+              <Text style={styles.noticeLaterLabel}>{s.forkUpdateLater}</Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : null}
+
+      <View style={styles.support}>
+        <Text style={styles.supportHeader}>{s.supportTitle}</Text>
+        <SupportContacts compact />
+      </View>
+
+      <Text style={styles.version}>{s.forkVersionLabel(installedLabel)}</Text>
+    </ScrollView>
   );
 }
 
@@ -174,12 +183,21 @@ const styles = StyleSheet.create({
   root: {
     flex: 1,
     backgroundColor: palette.screen,
-    justifyContent: 'center',
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     gap: 22,
+  },
+  support: {
+    gap: 10,
+  },
+  supportHeader: {
+    color: palette.dimText,
+    fontFamily: monoFont,
+    fontSize: 12,
+    letterSpacing: 2,
+    textTransform: 'uppercase',
   },
   header: {
     gap: 8,

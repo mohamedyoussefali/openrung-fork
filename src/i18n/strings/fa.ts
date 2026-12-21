@@ -2,7 +2,7 @@ import type { Strings } from './en';
 
 /** Ported from `res/values-fa/strings.xml`; missing keys fall back to English. */
 export const fa: Partial<Strings> = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: 'اتصال',
   actionDisconnect: 'قطع اتصال',
   readyLog: 'آماده است. برای عبور از رله، روی اتصال ضربه بزنید.',
@@ -12,7 +12,7 @@ export const fa: Partial<Strings> = {
   backContentDescription: 'بازگشت',
   languageSettingTitle: 'زبان',
   languageSettingSubtitle:
-    'از زبان سیستم استفاده کنید یا زبانی برای OpenRung انتخاب کنید.',
+    'از زبان سیستم استفاده کنید یا زبانی برای OpenNet انتخاب کنید.',
   languageSystem: 'پیش‌فرض سیستم',
   languageEnglish: 'English',
   languageSimplifiedChinese: '简体中文',
@@ -80,20 +80,20 @@ export const fa: Partial<Strings> = {
   licensesSettingSubtitle: 'مجوزها و ذکر منبع برای نرم‌افزارهای همراه.',
   licensesTitle: 'مجوزهای متن‌باز',
   licensesIntro:
-    'OpenRung نرم‌افزار آزاد است و چون به sing-box پیوند می‌خورد، تحت مجوز GPL-3.0-or-later منتشر شده است. کد منبع کامل و متناظر این نسخه از طریق پیوند زیر در دسترس است.',
+    'OpenNet نرم‌افزار آزاد است و چون به sing-box پیوند می‌خورد، تحت مجوز GPL-3.0-or-later منتشر شده است. کد منبع کامل و متناظر این نسخه از طریق پیوند زیر در دسترس است.',
   licensesSourceTitle: 'کد منبع',
   privacyPolicyTitle: 'سیاست حفظ حریم خصوصی',
   privacyPolicySubtitle:
-    'نحوهٔ مدیریت داده‌های تشخیصی و اطلاعات شخصی توسط OpenRung.',
+    'نحوهٔ مدیریت داده‌های تشخیصی و اطلاعات شخصی توسط OpenNet.',
   licensesFullTextTitle: 'متن کامل مجوزها',
   licensesFullTextSubtitle: 'GNU GPL-3.0 و اعلان‌های اشخاص ثالث.',
   licensesComponentsHeader: 'مؤلفه‌ها',
-  shareAppStoreTitle: 'اشتراک‌گذاری OpenRung',
+  shareAppStoreTitle: 'اشتراک‌گذاری OpenNet',
   shareAppStoreSubtitle:
-    'پیوند App Store را بفرستید تا دیگران OpenRung را نصب کنند.',
+    'پیوند App Store را بفرستید تا دیگران OpenNet را نصب کنند.',
   shareAppStoreMessage:
-    'OpenRung را از App Store دریافت کنید:',
-  shareAppStoreErrorTitle: 'اشتراک‌گذاری OpenRung ممکن نیست',
+    'OpenNet را از App Store دریافت کنید:',
+  shareAppStoreErrorTitle: 'اشتراک‌گذاری OpenNet ممکن نیست',
   shareAppStoreErrorBody:
     'پیوند App Store به اشتراک گذاشته نشد. دوباره تلاش کنید.',
 
@@ -102,11 +102,11 @@ export const fa: Partial<Strings> = {
   homeSlogan: 'دسترسی به اینترنت یک حق است،\nنه یک امتیاز',
   aboutMissionLead: 'ما باور داریم دسترسی به اینترنت یک حق است، نه یک امتیاز',
   aboutMissionBody:
-    'و نه ابزار چانه‌زنی در دست صاحبان قدرت. حق دسترسی به اطلاعات در سرشت انسانی ما ریشه دارد و هیچ دیوار آتشی نباید اجازه داشته باشد آن را از بین ببرد. با این حال، امروز میلیاردها نفر پشت دیوارهایی زندگی می‌کنند که برای بیرون نگه داشتن اطلاعات و درون نگه داشتن سکوت ساخته شده‌اند؛ جایی که جست‌وجوی Google خطای 404 برمی‌گرداند، پرسیدن یک سؤال می‌تواند خطرناک باشد و کنجکاوی به یک صفحهٔ مسدودشده ختم می‌شود.\n\nOpenRung برای تغییر این وضعیت به وجود آمده است.\n\nما در حال ساختن نردبانی بر فراز این دیوارها هستیم. مردم عادی در سراسر جهان اتصال خود را به اشتراک می‌گذارند تا کسی در سوی دیگر یک دیوار آتش بتواند به اینترنت آزاد دسترسی پیدا کند.\n\nاطلاعات قدرت است و این قدرت به ما تعلق دارد، نه به کسانی که می‌خواهند آن را از ما بگیرند.',
+    'و نه ابزار چانه‌زنی در دست صاحبان قدرت. حق دسترسی به اطلاعات در سرشت انسانی ما ریشه دارد و هیچ دیوار آتشی نباید اجازه داشته باشد آن را از بین ببرد. با این حال، امروز میلیاردها نفر پشت دیوارهایی زندگی می‌کنند که برای بیرون نگه داشتن اطلاعات و درون نگه داشتن سکوت ساخته شده‌اند؛ جایی که جست‌وجوی Google خطای 404 برمی‌گرداند، پرسیدن یک سؤال می‌تواند خطرناک باشد و کنجکاوی به یک صفحهٔ مسدودشده ختم می‌شود.\n\nOpenNet برای تغییر این وضعیت به وجود آمده است.\n\nما در حال ساختن نردبانی بر فراز این دیوارها هستیم. مردم عادی در سراسر جهان اتصال خود را به اشتراک می‌گذارند تا کسی در سوی دیگر یک دیوار آتش بتواند به اینترنت آزاد دسترسی پیدا کند.\n\nاطلاعات قدرت است و این قدرت به ما تعلق دارد، نه به کسانی که می‌خواهند آن را از ما بگیرند.',
   aboutSupportHeader: 'از ما حمایت کنید',
   donateTitle: 'کمک مالی',
   donateSubtitle:
-    'کمک کنید نردبان برپا بماند. کمک‌ها به بنیاد OpenRung می‌رسد.',
+    'کمک کنید نردبان برپا بماند. کمک‌ها به بنیاد OpenNet می‌رسد.',
   aboutLegalHeader: 'حقوقی',
   aboutFollowHeader: 'ما را دنبال کنید',
 
@@ -147,7 +147,7 @@ export const fa: Partial<Strings> = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: 'به‌روزرسانی لازم است',
   updateRequiredBody:
-    'این نسخه از OpenRung دیگر نمی‌تواند به شبکهٔ رله‌ها متصل شود. برای ادامه، آخرین نسخه را نصب کنید.',
+    'این نسخه از OpenNet دیگر نمی‌تواند به شبکهٔ رله‌ها متصل شود. برای ادامه، آخرین نسخه را نصب کنید.',
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: 'به‌روزرسانی',
@@ -162,12 +162,12 @@ export const fa: Partial<Strings> = {
   noticeDismiss: 'بستن',
   noticeLearnMore: 'بیشتر بدانید',
   errorAccessDenied:
-    'دسترسی این دستگاه غیرفعال شده است و نمی‌تواند وصل شود. با پشتیبانی OpenRung تماس بگیرید.',
+    'دسترسی این دستگاه غیرفعال شده است و نمی‌تواند وصل شود. با پشتیبانی OpenNet تماس بگیرید.',
   errorEnrollmentRefused:
     'ثبت ناموفق بود. VPNهای دیگر را قطع کنید و دوباره تلاش کنید.',
   clockWarningTitle: 'تاریخ و ساعت دستگاه را بررسی کنید',
   clockWarningBody:
-    'تاریخ و ساعت این دستگاه نادرست به نظر می‌رسد و این می‌تواند مانع اتصال OpenRung شود. تنظیم خودکار تاریخ و ساعت را در تنظیمات دستگاه روشن کنید و دوباره تلاش کنید.',
+    'تاریخ و ساعت این دستگاه نادرست به نظر می‌رسد و این می‌تواند مانع اتصال OpenNet شود. تنظیم خودکار تاریخ و ساعت را در تنظیمات دستگاه روشن کنید و دوباره تلاش کنید.',
   clockWarningRetry: 'تلاش دوباره',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: 'پراکسی محلی',
@@ -179,14 +179,14 @@ export const fa: Partial<Strings> = {
   desktopShellIntegrationTitle: 'یکپارچه‌سازی با شل',
   desktopShellEnableTitle: 'فعال‌سازی در این شل',
   desktopShellEnableSubtitle: 'مقادیر فعلی پراکسی و حالت تنظیم‌نشده را حفظ می‌کند.',
-  desktopShellEnableRequiresConnection: 'پیش از فعال‌سازی در این شل، OpenRung را متصل کنید.',
+  desktopShellEnableRequiresConnection: 'پیش از فعال‌سازی در این شل، OpenNet را متصل کنید.',
   desktopShellRestoreTitle: 'بازگردانی این شل',
   desktopShellRestoreSubtitle: 'پس از قطع اتصال، خطا، خروج یا ازکارافتادن اجرا کنید.',
   desktopTunModeTitle: 'حالت TUN',
   desktopTunModeSubtitleOff:
-    'خاموش. فقط برنامه‌هایی که از پراکسی سیستم استفاده می‌کنند از OpenRung عبور می‌کنند.',
-  desktopTunModeSubtitleOn: 'روشن. همهٔ ترافیک این دستگاه از OpenRung عبور می‌کند.',
-  desktopTunModeRestartNote: 'روشن کردن آن OpenRung را با دسترسی مدیر دوباره راه‌اندازی می‌کند.',
+    'خاموش. فقط برنامه‌هایی که از پراکسی سیستم استفاده می‌کنند از OpenNet عبور می‌کنند.',
+  desktopTunModeSubtitleOn: 'روشن. همهٔ ترافیک این دستگاه از OpenNet عبور می‌کند.',
+  desktopTunModeRestartNote: 'روشن کردن آن OpenNet را با دسترسی مدیر دوباره راه‌اندازی می‌کند.',
   desktopTunModeRequiresDisconnect: 'برای تغییر حالت، اتصال را قطع کنید.',
   forkChecking: 'در حال بررسی…',
   forkPasswordTitle: 'گذرواژه را وارد کنید',

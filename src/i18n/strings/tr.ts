@@ -2,7 +2,7 @@ import type { Strings } from './en';
 
 /** Ported from `res/values-tr/strings.xml`; missing keys fall back to English. */
 export const tr: Partial<Strings> = {
-  appName: 'OpenRung',
+  appName: 'OpenNet',
   actionConnect: 'BAĞLAN',
   actionDisconnect: 'BAĞLANTIYI KES',
   readyLog: "hazır. röle üzerinden yönlendirmek için bağlan'a dokunun.",
@@ -12,7 +12,7 @@ export const tr: Partial<Strings> = {
   backContentDescription: 'Geri',
   languageSettingTitle: 'Dil',
   languageSettingSubtitle:
-    'Sistem dilini kullanın veya OpenRung için bir dil seçin.',
+    'Sistem dilini kullanın veya OpenNet için bir dil seçin.',
   languageSystem: 'Sistem varsayılanı',
   languageEnglish: 'English',
   languageSimplifiedChinese: '简体中文',
@@ -82,20 +82,20 @@ export const tr: Partial<Strings> = {
   licensesSettingSubtitle: 'Paketlenmiş yazılımlar için lisanslar ve atıflar.',
   licensesTitle: 'Açık kaynak lisansları',
   licensesIntro:
-    "OpenRung, sing-box'a bağlandığı için GPL-3.0-or-later ile lisanslanan özgür bir yazılımdır. Bu derlemeye karşılık gelen eksiksiz kaynak kodu aşağıdaki bağlantıda mevcuttur.",
+    "OpenNet, sing-box'a bağlandığı için GPL-3.0-or-later ile lisanslanan özgür bir yazılımdır. Bu derlemeye karşılık gelen eksiksiz kaynak kodu aşağıdaki bağlantıda mevcuttur.",
   licensesSourceTitle: 'Kaynak kodu',
   privacyPolicyTitle: 'Gizlilik politikası',
   privacyPolicySubtitle:
-    "OpenRung'un tanılama verilerini ve kişisel bilgileri nasıl işlediği.",
+    "OpenNet'un tanılama verilerini ve kişisel bilgileri nasıl işlediği.",
   licensesFullTextTitle: 'Tam lisans metinleri',
   licensesFullTextSubtitle: 'GNU GPL-3.0 ve üçüncü taraf bildirimleri.',
   licensesComponentsHeader: 'Bileşenler',
-  shareAppStoreTitle: "OpenRung'u paylaş",
+  shareAppStoreTitle: "OpenNet'u paylaş",
   shareAppStoreSubtitle:
-    "Başkalarının OpenRung'u kurabilmesi için App Store bağlantısını gönderin.",
+    "Başkalarının OpenNet'u kurabilmesi için App Store bağlantısını gönderin.",
   shareAppStoreMessage:
-    "OpenRung'u App Store'dan indirin:",
-  shareAppStoreErrorTitle: 'OpenRung paylaşılamıyor',
+    "OpenNet'u App Store'dan indirin:",
+  shareAppStoreErrorTitle: 'OpenNet paylaşılamıyor',
   shareAppStoreErrorBody:
     'App Store bağlantısı paylaşılamadı. Tekrar deneyin.',
 
@@ -105,11 +105,11 @@ export const tr: Partial<Strings> = {
   aboutMissionLead:
     'İnternete erişimin bir ayrıcalık değil, hak olduğuna inanıyoruz',
   aboutMissionBody:
-    'Bu hak, iktidardakilerin pazarlık konusu yapabileceği bir koz değildir. Bilgi edinme hakkı insan oluşumuzun özünde vardır ve hiçbir güvenlik duvarının bunu silmesine izin verilmemelidir. Yine de bugün milyarlarca insan, bilgiyi dışarıda ve sessizliği içeride tutmak için örülmüş duvarların arkasında yaşıyor; Google aramasının 404 döndürdüğü, soru sormanın tehlikeli olabildiği ve merakın engellenmiş bir sayfada sona erdiği yerlerde.\n\nOpenRung bunu değiştirmek için var.\n\nBu duvarların üzerinden bir merdiven inşa ediyoruz. Dünyanın dört bir yanındaki sıradan insanlar bağlantılarını paylaşıyor; böylece bir güvenlik duvarının diğer tarafındaki biri açık internete ulaşabiliyor.\n\nBilgi güçtür ve bu güç, onu bizden almak isteyenlere değil, bize aittir.',
+    'Bu hak, iktidardakilerin pazarlık konusu yapabileceği bir koz değildir. Bilgi edinme hakkı insan oluşumuzun özünde vardır ve hiçbir güvenlik duvarının bunu silmesine izin verilmemelidir. Yine de bugün milyarlarca insan, bilgiyi dışarıda ve sessizliği içeride tutmak için örülmüş duvarların arkasında yaşıyor; Google aramasının 404 döndürdüğü, soru sormanın tehlikeli olabildiği ve merakın engellenmiş bir sayfada sona erdiği yerlerde.\n\nOpenNet bunu değiştirmek için var.\n\nBu duvarların üzerinden bir merdiven inşa ediyoruz. Dünyanın dört bir yanındaki sıradan insanlar bağlantılarını paylaşıyor; böylece bir güvenlik duvarının diğer tarafındaki biri açık internete ulaşabiliyor.\n\nBilgi güçtür ve bu güç, onu bizden almak isteyenlere değil, bize aittir.',
   aboutSupportHeader: 'Bize destek olun',
   donateTitle: 'Bağış yap',
   donateSubtitle:
-    'Merdivenin ayakta kalmasına yardım edin. Bağışlar OpenRung Vakfı’na gider.',
+    'Merdivenin ayakta kalmasına yardım edin. Bağışlar OpenNet Vakfı’na gider.',
   aboutLegalHeader: 'Yasal',
   aboutFollowHeader: 'Bizi takip edin',
 
@@ -146,7 +146,7 @@ export const tr: Partial<Strings> = {
   // --- In-app update check (manifest banner / blocking screen / broadcast notice) ---
   updateRequiredTitle: 'Güncelleme gerekli',
   updateRequiredBody:
-    "OpenRung'un bu sürümü artık röle ağına bağlanamıyor. Devam edebilmek için en son sürümü yükleyin.",
+    "OpenNet'un bu sürümü artık röle ağına bağlanamıyor. Devam edebilmek için en son sürümü yükleyin.",
   updateVersionTransition: (current: string, latest: string) =>
     `v${current} -> v${latest}`,
   updateActionNow: 'GÜNCELLE',
@@ -161,12 +161,12 @@ export const tr: Partial<Strings> = {
   noticeDismiss: 'Kapat',
   noticeLearnMore: 'Daha fazla bilgi',
   errorAccessDenied:
-    'Bu cihazın erişimi devre dışı bırakıldı, bu yüzden bağlanamıyor. OpenRung destek ekibiyle iletişime geçin.',
+    'Bu cihazın erişimi devre dışı bırakıldı, bu yüzden bağlanamıyor. OpenNet destek ekibiyle iletişime geçin.',
   errorEnrollmentRefused:
     "Kayıt başarısız. Diğer VPN'leri kapatıp tekrar deneyin.",
   clockWarningTitle: 'Cihazınızın tarih ve saatini kontrol edin',
   clockWarningBody:
-    'Bu cihazın tarih ve saati yanlış görünüyor; bu, OpenRung bağlantısını engelleyebilir. Cihaz ayarlarından otomatik tarih ve saati açın, sonra tekrar deneyin.',
+    'Bu cihazın tarih ve saati yanlış görünüyor; bu, OpenNet bağlantısını engelleyebilir. Cihaz ayarlarından otomatik tarih ve saati açın, sonra tekrar deneyin.',
   clockWarningRetry: 'Tekrar dene',
   // Desktop client only: the local proxy rows in Settings (DesktopProxySection).
   desktopProxyHeader: 'Yerel proxy',
@@ -178,14 +178,14 @@ export const tr: Partial<Strings> = {
   desktopShellIntegrationTitle: 'Kabuk entegrasyonu',
   desktopShellEnableTitle: 'Bu kabukta etkinleştir',
   desktopShellEnableSubtitle: 'Mevcut proxy değerlerini ve ayarlanmamış durumu korur.',
-  desktopShellEnableRequiresConnection: "Bu kabukta etkinleştirmeden önce OpenRung'a bağlanın.",
+  desktopShellEnableRequiresConnection: "Bu kabukta etkinleştirmeden önce OpenNet'a bağlanın.",
   desktopShellRestoreTitle: 'Bu kabuğu geri yükle',
   desktopShellRestoreSubtitle: 'Bağlantı kesildikten, hata, çıkış veya çökmeden sonra çalıştırın.',
   desktopTunModeTitle: 'TUN modu',
   desktopTunModeSubtitleOff:
-    'Kapalı. Yalnızca sistem proxy’sini kullanan uygulamalar OpenRung üzerinden geçer.',
-  desktopTunModeSubtitleOn: 'Açık. Bu cihazın tüm trafiği OpenRung üzerinden geçer.',
-  desktopTunModeRestartNote: 'Açmak, OpenRung’u yönetici haklarıyla yeniden başlatır.',
+    'Kapalı. Yalnızca sistem proxy’sini kullanan uygulamalar OpenNet üzerinden geçer.',
+  desktopTunModeSubtitleOn: 'Açık. Bu cihazın tüm trafiği OpenNet üzerinden geçer.',
+  desktopTunModeRestartNote: 'Açmak, OpenNet’u yönetici haklarıyla yeniden başlatır.',
   desktopTunModeRequiresDisconnect: 'Modu değiştirmek için bağlantıyı kesin.',
   forkChecking: 'Kontrol ediliyor…',
   forkPasswordTitle: 'Parolanızı girin',

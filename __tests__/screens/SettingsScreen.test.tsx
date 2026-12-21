@@ -90,23 +90,23 @@ describe('SettingsScreen iOS App Store sharing', () => {
       .filter((label): label is string => typeof label === 'string');
 
     expect(labels.indexOf('GENERAL')).toBeLessThan(
-      labels.indexOf('Share OpenRung'),
+      labels.indexOf('Share OpenNet'),
     );
-    expect(labels.indexOf('Share OpenRung')).toBeLessThan(
+    expect(labels.indexOf('Share OpenNet')).toBeLessThan(
       labels.indexOf('DIAGNOSTICS'),
     );
 
     await ReactTestRenderer.act(async () => {
-      findButton(tree, 'Share OpenRung').props.onPress();
+      findButton(tree, 'Share OpenNet').props.onPress();
       await Promise.resolve();
     });
 
     expect(share).toHaveBeenCalledWith(
       {
-        message: 'Get OpenRung on the App Store:',
+        message: 'Get OpenNet on the App Store:',
         url: 'https://apps.apple.com/app/id0000000000',
       },
-      { subject: 'Share OpenRung' },
+      { subject: 'Share OpenNet' },
     );
     share.mockRestore();
     await unmount(tree);
@@ -120,12 +120,12 @@ describe('SettingsScreen iOS App Store sharing', () => {
     const tree = await renderSettings();
 
     await ReactTestRenderer.act(async () => {
-      findButton(tree, 'Share OpenRung').props.onPress();
+      findButton(tree, 'Share OpenNet').props.onPress();
       await Promise.resolve();
     });
 
     expect(alert).toHaveBeenCalledWith(
-      'Unable to share OpenRung',
+      'Unable to share OpenNet',
       'The App Store link could not be shared. Try again.',
     );
     share.mockRestore();

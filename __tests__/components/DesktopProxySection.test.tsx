@@ -101,7 +101,7 @@ describe('DesktopProxySection', () => {
     const [, enable, restore] = copyButtons(tree);
     expect(enable.props.disabled).toBe(true);
     expect(restore.props.disabled).not.toBe(true);
-    expect(texts(tree)).toContain('Connect OpenRung before enabling this shell.');
+    expect(texts(tree)).toContain('Connect OpenNet before enabling this shell.');
   });
 
   it('reports host problems in place of what they affect', async () => {
