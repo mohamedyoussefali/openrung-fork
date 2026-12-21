@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the updater's download directory: the installer reads the APK from here and nothing
+     else in app storage is reachable through this provider. -->
+<paths>
+    <files-path name="updates" path="updates/" />
+</paths>

@@ -210,6 +210,11 @@ export const fa: Partial<Strings> = {
     `نصب‌شده ${installed} · آخرین ${latest}`,
   forkUpdateAction: 'دانلود و نصب',
   forkUpdateActionShort: 'به‌روزرسانی',
+  forkUpdateDownloading: (percent: number) => `در حال دانلود… ${percent}%`,
+  forkUpdateInstalling: 'در حال باز کردن نصب‌کننده…',
+  forkUpdateDownloadFailed: 'دانلود کامل نشد. اتصال را بررسی کنید و دوباره تلاش کنید.',
+  forkUpdateRetry: 'تلاش دوباره',
+  forkUpdateSize: (done: string, total: string) => `${done} از ${total}`,
   forkUpdateOptionalTitle: 'نسخهٔ جدید موجود است',
   forkUpdateOptionalBody: (latest: string) =>
     `نسخهٔ ${latest} منتشر شد. به‌روزرسانی حدود یک دقیقه طول می‌کشد.`,

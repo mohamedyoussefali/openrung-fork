@@ -142,10 +142,11 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
     [device],
   );
 
+  const updateUrl = update?.apkUrl ?? ForkConfig.UPDATE_APK_URL;
+
   const openUpdate = useCallback(() => {
-    const url = update?.apkUrl ?? ForkConfig.UPDATE_APK_URL;
-    Linking.openURL(url).catch(() => {});
-  }, [update]);
+    Linking.openURL(updateUrl).catch(() => {});
+  }, [updateUrl]);
 
   const installedLabel =
     device === null
@@ -175,6 +176,7 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
         }
         notes={pickReleaseNotes(update.releaseNotes, tag)}
         onUpdate={openUpdate}
+        downloadUrl={updateUrl}
       />
     );
   }

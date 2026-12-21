@@ -206,6 +206,11 @@ export const vi: Partial<Strings> = {
     `Đã cài ${installed} · mới nhất ${latest}`,
   forkUpdateAction: 'TẢI VÀ CÀI ĐẶT',
   forkUpdateActionShort: 'CẬP NHẬT',
+  forkUpdateDownloading: (percent: number) => `Đang tải… ${percent}%`,
+  forkUpdateInstalling: 'Đang mở trình cài đặt…',
+  forkUpdateDownloadFailed: 'Tải chưa xong. Kiểm tra kết nối và thử lại.',
+  forkUpdateRetry: 'THỬ LẠI',
+  forkUpdateSize: (done: string, total: string) => `${done} / ${total}`,
   forkUpdateOptionalTitle: 'Đã có phiên bản mới',
   forkUpdateOptionalBody: (latest: string) =>
     `Phiên bản ${latest} đã ra mắt. Cập nhật mất khoảng một phút.`,

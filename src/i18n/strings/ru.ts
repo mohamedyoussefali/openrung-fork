@@ -211,6 +211,11 @@ export const ru: Partial<Strings> = {
     `Установлено ${installed} · последняя ${latest}`,
   forkUpdateAction: 'СКАЧАТЬ И УСТАНОВИТЬ',
   forkUpdateActionShort: 'ОБНОВИТЬ',
+  forkUpdateDownloading: (percent: number) => `Загрузка… ${percent}%`,
+  forkUpdateInstalling: 'Открываем установщик…',
+  forkUpdateDownloadFailed: 'Загрузка не завершилась. Проверьте соединение и попробуйте снова.',
+  forkUpdateRetry: 'ПОВТОРИТЬ',
+  forkUpdateSize: (done: string, total: string) => `${done} из ${total}`,
   forkUpdateOptionalTitle: 'Доступна новая версия',
   forkUpdateOptionalBody: (latest: string) =>
     `Вышла версия ${latest}. Обновление займёт около минуты.`,

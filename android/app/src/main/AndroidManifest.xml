@@ -17,6 +17,10 @@
         </intent>
     </queries>
 
+    <!-- The in-app updater hands the downloaded APK to the system installer. This is the only
+         permission it needs: without it Android refuses to launch the installer for a self-update. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
     <application
       android:name=".MainApplication"
       android:label="@string/app_name"
@@ -55,6 +59,18 @@
             android:name="android.appwidget.provider"
             android:resource="@xml/widget_connect_info" />
       </receiver>
+
+      <!-- Narrow FileProvider for the updater: it exposes filesDir/updates and nothing else, so
+           the installer can read the downloaded APK without any general file access. -->
+      <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.updates"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/updater_paths" />
+      </provider>
 
       <receiver
         android:name=".widget.WidgetActionReceiver"
