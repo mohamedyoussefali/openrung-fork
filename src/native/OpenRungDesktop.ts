@@ -47,6 +47,24 @@ export interface OpenRungDesktopModule {
   setTunnelMode?(mode: DesktopCaptureMode): Promise<void>;
   /** Clipboard write through the host (a webview may not expose the browser clipboard API). */
   copyText(text: string): Promise<void>;
+  /**
+   * Desktop self-update (src/fork/desktopUpdate.ts): the host reads the release manifest,
+   * downloads the build it names, verifies the hash and replaces this binary. Absent on a host
+   * that predates it.
+   */
+  checkUpdate?(): Promise<Partial<DesktopUpdateInfo>>;
+  applyUpdate?(url: string, sha256: string): Promise<void>;
+}
+
+export interface DesktopUpdateInfo {
+  available: boolean;
+  current: string;
+  version: string;
+  notes: string;
+  url: string;
+  sha256: string;
+  supported: boolean;
+  reason: string;
 }
 
 /** True in the desktop client. Mobile-only features key off this, never off the module below. */

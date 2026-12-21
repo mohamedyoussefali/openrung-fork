@@ -19,6 +19,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { AppState, Platform, StatusBar, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { DesktopUpdateBanner } from './src/components/DesktopUpdateBanner';
 import { NativeTabs } from './src/components/NativeTabs';
 import { TabBar, type AppTab } from './src/components/TabBar';
 import { LanguageProvider } from './src/i18n';
@@ -172,6 +173,8 @@ function AppRoutes(): React.JSX.Element {
         </>
       )}
       {subScreen != null ? <View style={styles.subOverlay}>{subScreen}</View> : null}
+      {/* Desktop only: the host replaces its own binary, so the notice lives above the tabs. */}
+      <DesktopUpdateBanner />
       {update.tier === 'blocked' ? (
         // Verified-manifest kill switch: covers everything including the tab bar. Hardware back
         // keeps its normal behaviour underneath (worst case it exits the app — that's not a
