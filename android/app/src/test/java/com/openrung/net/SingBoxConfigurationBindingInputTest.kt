@@ -40,7 +40,7 @@ class SingBoxConfigurationBindingInputTest {
     }
 
     private fun settings(rules: SplitTunnelRules?, debug: Boolean = false): JsonObject =
-        Json.parseToJsonElement(SingBoxConfiguration.engineSettingsJson(rules, debug)).jsonObject
+        Json.parseToJsonElement(SingBoxConfiguration.engineSettingsJson(rules, debug = debug)).jsonObject
 
     @Test
     fun `every android scenario's settings match its checked-in binding input`() {
@@ -55,5 +55,17 @@ class SingBoxConfigurationBindingInputTest {
     @Test
     fun `debug builds request the info log level`() {
         assertEquals("info", settings(null, debug = true)["log_level"]!!.jsonPrimitive.content)
+    }
+
+    @Test
+    fun `settings carry the staged family blocklist path`() {
+        val path = "/data/user/0/com.openrung.mobile/files/libbox/rulesets/geosite-category-porn.srs"
+        val withFilter = Json.parseToJsonElement(
+            SingBoxConfiguration.engineSettingsJson(null, path),
+        ).jsonObject
+        val familyFilter = withFilter["family_filter"]!!.jsonObject
+        assertEquals(path, familyFilter["rule_set_path"]!!.jsonPrimitive.content)
+        // The filter itself is not a setting: the block carries only the path, no on/off field.
+        assertEquals(1, familyFilter.size)
     }
 }

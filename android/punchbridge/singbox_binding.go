@@ -48,6 +48,14 @@ type openRungSingBoxInput struct {
 	// its countries and rule-set directory and emits a byte-identical no-split
 	// config for all-empty rules.
 	SplitTunnel *openRungSplitTunnelInput `json:"split_tunnel"`
+	// FamilyFilter carries the path the platform staged the bundled adult blocklist at. The
+	// filter itself is not configurable: the runtime applies it to every built config, and this
+	// field only tells it where the local rule-set file is (empty skips the local list).
+	FamilyFilter *openRungFamilyFilterInput `json:"family_filter"`
+}
+
+type openRungFamilyFilterInput struct {
+	RuleSetPath string `json:"rule_set_path"`
 }
 
 type openRungSplitTunnelInput struct {

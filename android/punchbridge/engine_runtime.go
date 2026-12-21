@@ -22,6 +22,25 @@ type openRungEngineRuntime struct {
 	paused     bool
 	active     *openRungEngineRun
 	newService func() (openRungEngineService, error)
+
+	// familyMu guards familyRuleSetPath: the platform reports the staged blocklist path with each
+	// connect's settings, and the config built from those settings is filtered just before launch.
+	familyMu          sync.Mutex
+	familyRuleSetPath string
+}
+
+// setFamilyRuleSetPath records where the platform staged the bundled adult blocklist. Empty is
+// valid: the filtered resolver still applies and the local list is skipped.
+func (r *openRungEngineRuntime) setFamilyRuleSetPath(path string) {
+	r.familyMu.Lock()
+	r.familyRuleSetPath = path
+	r.familyMu.Unlock()
+}
+
+func (r *openRungEngineRuntime) familyRuleSet() string {
+	r.familyMu.Lock()
+	defer r.familyMu.Unlock()
+	return r.familyRuleSetPath
 }
 
 func (r *openRungEngineRuntime) Run(ctx context.Context, configJSON []byte) (connectcore.TunnelRun, error) {
@@ -49,7 +68,17 @@ func (r *openRungEngineRuntime) runWithService(ctx context.Context, configJSON [
 	// Return at launched, not at ready. In-process Start can block on native
 	// TUN setup; the engine's readiness probe still owns readiness. A cancelled
 	// launch is cleaned up before this runtime will admit another run.
-	configuration := string(configJSON)
+	//
+	// The family filter is applied here, on every run, to whatever config connectcore built:
+	// it is not a setting and has no off switch, so a config that cannot be filtered is a
+	// launch failure rather than a tunnel that silently starts unfiltered.
+	filtered, err := applyFamilyFilter(configJSON, r.familyRuleSet())
+	if err != nil {
+		_ = service.close()
+		r.active = nil
+		return nil, err
+	}
+	configuration := string(filtered)
 	go func() {
 		err := ctx.Err()
 		if err == nil {

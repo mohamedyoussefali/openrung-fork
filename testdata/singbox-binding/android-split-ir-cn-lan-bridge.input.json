@@ -2,6 +2,9 @@
   "bridge_host": "127.0.0.1",
   "bridge_port": 54321,
   "log_level": "warn",
+  "family_filter": {
+    "rule_set_path": ""
+  },
   "mtu": 1400,
   "probe_domain_suffixes": [
     "probe.openrung.org",

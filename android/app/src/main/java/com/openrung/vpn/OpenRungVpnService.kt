@@ -74,8 +74,10 @@ class OpenRungVpnService : VpnService() {
     internal fun physicalInterface(): EnginePhysicalInterface? = observer?.current?.defaultInterface
     internal fun newRun(telemetry: OpenRungRunTelemetry): AndroidEngineRun = AndroidEngineRun(this, telemetry) { runs.remove(it) }.also { runs.add(it) }
     internal fun refreshRunInterfaces() { runs.forEach { it.refreshInterfaces() } }
-    internal fun settingsJSON(): String = SingBoxConfiguration.engineSettingsJson(currentSplitTunnelRules())
+    internal fun settingsJSON(): String =
+        SingBoxConfiguration.engineSettingsJson(currentSplitTunnelRules(), stagedFamilyBlockRuleSet())
     private val stagedRuleSetDirectory by lazy { stageRuleSetAssets() }
+
 
     private fun currentSplitTunnelRules(): SplitTunnelRules? {
         val config = SplitTunnelStore.read(applicationContext) ?: return null
@@ -125,8 +127,16 @@ class OpenRungVpnService : VpnService() {
     private fun stageRuleSetAssets(): File {
         val directory = File(filesDir, "libbox/rulesets")
         directory.mkdirs()
-        SplitTunnelRules.SUPPORTED_COUNTRIES.forEach { country ->
-            listOf("geosite-$country.srs", "geoip-$country.srs").forEach { name ->
+        // The family filter's adult blocklist rides in the same directory and is staged the same
+        // way, so the engine's config can point at a real file on every run.
+        val ruleSetNames = buildList {
+            SplitTunnelRules.SUPPORTED_COUNTRIES.forEach { country ->
+                add("geosite-$country.srs")
+                add("geoip-$country.srs")
+            }
+            add(FAMILY_BLOCK_RULE_SET)
+        }
+        ruleSetNames.forEach { name ->
                 val destination = File(directory, name)
                 val temp = File(directory, "$name.tmp")
                 val copied = runCatching {
@@ -144,10 +154,18 @@ class OpenRungVpnService : VpnService() {
                     // Discard the partial temp; any previously staged good copy is left intact.
                     temp.delete()
                 }
-            }
         }
         return directory
     }
+
+    /**
+     * Path of the staged adult blocklist, or null when it is not on disk. The engine applies the
+     * filtered resolver regardless; a missing list only drops the local domain blocking, which is
+     * why this returns null instead of failing the connect.
+     */
+    private fun stagedFamilyBlockRuleSet(): String? =
+        File(stagedRuleSetDirectory, FAMILY_BLOCK_RULE_SET).absolutePath
+            .takeIf { File(it).isFile }
 
     private fun createNotificationChannel() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
@@ -192,6 +210,9 @@ class OpenRungVpnService : VpnService() {
         private const val EXTRA_TARGET_RELAY_ID = "target_relay_id"
         private const val EXTRA_ONLY_IF_IDLE = "only_if_idle"
         private const val NOTIFICATION_CHANNEL_ID = "openrung_vpn"
+
+        /** Bundled adult-domain rule set (SagerNet/sing-geosite `category-porn`, binary .srs). */
+        private const val FAMILY_BLOCK_RULE_SET = "geosite-category-porn.srs"
         private const val NOTIFICATION_ID = 2001
 
         fun connectIntent(

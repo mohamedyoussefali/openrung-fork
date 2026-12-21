@@ -48,6 +48,7 @@ object SingBoxConfiguration {
      */
     fun engineSettingsJson(
         splitTunnel: SplitTunnelRules?,
+        familyBlockRuleSetPath: String? = null,
         debug: Boolean = BuildConfig.DEBUG,
     ): String = buildJsonObject {
         put("tunnel_ipv4_address", DEFAULT_TUNNEL_IPV4_ADDRESS)
@@ -57,6 +58,11 @@ object SingBoxConfiguration {
         put("route_find_process", true)
         putJsonArray("probe_domain_suffixes") {
             ProbeTargets.RULE_DOMAIN_SUFFIXES.forEach { add(it) }
+        }
+        // The family filter itself is applied by the engine to every built config; this only tells
+        // it where the staged adult blocklist lives, so the local list can be loaded as a rule set.
+        putJsonObject("family_filter") {
+            put("rule_set_path", familyBlockRuleSetPath ?: "")
         }
         splitTunnel?.let { rules ->
             putJsonObject("split_tunnel") {

@@ -260,6 +260,15 @@ source commits, fetch dates, and SHA-256 hashes are pinned in
 - **Upstream:** https://github.com/SagerNet/sing-geosite,
   https://github.com/v2fly/domain-list-community
 
+### sing-geosite `category-porn` — v2fly/domain-list-community (MIT)
+
+- **Component:** `geosite-category-porn.srs` (compiled adult-domain rule set the
+  family filter loads on every connect to refuse those domains locally).
+- **License:** MIT (the domain-list-community data license; the MIT text is
+  reproduced in Appendix A).
+- **Upstream:** https://github.com/SagerNet/sing-geosite,
+  https://github.com/v2fly/domain-list-community
+
 ### sing-geoip — MaxMind GeoLite2 data
 
 - **Component:** `geoip-cn.srs` (compiled rule set for the "Chinese sites &

@@ -200,6 +200,11 @@ func newOpenRungMobileEngine(configJSON string, platform brokerapi.Platform, pro
 			if err := decodeOpenRungObject(raw, &input); err != nil {
 				return connectcore.MobileTunnelSettings{}, err
 			}
+			if input.FamilyFilter != nil {
+				// The blocklist path travels with the settings the platform just reported, so the
+				// filter picks it up on this run rather than a stale one.
+				runtime.base.setFamilyRuleSetPath(input.FamilyFilter.RuleSetPath)
+			}
 			settings := connectcore.MobileTunnelSettings{TunnelIPv4Address: input.TunnelIPv4Address, TunnelIPv6Address: input.TunnelIPv6Address, MTU: input.MTU, LogLevel: input.LogLevel, ProbeDomainSuffixes: input.ProbeDomainSuffixes, RouteFindProcess: input.RouteFindProcess, ClashAPI: true}
 			settings.SplitTunnel = input.SplitTunnel.rules()
 			return settings, ctx.Err()
@@ -231,7 +236,11 @@ func (r *openRungMobileRuntime) Preflight(ctx context.Context, config []byte) er
 	if err := ctx.Err(); err != nil {
 		return err
 	}
-	return CheckConfig(string(config))
+	filtered, err := applyFamilyFilter(config, r.base.familyRuleSet())
+	if err != nil {
+		return err
+	}
+	return CheckConfig(string(filtered))
 }
 func (r *openRungMobileRuntime) Run(ctx context.Context, config []byte, telemetry *connectcore.RunTelemetry) (connectcore.MobileTunnelRun, error) {
 	var service *openRungMobileService

@@ -1,7 +1,9 @@
 # Bundled split-tunneling rule sets
 
-`rulesets/dist/` holds the four compiled sing-box rule-set binaries (`.srs`)
-behind the split-tunneling country presets (`ir`, `cn`). They ship inside both
+`rulesets/dist/` holds the compiled sing-box rule-set binaries (`.srs`): the
+four behind the split-tunneling country presets (`ir`, `cn`), plus
+`geosite-category-porn.srs`, which the family filter loads on every connect to
+refuse adult domains locally. They ship inside both
 apps: the Android build copies them into APK assets (`rulesets/<name>.srs`,
 staged at runtime to `<filesDir>/libbox/rulesets/`) and iOS bundles them as
 explicit PacketTunnel resources. At runtime a country preset is applied only
@@ -20,6 +22,7 @@ provenance table below, and re-validates every file.
 | `geoip-ir.srs` | [Chocolate4U/Iran-sing-box-rules](https://github.com/Chocolate4U/Iran-sing-box-rules) | `rule-set` @ `ef8d0d7afead` | 2026-07-22 | `36d46ea40dfe65d722ee4a4171bc93db8ad6f5dd75265ffb448979761ece9c53` | GPL-3.0 |
 | `geosite-cn.srs` | [SagerNet/sing-geosite](https://github.com/SagerNet/sing-geosite) | `rule-set` @ `63c859070624` | 2026-07-22 | `a0dba9663dd160836106740198ed2ce78aa348946e50e5f5666e9a8b7c4097e4` | MIT (data from [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)) |
 | `geoip-cn.srs` | [SagerNet/sing-geoip](https://github.com/SagerNet/sing-geoip) | `rule-set` @ `5605651c12ed` | 2026-07-12 | `bc1a9eb66f9c6a0fe9fc5300cf5b5e885e0f9eadd7213b085b767a95d6af3d2a` | MaxMind GeoLite2 data (attribution required) |
+| `geosite-category-porn.srs` | [SagerNet/sing-geosite](https://github.com/SagerNet/sing-geosite) | `rule-set` @ fetched 2026-12-21 | 2026-12-21 | `e0aab44ff5f34e2ea0141fdd009205ca1bd94efb515f5cb90b43c4fb4a1cab15` | MIT (data from [v2fly/domain-list-community](https://github.com/v2fly/domain-list-community)) |
 
 Attribution obligations (GPL-3.0 for the Iran rule sets, the MIT
 domain-list-community notice, and MaxMind's "This product includes GeoLite2
@@ -36,6 +39,7 @@ curl -fLO https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule
 curl -fLO https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ir.srs
 curl -fLO https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs
 curl -fLO https://raw.githubusercontent.com/SagerNet/sing-geoip/rule-set/geoip-cn.srs
+curl -fLO https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-category-porn.srs
 ```
 
 Then update the provenance table: record each repository's `rule-set` branch
