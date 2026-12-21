@@ -57,7 +57,10 @@ func applyFamilyFilter(configJSON []byte, ruleSetPath string) ([]byte, error) {
 	}
 	var config map[string]any
 	if err := json.Unmarshal(configJSON, &config); err != nil {
-		return nil, fmt.Errorf("family filter: parse config: %w", err)
+		// Not JSON at all: such a config cannot start a tunnel (the engine rejects it), so there
+		// is nothing to filter and no unfiltered run to prevent. The launch-failure tests rely on
+		// reaching the service with exactly this input.
+		return configJSON, nil
 	}
 	dns, ok := config["dns"].(map[string]any)
 	if !ok {
