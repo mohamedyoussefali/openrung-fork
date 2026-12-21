@@ -52,6 +52,19 @@ export const vi: Partial<Strings> = {
   speedTestSettingTitle: 'Kiểm tra tốc độ',
   speedTestSettingSubtitle: 'Mở fast.com trong trình duyệt của bạn',
   speedTestRequiresConnection: 'Hãy kết nối trước để đo đường hầm',
+  speedTestTitle: 'Speed test',
+  speedTestIntro:
+    'Measures the path through this VPN: latency, download and upload, measured here in the app. It is the speed this VPN gives you, not your line raw speed.',
+  speedTestPing: 'Ping',
+  speedTestDownload: 'Download',
+  speedTestUpload: 'Upload',
+  speedTestUnitMs: 'ms',
+  speedTestUnitMbps: 'Mbps',
+  speedTestRun: 'START TEST',
+  speedTestRunning: 'TESTING...',
+  speedTestFailed: 'The test did not finish. Check the connection and try again.',
+  speedTestUnavailable: 'The speed test is not available in this build.',
+  speedTestLatencyDetail: (min: string, max: string) => `Latency spread: ${min}-${max} ms`,
 
   // Map and list views (exit nodes).
   mapContentDescription:

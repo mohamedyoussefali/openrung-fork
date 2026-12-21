@@ -14,7 +14,6 @@
 import React, { useCallback, useState } from 'react';
 import {
   Alert,
-  Linking,
   Modal,
   Platform,
   Pressable,
@@ -39,6 +38,8 @@ import { monoFont, palette, tokens } from '../theme';
 export interface SettingsScreenProps {
   onOpenDebug: () => void;
   onOpenSplitTunneling: () => void;
+  /** Opens the in-app speed test screen (the measurement runs inside the app). */
+  onOpenSpeedTest: () => void;
 }
 
 /**
@@ -51,6 +52,7 @@ const isAppStoreShareAvailable =
 export function SettingsScreen({
   onOpenDebug,
   onOpenSplitTunneling,
+  onOpenSpeedTest,
 }: SettingsScreenProps): React.JSX.Element {
   const s = useStrings();
   const { insets, twoColumns, contentWidth, columnWidth } = useTabSceneColumns();
@@ -73,11 +75,9 @@ export function SettingsScreen({
     });
   }, [s]);
 
-  const onOpenSpeedTest = useCallback(() => {
-    Linking.openURL(AppConfig.SPEED_TEST_URL).catch(() => {
-      // Best-effort: ignore devices without a browser handler.
-    });
-  }, []);
+  const onOpenSpeedTestRow = useCallback(() => {
+    onOpenSpeedTest();
+  }, [onOpenSpeedTest]);
 
   return (
     <ScrollView style={styles.root} contentContainerStyle={edgePadding(insets, 24)}>
@@ -131,7 +131,7 @@ export function SettingsScreen({
               subtitle={
                 isConnected ? s.speedTestSettingSubtitle : s.speedTestRequiresConnection
               }
-              onPress={onOpenSpeedTest}
+              onPress={onOpenSpeedTestRow}
               disabled={!isConnected}
             />
             <SettingPanel

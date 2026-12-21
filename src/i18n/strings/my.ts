@@ -53,6 +53,19 @@ export const my: Partial<Strings> = {
   speedTestSettingTitle: 'အမြန်နှုန်း စမ်းသပ်ခြင်း',
   speedTestSettingSubtitle: 'သင့်ဘရောက်ဇာတွင် fast.com ကို ဖွင့်သည်',
   speedTestRequiresConnection: 'ဥမင်ကို တိုင်းတာရန် ဦးစွာ ချိတ်ဆက်ပါ',
+  speedTestTitle: 'Speed test',
+  speedTestIntro:
+    'Measures the path through this VPN: latency, download and upload, measured here in the app. It is the speed this VPN gives you, not your line raw speed.',
+  speedTestPing: 'Ping',
+  speedTestDownload: 'Download',
+  speedTestUpload: 'Upload',
+  speedTestUnitMs: 'ms',
+  speedTestUnitMbps: 'Mbps',
+  speedTestRun: 'START TEST',
+  speedTestRunning: 'TESTING...',
+  speedTestFailed: 'The test did not finish. Check the connection and try again.',
+  speedTestUnavailable: 'The speed test is not available in this build.',
+  speedTestLatencyDetail: (min: string, max: string) => `Latency spread: ${min}-${max} ms`,
 
   // Map view (exit nodes).
   mapContentDescription:

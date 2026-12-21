@@ -51,6 +51,19 @@ export const zhCN: Partial<Strings> = {
   speedTestSettingTitle: '测速',
   speedTestSettingSubtitle: '在浏览器中打开 fast.com',
   speedTestRequiresConnection: '请先连接，再测量隧道速度',
+  speedTestTitle: 'Speed test',
+  speedTestIntro:
+    'Measures the path through this VPN: latency, download and upload, measured here in the app. It is the speed this VPN gives you, not your line raw speed.',
+  speedTestPing: 'Ping',
+  speedTestDownload: 'Download',
+  speedTestUpload: 'Upload',
+  speedTestUnitMs: 'ms',
+  speedTestUnitMbps: 'Mbps',
+  speedTestRun: 'START TEST',
+  speedTestRunning: 'TESTING...',
+  speedTestFailed: 'The test did not finish. Check the connection and try again.',
+  speedTestUnavailable: 'The speed test is not available in this build.',
+  speedTestLatencyDetail: (min: string, max: string) => `Latency spread: ${min}-${max} ms`,
 
   // Map view (relay exit nodes).
   mapContentDescription: '亚太地区可用出口节点的地图',

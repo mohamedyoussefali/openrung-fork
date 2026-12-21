@@ -75,7 +75,7 @@ android {
         // Fork builds start at 24 (upstream shipped 23). Bump this by at least one for EVERY
         // release you hand out: the forced-update gate compares installed versionCode against the
         // min_supported_version_code in the version file, and Android uses it to order installs.
-        versionCode 32
+        versionCode 33
         versionName appVersionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }

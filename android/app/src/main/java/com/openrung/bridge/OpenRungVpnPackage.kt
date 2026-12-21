@@ -15,6 +15,7 @@ class OpenRungVpnPackage : ReactPackage {
             OpenRungInstallSourceModule(reactContext),
             ForkDeviceInfoModule(reactContext),
             OpenRungUpdaterModule(reactContext),
+            OpenRungSpeedTestModule(reactContext),
         )
 
     override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> =

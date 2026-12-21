@@ -272,6 +272,9 @@ const androidHttpAllowlist = new Set([
   // The in-app updater downloads the release APK itself, before any tunnel exists and from a URL
   // the signed update manifest names. It never talks to a broker endpoint.
   'android/app/src/main/java/com/openrung/bridge/OpenRungUpdaterModule.kt',
+  // The in-app speed test measures the path through the tunnel against Cloudflare's public speed
+  // endpoints. It is user-initiated measurement, never broker traffic.
+  'android/app/src/main/java/com/openrung/bridge/OpenRungSpeedTestModule.kt',
 ]);
 const androidFiles = walk('android/app/src/main/java', ['.kt', '.java']);
 const androidHttpSites = androidFiles.filter(relativePath =>

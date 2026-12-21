@@ -46,6 +46,7 @@ import { applyNativeState, resetStoreForTests } from '../../src/state/store';
 
 async function renderSettings(
   onOpenSplitTunneling: () => void = jest.fn(),
+  onOpenSpeedTest: () => void = jest.fn(),
 ): Promise<ReactTestRenderer.ReactTestRenderer> {
   let tree: ReactTestRenderer.ReactTestRenderer | undefined;
   await ReactTestRenderer.act(async () => {
@@ -53,6 +54,7 @@ async function renderSettings(
       <SettingsScreen
         onOpenDebug={jest.fn()}
         onOpenSplitTunneling={onOpenSplitTunneling}
+        onOpenSpeedTest={onOpenSpeedTest}
       />,
     );
   });
@@ -204,7 +206,7 @@ describe('SettingsScreen speed test link', () => {
 
     expect(labels.indexOf('DIAGNOSTICS')).toBeLessThan(labels.indexOf('Speed test'));
     expect(labels).toContain('Connect first to measure the tunnel');
-    expect(labels).not.toContain('Opens fast.com in your browser');
+    expect(labels).not.toContain('Runs inside the app, through the tunnel');
     expect(speedTestRow(tree).props.disabled).toBe(true);
     expect(speedTestRow(tree).props.accessibilityState).toEqual({ disabled: true });
     expect(openURL).not.toHaveBeenCalled();
@@ -213,14 +215,15 @@ describe('SettingsScreen speed test link', () => {
     await unmount(tree);
   });
 
-  it('opens the speed test in the system browser while connected', async () => {
+  it('opens the in-app speed test screen while connected, never a browser', async () => {
     const openURL = jest.spyOn(Linking, 'openURL').mockResolvedValue(undefined);
-    const tree = await renderSettings();
+    const onOpenSpeedTest = jest.fn();
+    const tree = await renderSettings(jest.fn(), onOpenSpeedTest);
     await ReactTestRenderer.act(async () => {
       applyNativeState(CONNECTED);
     });
 
-    expect(labelsOf(tree)).toContain('Opens fast.com in your browser');
+    expect(labelsOf(tree)).toContain('Runs inside the app, through the tunnel');
     expect(speedTestRow(tree).props.disabled).toBe(false);
 
     await ReactTestRenderer.act(async () => {
@@ -228,8 +231,8 @@ describe('SettingsScreen speed test link', () => {
       await Promise.resolve();
     });
 
-    expect(openURL).toHaveBeenCalledTimes(1);
-    expect(openURL).toHaveBeenCalledWith('https://fast.com');
+    expect(onOpenSpeedTest).toHaveBeenCalledTimes(1);
+    expect(openURL).not.toHaveBeenCalled();
     openURL.mockRestore();
     await unmount(tree);
   });

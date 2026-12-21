@@ -49,6 +49,19 @@ export const zhTW: Partial<Strings> = {
   speedTestSettingTitle: '速度測試',
   speedTestSettingSubtitle: '在瀏覽器中開啟 fast.com',
   speedTestRequiresConnection: '請先連線，再測量通道速度',
+  speedTestTitle: 'Speed test',
+  speedTestIntro:
+    'Measures the path through this VPN: latency, download and upload, measured here in the app. It is the speed this VPN gives you, not your line raw speed.',
+  speedTestPing: 'Ping',
+  speedTestDownload: 'Download',
+  speedTestUpload: 'Upload',
+  speedTestUnitMs: 'ms',
+  speedTestUnitMbps: 'Mbps',
+  speedTestRun: 'START TEST',
+  speedTestRunning: 'TESTING...',
+  speedTestFailed: 'The test did not finish. Check the connection and try again.',
+  speedTestUnavailable: 'The speed test is not available in this build.',
+  speedTestLatencyDetail: (min: string, max: string) => `Latency spread: ${min}-${max} ms`,
 
   // Map / list views.
   mapContentDescription: '橫跨亞太地區的可用出口節點地圖',

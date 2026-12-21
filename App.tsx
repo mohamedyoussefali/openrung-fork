@@ -28,6 +28,7 @@ import { DebugScreen } from './src/screens/DebugScreen';
 import { MainScreen } from './src/screens/MainScreen';
 import { SettingsScreen } from './src/screens/SettingsScreen';
 import { SplitTunnelingScreen } from './src/screens/SplitTunnelingScreen';
+import { SpeedTestScreen } from './src/screens/SpeedTestScreen';
 import { UpdateRequiredScreen } from './src/screens/UpdateRequiredScreen';
 import {
   initializeSplitTunnel,
@@ -38,7 +39,7 @@ import { ForkGate } from './src/fork/ForkGate';
 import { palette } from './src/theme';
 
 /** Screens pushed over the tabs (each has its own back arrow). */
-type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | null;
+type SubRoute = 'DEBUG' | 'SPLIT_TUNNELING' | 'SPEED_TEST' | null;
 
 function App(): React.JSX.Element {
   // Upstream's update check is NOT started in this fork: its manifest, its pinned URLs and its
@@ -113,6 +114,9 @@ function AppRoutes(): React.JSX.Element {
     case 'SPLIT_TUNNELING':
       subScreen = <SplitTunnelingScreen onBack={() => setSubRoute(null)} />;
       break;
+    case 'SPEED_TEST':
+      subScreen = <SpeedTestScreen onBack={() => setSubRoute(null)} />;
+      break;
     default:
       break;
   }
@@ -126,6 +130,7 @@ function AppRoutes(): React.JSX.Element {
           <SettingsScreen
             onOpenDebug={() => setSubRoute('DEBUG')}
             onOpenSplitTunneling={() => setSubRoute('SPLIT_TUNNELING')}
+            onOpenSpeedTest={() => setSubRoute('SPEED_TEST')}
           />
         ) : (
           <SupportScreen />
@@ -148,6 +153,7 @@ function AppRoutes(): React.JSX.Element {
               <SettingsScreen
                 onOpenDebug={() => setSubRoute('DEBUG')}
                 onOpenSplitTunneling={() => setSubRoute('SPLIT_TUNNELING')}
+            onOpenSpeedTest={() => setSubRoute('SPEED_TEST')}
               />
             </View>
           ) : null}

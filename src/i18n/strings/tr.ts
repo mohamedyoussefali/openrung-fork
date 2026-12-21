@@ -52,6 +52,19 @@ export const tr: Partial<Strings> = {
   speedTestSettingTitle: 'Hız testi',
   speedTestSettingSubtitle: 'fast.com adresini tarayıcınızda açar',
   speedTestRequiresConnection: 'Tüneli ölçmek için önce bağlanın',
+  speedTestTitle: 'Speed test',
+  speedTestIntro:
+    'Measures the path through this VPN: latency, download and upload, measured here in the app. It is the speed this VPN gives you, not your line raw speed.',
+  speedTestPing: 'Ping',
+  speedTestDownload: 'Download',
+  speedTestUpload: 'Upload',
+  speedTestUnitMs: 'ms',
+  speedTestUnitMbps: 'Mbps',
+  speedTestRun: 'START TEST',
+  speedTestRunning: 'TESTING...',
+  speedTestFailed: 'The test did not finish. Check the connection and try again.',
+  speedTestUnavailable: 'The speed test is not available in this build.',
+  speedTestLatencyDetail: (min: string, max: string) => `Latency spread: ${min}-${max} ms`,
 
   // Exit node map view.
   mapContentDescription:

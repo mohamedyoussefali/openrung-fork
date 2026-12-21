@@ -51,6 +51,19 @@ export const ar: Partial<Strings> = {
   speedTestSettingTitle: 'اختبار السرعة',
   speedTestSettingSubtitle: 'يفتح fast.com في متصفحك',
   speedTestRequiresConnection: 'اتصل أولاً لقياس النفق',
+  speedTestTitle: 'اختبار السرعة',
+  speedTestIntro:
+    'بيقيس المسار من خلال الـVPN: زمن الاستجابة، والتنزيل، والرفع، والقياس جوه التطبيق. دي السرعة اللي الـVPN بيديها لك، مش سرعة خطك الأصلية.',
+  speedTestPing: 'زمن الاستجابة',
+  speedTestDownload: 'تنزيل',
+  speedTestUpload: 'رفع',
+  speedTestUnitMs: 'مللي ثانية',
+  speedTestUnitMbps: 'ميجابت/ث',
+  speedTestRun: 'ابدأ الاختبار',
+  speedTestRunning: 'جارٍ الاختبار…',
+  speedTestFailed: 'الاختبار مكملش. اتأكد من الاتصال وجرّب تاني.',
+  speedTestUnavailable: 'اختبار السرعة مش متاح في النسخة دي.',
+  speedTestLatencyDetail: (min: string, max: string) => `تفاوت زمن الاستجابة: ${min}–${max} مللي ثانية`,
 
   // Map view (relay exit nodes).
   mapContentDescription:
