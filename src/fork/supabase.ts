@@ -4,9 +4,11 @@ import type { ForkDeviceInfo } from './deviceInfo';
 /**
  * The Supabase side of the login gate.
  *
- * Three PostgREST RPC calls, all `security definer` functions that are the only thing granted to
- * `anon` (see openrung_supabase.sql): app_login, app_heartbeat, app_logout. The tables themselves
- * are closed to the app, so nothing here can read the user list or anyone's session.
+ * Only the sign-in lives here. Presence (app_heartbeat, app_tunnel_stop, app_logout) is driven by
+ * the Android tunnel service instead, because the heartbeat has to keep landing while the app is
+ * in the background — see android/.../fork/ForkPresence.kt. All of them are `security definer`
+ * functions that are the only thing granted to `anon` (see openrung_supabase.sql); the tables
+ * themselves are closed to the app, so nothing here can read the user list or anyone's session.
  *
  * The anon key is public by design — it ships in every APK. It only unlocks those three
  * functions; the service_role key stays out of the app entirely.
@@ -128,28 +130,4 @@ export async function login(password: string, device: ForkDeviceInfo): Promise<L
     };
   }
   return { ok: false, reason: asReason(body.reason) };
-}
-
-/** app_heartbeat(p_session) — keeps the session live. Failures are silent by design. */
-export async function heartbeat(session: string): Promise<void> {
-  if (!isSupabaseConfigured() || session.length === 0) {
-    return;
-  }
-  try {
-    await rpc('app_heartbeat', { p_session: session });
-  } catch {
-    // A missed heartbeat only shortens the operator's "online now" window.
-  }
-}
-
-/** app_logout(p_session) — ends the session so the next open asks for the password again. */
-export async function logout(session: string): Promise<void> {
-  if (!isSupabaseConfigured() || session.length === 0) {
-    return;
-  }
-  try {
-    await rpc('app_logout', { p_session: session });
-  } catch {
-    // Offline or already expired: the server's 2-minute liveness window covers it.
-  }
 }

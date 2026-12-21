@@ -220,6 +220,11 @@ export const en = {
   forkLoginNetwork: 'Could not reach the server. Check your connection and try again.',
   forkLoginNotConfigured:
     'This build is not configured yet: the Supabase URL and anon key are missing.',
+  forkLoginPasswordChanged: 'The password was changed. Sign in with the new one.',
+  forkBlockedTitle: 'Access stopped',
+  forkBlockedBody: 'This device was stopped by the administrator. The VPN was disconnected. If you think this is a mistake, contact support.',
+  forkBlockedRetry: 'Try signing in again',
+  forkUpdateStoppingTunnel: 'Disconnecting the VPN before updating…',
   forkUpdateTitle: 'Update first',
   forkUpdateBody: 'A newer version is required. Install it, then open the app again and log in with your password.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>

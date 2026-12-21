@@ -3,12 +3,21 @@ import { ActivityIndicator, AppState, Linking, StyleSheet, Text, View } from 're
 
 import { APP_VERSION } from '../config';
 import { resolveLanguage, useLanguage, useStrings } from '../i18n';
+import { ForkBlockedScreen } from '../screens/ForkBlockedScreen';
 import { ForkLoginScreen } from '../screens/ForkLoginScreen';
 import { ForkUpdateScreen } from '../screens/ForkUpdateScreen';
 import { monoFont, palette } from '../theme';
 import { getDeviceInfo, type ForkDeviceInfo } from './deviceInfo';
 import { ForkConfig } from './forkConfig';
-import { heartbeat, login, logout, type LoginFailureReason } from './supabase';
+import {
+  clearPresenceBlock,
+  readPresenceState,
+  setPresenceSession,
+  subscribeToPresence,
+  type PresenceState,
+} from './presence';
+import { login, type LoginFailureReason } from './supabase';
+import { stopTunnelForUpdate } from './updater';
 import {
   loadForkUpdate,
   pickReleaseNotes,
@@ -18,15 +27,20 @@ import {
 /**
  * Everything the fork adds in front of the app, in one place:
  *
- *   1. boot   — read the device identity and the version file
- *   2. update — below the minimum version code: a blocking screen, before the password field
- *   3. login  — password → app_login → session, or a reason-specific refusal
- *   4. live   — heartbeat every minute while open; app_logout the moment it leaves the foreground,
- *               so reopening always asks for the password again
+ *   1. boot     — read the device identity and the version file
+ *   2. update   — below the minimum version code: a blocking screen, before the password field
+ *   3. login    — password → app_login → session, or a reason-specific refusal
+ *   4. presence — the tunnel service owns it: signed in AND connected is "online", even in the
+ *                 background. This screen only reads the server's verdict from it, so a block
+ *                 lands here as a blocking screen instead of a silent disconnect.
  *
  * The order matters: the update gate comes first, so nobody gets as far as typing a password on
  * a build the operator has retired. The whole gate fails safe — if the version file cannot be
  * reached, the app opens; if Supabase is unreachable, the login screen says so.
+ *
+ * Leaving the foreground still locks this screen (the password is asked again on return), but it
+ * no longer ends the session: the tunnel keeps running and keeps reporting in, which is exactly
+ * what "online" means for this fork.
  */
 
 interface ForkSession {
@@ -38,6 +52,13 @@ interface ForkGateProps {
   children: React.ReactNode;
 }
 
+const NO_PRESENCE: PresenceState = {
+  blocked: '',
+  message: '',
+  needsLogin: false,
+  hasSession: false,
+};
+
 export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
   const s = useStrings();
   const { languageTag } = useLanguage();
@@ -45,29 +66,32 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
   const [device, setDevice] = useState<ForkDeviceInfo | null>(null);
   const [update, setUpdate] = useState<ForkUpdateState | null>(null);
   const [session, setSession] = useState<ForkSession | null>(null);
+  const [presence, setPresence] = useState<PresenceState>(NO_PRESENCE);
   const [submitting, setSubmitting] = useState(false);
   const [loginError, setLoginError] = useState<LoginFailureReason | null>(null);
   const [noticeDismissed, setNoticeDismissed] = useState(false);
 
-  // The AppState listener and the heartbeat timer both need the live session without
-  // re-subscribing on every render.
+  // The AppState listener needs the live session without re-subscribing on every render.
   const sessionRef = useRef<ForkSession | null>(null);
   sessionRef.current = session;
 
+  /** Lock the UI only. The session and the tunnel keep running: presence is the tunnel's job. */
   const lock = useCallback(() => {
-    const current = sessionRef.current;
-    if (current !== null) {
-      // Fire and forget: the server's 2-minute liveness window covers a failed logout.
-      logout(current.id).catch(() => {});
-    }
     setSession(null);
     setLoginError(null);
     setSubmitting(false);
   }, []);
 
-  // Boot: device identity, then the version file.
+  const refreshPresence = useCallback(() => {
+    readPresenceState()
+      .then(setPresence)
+      .catch(() => {});
+  }, []);
+
+  // Boot: device identity, then the version file, then whatever the tunnel service already knows.
   useEffect(() => {
     let cancelled = false;
+    refreshPresence();
     (async () => {
       const info = await getDeviceInfo();
       if (cancelled) {
@@ -86,36 +110,29 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [refreshPresence]);
 
-  // Leaving the foreground ends the session: the next open asks for the password again.
+  // The tunnel service reports blocks while the app is open; the same state is re-read on resume.
+  useEffect(() => subscribeToPresence(setPresence), []);
+
   useEffect(() => {
     const subscription = AppState.addEventListener('change', status => {
       if (status === 'background') {
         lock();
         return;
       }
-      if (status === 'active' && sessionRef.current === null && device !== null) {
-        // A retired build may have been published while we were away; re-check before unlocking.
-        loadForkUpdate(device.versionCode)
-          .then(state => setUpdate(state))
-          .catch(() => {});
+      if (status === 'active') {
+        refreshPresence();
+        if (sessionRef.current === null && device !== null) {
+          // A retired build may have been published while we were away; re-check before unlocking.
+          loadForkUpdate(device.versionCode)
+            .then(state => setUpdate(state))
+            .catch(() => {});
+        }
       }
     });
     return () => subscription.remove();
-  }, [device, lock]);
-
-  // Heartbeat while open and unlocked.
-  useEffect(() => {
-    if (session === null) {
-      return;
-    }
-    heartbeat(session.id).catch(() => {});
-    const timer = setInterval(() => {
-      heartbeat(session.id).catch(() => {});
-    }, ForkConfig.HEARTBEAT_INTERVAL_MS);
-    return () => clearInterval(timer);
-  }, [session]);
+  }, [device, lock, refreshPresence]);
 
   const handleUnlock = useCallback(
     (password: string) => {
@@ -125,8 +142,17 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
       setSubmitting(true);
       setLoginError(null);
       login(password, device)
-        .then(outcome => {
+        .then(async outcome => {
           if (outcome.ok) {
+            // Hand the session to the tunnel service: from here the heartbeat is native, so it
+            // keeps landing while the app is in the background with the VPN up.
+            await setPresenceSession(
+              outcome.session,
+              device.deviceId,
+              ForkConfig.SUPABASE_URL,
+              ForkConfig.SUPABASE_ANON_KEY,
+            );
+            setPresence(await readPresenceState());
             setSession({ id: outcome.session, name: outcome.name });
             setSubmitting(false);
             return;
@@ -145,8 +171,17 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
   const updateUrl = update?.apkUrl ?? ForkConfig.UPDATE_APK_URL;
 
   const openUpdate = useCallback(() => {
-    Linking.openURL(updateUrl).catch(() => {});
+    // Never leave a tunnel running into an install: stop it and close the session first.
+    stopTunnelForUpdate()
+      .catch(() => {})
+      .then(() => Linking.openURL(updateUrl).catch(() => {}));
   }, [updateUrl]);
+
+  const retryAfterBlock = useCallback(() => {
+    clearPresenceBlock()
+      .catch(() => {})
+      .then(refreshPresence);
+  }, [refreshPresence]);
 
   const installedLabel =
     device === null
@@ -181,12 +216,23 @@ export function ForkGate({ children }: ForkGateProps): React.JSX.Element {
     );
   }
 
+  if (presence.blocked !== '') {
+    return (
+      <ForkBlockedScreen
+        message={presence.message}
+        onRetry={retryAfterBlock}
+        installedLabel={installedLabel}
+      />
+    );
+  }
+
   if (session === null) {
     return (
       <ForkLoginScreen
         onUnlock={handleUnlock}
         submitting={submitting}
         error={loginError}
+        gateNotice={presence.needsLogin ? s.forkLoginPasswordChanged : null}
         notice={update.tier === 'optional' && !noticeDismissed ? update : null}
         onUpdateNow={openUpdate}
         onDismissNotice={() => setNoticeDismissed(true)}

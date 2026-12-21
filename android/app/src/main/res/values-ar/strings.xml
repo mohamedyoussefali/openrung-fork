@@ -13,4 +13,8 @@
     <string name="status_failed">فشل</string>
     <string name="log_split_ruleset_missing">مجموعة قواعد تقسيم النفق لـ %1$s غير موجودة؛ تبقى حركة المرور تلك داخل النفق</string>
     <string name="log_error_prefix">خطأ: %1$s</string>
+    <string name="fork_presence_blocked">تم إيقاف الوصول من قِبل المسؤول. افتح التطبيق لمتابعة التفاصيل.</string>
+    <string name="fork_presence_deleted">تم حذف هذا الحساب. افتح التطبيق لمتابعة التفاصيل.</string>
+    <string name="fork_presence_revoked">تم تغيير كلمة المرور. افتح التطبيق وسجّل الدخول بكلمة المرور الجديدة.</string>
+    <string name="fork_presence_relogin">انتهت الجلسة. افتح التطبيق وسجّل الدخول من جديد.</string>
 </resources>

@@ -204,6 +204,11 @@ export const zhCN: Partial<Strings> = {
   forkLoginNetwork: '无法连接服务器。请检查网络后重试。',
   forkLoginNotConfigured: '此版本尚未配置：缺少 Supabase 地址和匿名密钥。',
   forkUpdateTitle: '请先更新',
+  forkLoginPasswordChanged: '密码已更改，请用新密码登录。',
+  forkBlockedTitle: '已停止访问',
+  forkBlockedBody: '管理员已停止此设备的访问，VPN 已断开。如果这是误操作，请联系技术支持。',
+  forkBlockedRetry: '重新尝试登录',
+  forkUpdateStoppingTunnel: '更新前正在断开 VPN…',
   forkUpdateBody: '需要更新版本。安装后重新打开应用，用您的密码登录。',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `已安装 ${installed} · 最新 ${latest}`,

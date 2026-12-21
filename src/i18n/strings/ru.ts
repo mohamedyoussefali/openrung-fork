@@ -218,6 +218,11 @@ export const ru: Partial<Strings> = {
   forkLoginNetwork: 'Не удалось связаться с сервером. Проверьте подключение и повторите.',
   forkLoginNotConfigured:
     'Сборка ещё не настроена: отсутствуют адрес Supabase и анонимный ключ.',
+  forkLoginPasswordChanged: 'Пароль изменён. Войдите с новым паролем.',
+  forkBlockedTitle: 'Доступ остановлен',
+  forkBlockedBody: 'Это устройство остановлено администратором, VPN отключён. Если это ошибка, обратитесь в поддержку.',
+  forkBlockedRetry: 'Попробовать войти снова',
+  forkUpdateStoppingTunnel: 'Отключаем VPN перед обновлением…',
   forkUpdateTitle: 'Сначала обновите',
   forkUpdateBody: 'Нужна более новая версия. Установите её, затем откройте приложение снова и войдите со своим паролем.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>

@@ -210,6 +210,11 @@ export const ar: Partial<Strings> = {
   forkLoginNetwork: 'مش قادر أوصل للسيرفر. اتأكد من الإنترنت وجرّب تاني.',
   forkLoginNotConfigured: 'الإصدار ده لسه مش متظبط: رابط Supabase والمفتاح العام ناقصين.',
   forkUpdateTitle: 'حدّث الأول',
+  forkLoginPasswordChanged: 'كلمة المرور اتغيّرت. سجّل الدخول بكلمة المرور الجديدة.',
+  forkBlockedTitle: 'تم إيقاف الوصول',
+  forkBlockedBody: 'تم إيقاف الجهاز ده من قِبل المسؤول، وتم فصل الـVPN. لو في خطأ تواصل مع الدعم الفني.',
+  forkBlockedRetry: 'جرّب تسجيل الدخول تاني',
+  forkUpdateStoppingTunnel: 'بنفصل الـVPN قبل التحديث…',
   forkUpdateBody: 'لازم تحدّث التطبيق قبل ما تكمّل. نزّل الإصدار الجديد وثبّته، وبعدها افتح التطبيق تاني وسجّل دخولك بكلمة المرور.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `المثبّت ${installed} · الأحدث ${latest}`,

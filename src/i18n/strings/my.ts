@@ -227,6 +227,11 @@ export const my: Partial<Strings> = {
   forkLoginNetwork: 'Could not reach the server. Check your connection and try again.',
   forkLoginNotConfigured:
     'This build is not configured yet: the Supabase URL and anon key are missing.',
+  forkLoginPasswordChanged: 'စကားဝှက် ပြောင်းထားပါသည်။ စကားဝှက်အသစ်ဖြင့် ဝင်ရောက်ပါ။',
+  forkBlockedTitle: 'အသုံးပြုခွင့် ရပ်ဆိုင်းထားသည်',
+  forkBlockedBody: 'ဤစက်ပစ္စည်းကို စီမံခန့်ခွဲသူက ရပ်ဆိုင်းထားပြီး VPN ကို ချိတ်ဆက်မှု ဖြတ်ထားသည်။ မှားယွင်းသည်ဟု ထင်ပါက အကူအညီဌာနကို ဆက်သွယ်ပါ။',
+  forkBlockedRetry: 'ထပ်မံ ဝင်ရောက်ကြည့်ပါ',
+  forkUpdateStoppingTunnel: 'မွမ်းမံမီ VPN ကို ဖြတ်နေသည်…',
   forkUpdateTitle: 'Update first',
   forkUpdateBody: 'A newer version is required. Install it, then open the app again and log in with your password.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>

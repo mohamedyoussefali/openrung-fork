@@ -10,6 +10,7 @@ import androidx.core.app.NotificationCompat
 import com.openrung.MainActivity
 import com.openrung.R
 import com.openrung.config.AppConfig
+import com.openrung.fork.ForkPresence
 import com.openrung.net.SplitTunnelRules
 import com.openrung.net.SingBoxConfiguration
 import com.openrung.state.ConnectionStatus
@@ -37,13 +38,23 @@ class OpenRungVpnService : VpnService() {
                     onlyIfIdle = intent.getBooleanExtra(EXTRA_ONLY_IF_IDLE, false))
             }
             ACTION_REAPPLY -> ConnectcoreProcessHost.reapply(this, startId)
-            ACTION_DISCONNECT -> ConnectcoreProcessHost.stop(this, startId)
+            ACTION_DISCONNECT -> {
+                // The user ended the tunnel: tell the server now instead of waiting out the
+                // two-minute liveness window, so "online" drops the moment they disconnect.
+                ForkPresence.stop(applicationContext, deliberate = true)
+                ConnectcoreProcessHost.stop(this, startId)
+            }
             else -> ConnectcoreProcessHost.stop(this, startId) // killed-process restart never resurrects an unstored target
         }
         return START_STICKY
     }
-    override fun onRevoke() { ConnectcoreProcessHost.stop(this, lastStartId); super.onRevoke() }
+    override fun onRevoke() {
+        ForkPresence.stop(applicationContext, deliberate = true)
+        ConnectcoreProcessHost.stop(this, lastStartId)
+        super.onRevoke()
+    }
     override fun onDestroy() {
+        ForkPresence.stop(applicationContext, deliberate = false)
         ConnectcoreProcessHost.destroyed(this, lastStartId)
         super.onDestroy()
     }
@@ -62,10 +73,51 @@ class OpenRungVpnService : VpnService() {
         }
     }
     internal fun reportFailure(message: String) { OpenRungStatusStore.fail(message); showStatus(ConnectionStatus.FAILED) }
-    internal fun showStatus(status: ConnectionStatus, location: String? = null) = updateNotification(
-        if (status == ConnectionStatus.CONNECTED) getString(R.string.vpn_notification_connected,
-            location ?: getString(R.string.relay_location_unknown)) else getString(status.labelResId),
-    )
+    internal fun showStatus(status: ConnectionStatus, location: String? = null) {
+        updateNotification(
+            if (status == ConnectionStatus.CONNECTED) getString(R.string.vpn_notification_connected,
+                location ?: getString(R.string.relay_location_unknown)) else getString(status.labelResId),
+        )
+        // Presence follows the tunnel, never the UI: a connected tunnel heartbeats from here
+        // even while the app is backgrounded or the screen is locked.
+        ForkPresence.onStatus(applicationContext, status)
+    }
+
+    /**
+     * The server refused this device: stop the tunnel and say why, then leave a notification the
+     * user sees with the app closed. The gate reads the same verdict when it is opened.
+     */
+    internal fun blockAndStop(kind: String) = Handler(Looper.getMainLooper()).post {
+        val message = when (kind) {
+            "blocked" -> getString(R.string.fork_presence_blocked)
+            "deleted" -> getString(R.string.fork_presence_deleted)
+            "revoked" -> getString(R.string.fork_presence_revoked)
+            else -> getString(R.string.fork_presence_relogin)
+        }
+        ForkPresence.stop(applicationContext, deliberate = false)
+        ConnectcoreProcessHost.stop(this, lastStartId)
+        notifyPresenceStop(message)
+    }
+
+    private fun notifyPresenceStop(message: String) {
+        val launchIntent = Intent(this, MainActivity::class.java)
+        val pendingIntent = PendingIntent.getActivity(
+            this, 0, launchIntent,
+            PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+        )
+        val notification = NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_vpn)
+            .setContentTitle(getString(R.string.vpn_notification_title))
+            .setContentText(message)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(message))
+            .setContentIntent(pendingIntent)
+            .setAutoCancel(true)
+            .setOngoing(false)
+            .build()
+        runCatching {
+            getSystemService(NotificationManager::class.java).notify(PRESENCE_NOTIFICATION_ID, notification)
+        }
+    }
     internal fun observe(changed: (EngineNetworkSnapshot) -> Unit) { closeObservation(); observer = EngineNetworkObserver(this, changed) }
     internal fun closeObservation() { observer?.close(); observer = null }
     internal fun networkSnapshot(): EngineNetworkSnapshot = observer?.current ?: EngineNetworkObserver.snapshot(this)
@@ -214,6 +266,7 @@ class OpenRungVpnService : VpnService() {
         /** Bundled adult-domain rule set (SagerNet/sing-geosite `category-porn`, binary .srs). */
         private const val FAMILY_BLOCK_RULE_SET = "geosite-category-porn.srs"
         private const val NOTIFICATION_ID = 2001
+        private const val PRESENCE_NOTIFICATION_ID = 2002
 
         fun connectIntent(
             context: Context,

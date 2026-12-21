@@ -217,6 +217,11 @@ export const fa: Partial<Strings> = {
   forkLoginNetwork: 'ارتباط با سرور برقرار نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.',
   forkLoginNotConfigured:
     'این نسخه هنوز تنظیم نشده است: نشانی Supabase و کلید عمومی موجود نیست.',
+  forkLoginPasswordChanged: 'گذرواژه تغییر کرده است. با گذرواژهٔ جدید وارد شوید.',
+  forkBlockedTitle: 'دسترسی متوقف شد',
+  forkBlockedBody: 'این دستگاه توسط مدیر متوقف شده و VPN قطع شد. اگر فکر می‌کنید اشتباهی رخ داده، با پشتیبانی تماس بگیرید.',
+  forkBlockedRetry: 'تلاش دوباره برای ورود',
+  forkUpdateStoppingTunnel: 'قطع VPN پیش از به‌روزرسانی…',
   forkUpdateTitle: 'اول به‌روزرسانی کنید',
   forkUpdateBody: 'نسخهٔ جدیدتری لازم است. آن را نصب کنید، سپس برنامه را دوباره باز کنید و با گذرواژه وارد شوید.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>

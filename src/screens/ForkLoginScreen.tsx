@@ -29,6 +29,8 @@ interface ForkLoginScreenProps {
   onUnlock: (password: string) => void;
   submitting: boolean;
   error: LoginFailureReason | null;
+  /** A server-side notice carried over from the tunnel (e.g. the password was changed). */
+  gateNotice?: string | null;
   notice: ForkUpdateState | null;
   onUpdateNow: () => void;
   onDismissNotice: () => void;
@@ -40,6 +42,7 @@ export function ForkLoginScreen({
   onUnlock,
   submitting,
   error,
+  gateNotice,
   notice,
   onUpdateNow,
   onDismissNotice,
@@ -120,6 +123,10 @@ export function ForkLoginScreen({
             </Text>
           </Pressable>
         </View>
+
+        {gateNotice !== null && gateNotice !== undefined && gateNotice.length > 0 ? (
+          <Text style={styles.error}>{gateNotice}</Text>
+        ) : null}
 
         {errorText !== null ? <Text style={styles.error}>{errorText}</Text> : null}
 

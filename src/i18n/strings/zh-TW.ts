@@ -196,6 +196,11 @@ export const zhTW: Partial<Strings> = {
   forkLoginNetwork: '無法連線伺服器。請檢查網路後重試。',
   forkLoginNotConfigured: '此版本尚未設定：缺少 Supabase 位址和匿名金鑰。',
   forkUpdateTitle: '請先更新',
+  forkLoginPasswordChanged: '密碼已變更，請用新密碼登入。',
+  forkBlockedTitle: '已停止存取',
+  forkBlockedBody: '管理員已停止此裝置的存取，VPN 已中斷。如果這是誤操作，請聯絡技術支援。',
+  forkBlockedRetry: '重新嘗試登入',
+  forkUpdateStoppingTunnel: '更新前正在中斷 VPN…',
   forkUpdateBody: '需要更新版本。安裝後重新開啟應用程式，用您的密碼登入。',
   forkUpdateVersionTransition: (installed: string, latest: string) =>
     `已安裝 ${installed} · 最新 ${latest}`,

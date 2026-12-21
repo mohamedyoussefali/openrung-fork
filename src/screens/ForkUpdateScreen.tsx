@@ -8,6 +8,7 @@ import { monoFont, palette, tokens } from '../theme';
 import {
   downloadAndInstall,
   formatBytes,
+  stopTunnelForUpdate,
   subscribeToUpdateProgress,
   updaterAvailable,
   type UpdateProgress,
@@ -23,7 +24,7 @@ import {
  * whole point of the floor is that an old build must not keep talking to the server.
  */
 
-type Phase = 'idle' | 'downloading' | 'installing' | 'failed';
+type Phase = 'idle' | 'stopping' | 'downloading' | 'installing' | 'failed';
 
 interface ForkUpdateScreenProps {
   installedLabel: string;
@@ -55,11 +56,16 @@ export function ForkUpdateScreen({
   }, [phase]);
 
   const start = useCallback(async () => {
+    // An install kills this process, so the tunnel has to be down before the download starts:
+    // stop the VpnService, close the session server-side, and only then fetch the APK. The new
+    // build comes up with no tunnel and no session, and asks for the password again.
+    setProgress(null);
+    setPhase('stopping');
+    await stopTunnelForUpdate();
     if (!updaterAvailable) {
       onUpdate();
       return;
     }
-    setProgress(null);
     setPhase('downloading');
     try {
       const fileName = `openrung-${latestLabel.replace(/[^0-9A-Za-z._-]+/g, '_')}.apk`;
@@ -72,7 +78,7 @@ export function ForkUpdateScreen({
 
   const percent =
     progress !== null && progress.percent >= 0 ? Math.min(100, Math.round(progress.percent)) : null;
-  const busy = phase === 'downloading' || phase === 'installing';
+  const busy = phase === 'stopping' || phase === 'downloading' || phase === 'installing';
 
   return (
     <View style={[styles.root, edgePadding(insets, 24)]}>
@@ -98,11 +104,13 @@ export function ForkUpdateScreen({
               />
             </View>
             <Text style={styles.progressLabel}>
-              {phase === 'downloading'
-                ? s.forkUpdateDownloading(percent === null ? 0 : percent)
-                : phase === 'installing'
-                  ? s.forkUpdateInstalling
-                  : s.forkUpdateDownloadFailed}
+              {phase === 'stopping'
+                ? s.forkUpdateStoppingTunnel
+                : phase === 'downloading'
+                  ? s.forkUpdateDownloading(percent === null ? 0 : percent)
+                  : phase === 'installing'
+                    ? s.forkUpdateInstalling
+                    : s.forkUpdateDownloadFailed}
             </Text>
             {phase === 'downloading' && progress !== null && progress.total > 0 ? (
               <Text style={styles.progressSize}>

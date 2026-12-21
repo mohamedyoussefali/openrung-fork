@@ -216,6 +216,11 @@ export const tr: Partial<Strings> = {
   forkLoginNetwork: 'Sunucuya ulaşılamadı. Bağlantınızı kontrol edip tekrar deneyin.',
   forkLoginNotConfigured:
     'Bu sürüm henüz yapılandırılmadı: Supabase adresi ve anonim anahtar eksik.',
+  forkLoginPasswordChanged: 'Parola değiştirildi. Yeni parolayla giriş yapın.',
+  forkBlockedTitle: 'Erişim durduruldu',
+  forkBlockedBody: 'Bu cihaz yönetici tarafından durduruldu ve VPN kapatıldı. Bunun bir hata olduğunu düşünüyorsanız destekle iletişime geçin.',
+  forkBlockedRetry: 'Tekrar giriş yapmayı dene',
+  forkUpdateStoppingTunnel: 'Güncellemeden önce VPN kapatılıyor…',
   forkUpdateTitle: 'Önce güncelleyin',
   forkUpdateBody: 'Daha yeni bir sürüm gerekli. Yükleyin, sonra uygulamayı yeniden açıp parolanızla giriş yapın.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>

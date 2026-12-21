@@ -213,6 +213,11 @@ export const vi: Partial<Strings> = {
   forkLoginNetwork: 'Không kết nối được máy chủ. Kiểm tra mạng và thử lại.',
   forkLoginNotConfigured:
     'Bản dựng này chưa được cấu hình: thiếu địa chỉ Supabase và khóa ẩn danh.',
+  forkLoginPasswordChanged: 'Mật khẩu đã được đổi. Hãy đăng nhập bằng mật khẩu mới.',
+  forkBlockedTitle: 'Đã dừng truy cập',
+  forkBlockedBody: 'Thiết bị này đã bị quản trị viên dừng và VPN đã ngắt kết nối. Nếu bạn cho rằng đây là nhầm lẫn, hãy liên hệ bộ phận hỗ trợ.',
+  forkBlockedRetry: 'Thử đăng nhập lại',
+  forkUpdateStoppingTunnel: 'Đang ngắt VPN trước khi cập nhật…',
   forkUpdateTitle: 'Hãy cập nhật trước',
   forkUpdateBody: 'Cần phiên bản mới hơn. Hãy cài đặt, sau đó mở lại ứng dụng và đăng nhập bằng mật khẩu của bạn.',
   forkUpdateVersionTransition: (installed: string, latest: string) =>

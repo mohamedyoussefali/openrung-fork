@@ -1,5 +1,9 @@
 import { Linking, NativeEventEmitter, NativeModules } from 'react-native';
 
+import { OpenRungVpn } from '../native/OpenRungVpn';
+import type { ConnectionStatus } from '../native/types';
+import { clearPresenceSession } from './presence';
+
 /**
  * In-app updater for the forced-update screen.
  *
@@ -34,6 +38,57 @@ export function subscribeToUpdateProgress(
   const emitter = new NativeEventEmitter(NativeModules.OpenRungUpdater);
   const subscription = emitter.addListener('OpenRungUpdaterProgress', handler);
   return () => subscription.remove();
+}
+
+/**
+ * Bring the app to a state where an install is safe.
+ *
+ * Updating with the tunnel up is the one case that can leave a mess: the installer kills this
+ * process, so an in-flight engine teardown never finishes and the server keeps a session open for
+ * a device that no longer exists. The order is therefore:
+ *
+ *   1. end presence (stops the heartbeat, tells the server the tunnel is down, closes the session)
+ *   2. stop the VpnService and wait for it to report DISCONNECTED
+ *   3. only then download and hand off to the installer
+ *
+ * The new build then starts from nothing: password screen, then connect. Runs at most once per
+ * process, so a fallback path that also calls it cannot tear down twice.
+ */
+let teardown: Promise<void> | null = null;
+
+export function stopTunnelForUpdate(): Promise<void> {
+  if (teardown !== null) {
+    return teardown;
+  }
+  teardown = (async () => {
+    await clearPresenceSession();
+    try {
+      await OpenRungVpn.disconnect();
+    } catch {
+      // Already down, or no tunnel was running: nothing to wait for.
+    }
+    await waitForDisconnected(6000);
+  })();
+  return teardown;
+}
+
+const SETTLED: readonly string[] = ['disconnected', 'failed'];
+
+async function waitForDisconnected(timeoutMs: number): Promise<void> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const state = (await OpenRungVpn.getState()) as { status?: ConnectionStatus | string };
+      if (state.status !== undefined && SETTLED.includes(String(state.status))) {
+        return;
+      }
+    } catch {
+      return;
+    }
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  // Timed out: the installer is still allowed to run. The session is already closed server-side,
+  // so nothing is left holding a tunnel open.
 }
 
 /**
